@@ -13,9 +13,16 @@
     "export:golden": "python3 tools/make_golden.py",
     "build:guide": "python3 tools/build_guide.py",
     "lint:guide": "node tools/guide_coverage.mjs",
-    "test:browser": "node tools/smoke.mjs"
+    "test:browser": "node tools/smoke.mjs",
+    "vendor": "node tools/vendor.mjs",
+    "vendor:dict": "node tools/dict-asset.mjs fetch",
+    "pack:dict": "node tools/dict-asset.mjs pack"
   },
   "devDependencies": {
     "puppeteer-core": "^25.19.0"
+  },
+  "dependencies": {
+    "kuromoji": "0.1.2",
+    "pinyin-pro": "3.29.5"
   }
 }

@@ -137,3 +137,28 @@ function alignWords(original, language, engine, r) {
     aligned: true, warnings: r.warnings,
   };
 }
+
+/**
+ * The original text of a romanized sentence as words that line up with the romanized words:
+ * `tokens` is [{ src, rom }] (the words of the original and how each was written), `written` the
+ * aligned words of the romanization ([{ text, group }]). Returns [{ text, group, tight: true }]: a
+ * word of the original has the group of the romanized word that holds its romanization, the text
+ * between has none. If the words cannot be found in the sentence, the whole sentence, with no group.
+ */
+export function alignOriginal(original, tokens, written) {
+  const whole = [{ text: original, group: null, tight: true }];
+  const out = [];
+  let at = 0; // in the original
+  let next = 0; // in the romanized words
+  for (const token of tokens) {
+    const start = original.indexOf(token.src, at);
+    const word = written.findIndex((w, i) => i >= next && w.text.toLowerCase().includes(token.rom.toLowerCase()));
+    if (start < 0 || word < 0) return whole;
+    if (start > at) out.push({ text: original.slice(at, start), group: null, tight: true });
+    out.push({ text: token.src, group: written[word].group, tight: true });
+    at = start + token.src.length;
+    next = word + 1;
+  }
+  if (at < original.length) out.push({ text: original.slice(at), group: null, tight: true });
+  return out.length ? out : whole;
+}

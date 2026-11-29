@@ -171,6 +171,13 @@ export function segment(letters, breaks = new Set()) {
   return found;
 }
 
+/**
+ * An invisible mark (COMBINING GRAPHEME JOINER, it stays inside the word) after a syllable that
+ * looks like 一 `yi1` or 不 `bu4` but is another character (衣, 部): tone sandhi (ZH-108) must not change
+ * it. Only the Chinese-characters step writes it (script/chinese.js); typed pinyin cannot tell.
+ */
+export const FIXED_TONE = "͏";
+
 /** One written pinyin word (any number of syllables) -> syllable objects. */
 export function parseToken(input) {
   // `v` is how keyboards type ü (nv3 = nǚ, lve4 = lüè); the buzzing vowel of zi ci si ... is the
@@ -179,6 +186,7 @@ export function parseToken(input) {
   const letters = [];
   const tones = new Map();
   const breaks = new Set();
+  const fixed = new Set(); // letters followed by FIXED_TONE: that syllable is not 一 / 不, so ZH-108 leaves it (web only)
 
   const mark = (index, tone) => {
     if (tones.has(index)) throw new InputError("a pinyin syllable can have only one tone mark", { language: "ch", token: text });
@@ -186,7 +194,9 @@ export function parseToken(input) {
   };
 
   for (const char of text) {
-    if (char === "'" || char === "’") {
+    if (char === FIXED_TONE) {
+      if (letters.length) fixed.add(letters.length - 1);
+    } else if (char === "'" || char === "’") {
       breaks.add(letters.length);
     } else if ("012345".includes(char)) {
       if (!letters.length) throw new InputError(`tone number without a syllable: ${JSON.stringify(text)}`, { language: "ch", token: text });
@@ -210,6 +220,7 @@ export function parseToken(input) {
       ...syl,
       tone: found.length ? found[0] : 5,
       pinyin: textForm,
+      fixed: [...fixed].some((i) => i >= start && i < stop),
       word: joined, // the whole written word, toneless (ZH-112)
       rhotic: rhotic || textForm === "er",
     };

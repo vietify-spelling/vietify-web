@@ -4,3 +4,6 @@ wasm/.build/
 .DS_Store
 __pycache__/
 devDoc/
+dist-assets/
+# the Japanese dictionary is a release asset (tools/dict-asset.mjs), not in git
+public/vendor/kuromoji@*/dict/*.dat.gz

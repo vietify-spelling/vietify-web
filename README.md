@@ -18,7 +18,7 @@
 >
 > Type or paste text (or drop a `.txt` file), pick a language, and get the Vietnamese-style spelling. Works on phone and desktop. Nothing is uploaded: everything runs locally in your browser.
 
-Supports **English (UK/US), French, German, Spanish (Spain/Latin America), Russian, Mandarin (pinyin), Japanese (Hepburn), Korean (Hangul)** and raw **IPA** input. The interface is in **Tiếng Việt** or **English**.
+Supports **English (UK/US), French, German, Spanish (Spain/Latin America), Russian, Mandarin (Chinese characters or pinyin), Japanese (kanji, kana or Hepburn), Korean (Hangul)** and raw **IPA** input. The interface is in **Tiếng Việt** or **English**.
 
 ---
 
@@ -41,7 +41,7 @@ This is the browser version of the Python tool Vietify (itself based on [ipa-to-
 
 ### 1. Enter your text
 
-Type or paste text, or drop / browse a UTF-8 `.txt` file. Mandarin takes **pinyin** (`ni3 hao3`), Japanese takes **Hepburn romaji** (`konnichiwa`), Korean takes **Hangul** (`한국말`), not hanzi or kana.
+Type or paste text, or drop / browse a UTF-8 `.txt` file. Mandarin takes **Chinese characters** (`你好`, turned into pinyin first, shown above the result with a button to correct a reading) or **pinyin** (`ni3 hao3`), Japanese takes **kanji and kana** (`日本語を勉強しています`, turned into Hepburn rōmaji first; kanji need a Japanese dictionary of about 18 MB, downloaded once after you agree, kana do not) or **Hepburn romaji** (`konnichiwa`), Korean takes **Hangul** (`한국말`). **Speak** reads Chinese and Japanese characters with a browser voice (there is no voice for pinyin or romaji).
 
 ### 2. Pick a language and mode
 
@@ -96,11 +96,13 @@ Everything is plain static files: no server, no build step, no framework. The Py
 | `public/js/engines/` | One engine per way of getting from text to spelling: `base` (IPA, eSpeak text), `french`, `russian`, `written` (pinyin, Hepburn, Hangul). |
 | `public/js/inputs/` | `ipa/`, `pinyin/`, `hepburn/`, `hangul/`: parser, slots and front end of each input. |
 | `public/js/rules/` | Rule tables per mode and language, the IPA clean-up and its hooks; `generated.js` holds the Python tables (generated). |
-| `public/js/espeak/` | The eSpeak WASM wrapper and the `phonemizer` replacement. |
+| `public/js/espeak/` | The eSpeak WASM wrapper (loads the data of one language at a time) and the `phonemizer` replacement. |
+| `public/js/script/` | The pre-step for text in the original script of a language: Chinese characters → pinyin (`pinyin-pro`), Japanese kanji and kana → Hepburn (`kuromoji` in a Web Worker + our own kana table). Libraries load when first needed. Web only; `convert` stays synchronous and the same as Python. |
+| `public/vendor/` | Libraries copied from `node_modules` by `npm run vendor`, in folders named with their version (no bundler). |
 | `public/js/ui/` | The page: `app.js`, the hover card (`explain.js`, `explain-ui.js`), the comparison view (`align`, `interleave`, `sentences`), `i18n.js`. |
 | `userGuide/phoneme_mapping/` | The guide sources (Vietnamese Markdown, one page per language). |
 | `public/guide/` | The guide built from them (`*.html`, `index.json`; generated, see below). |
-| `public/espeak/` | eSpeak NG 1.51 as WebAssembly, with English/French/German/Spanish/Russian/Mandarin/Japanese/Korean data (≈ 2.4 MB gzipped). |
+| `public/espeak/` | eSpeak NG 1.51 as WebAssembly (≈ 370 KB) and, in `data/`, the base tables and the dictionaries of English, French, German, Spanish and Russian, one group per language (`wasm/data-groups.json`); a visit loads the engine, the base tables, English and the language in use (≈ 0.6 MB gzipped, with Russian ≈ 1.8 MB), and nothing for Mandarin, Japanese or Korean. |
 | `wasm/` | Build script and C glue for the WebAssembly engine. |
 | `tools/` | Generate rule tables and the Python reference corpus. |
 | `test/` | Parity with the Python results, the language registry, conversions and errors, alignment, the guide and the trace. |
@@ -111,6 +113,8 @@ Everything is plain static files: no server, no build step, no framework. The Py
 npm run serve        # http://localhost:8080  (needs http, not file://)
 npm test             # Node ≥ 22, no dependencies
 npm run build:wasm   # rebuild the eSpeak engine (emsdk, autotools, espeak-ng 1.51 data)
+npm run vendor       # copy pinyin-pro and kuromoji (script + dictionary) from node_modules to public/vendor/ (after npm install; commit pinyin-pro and kuromoji.js, the dictionary is git-ignored)
+npm run vendor:dict  # fetch the 18 MB Japanese dictionary from the GitHub release (what the Pages workflow does); npm run pack:dict makes the release file
 npm run build:guide  # userGuide/phoneme_mapping/*.md + ../vietify decisions -> public/guide/
 npm run lint:guide   # sounds of the decision examples and the corpus that no record covers
 ```

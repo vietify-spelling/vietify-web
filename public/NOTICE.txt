@@ -7,9 +7,10 @@ or (at your option) any later version. See LICENSE in the source repository.
 Corresponding source: the repository containing this site. The WebAssembly
 engine in espeak/ is built from unmodified eSpeak NG 1.51
 (https://github.com/espeak-ng/espeak-ng, tag 1.51, GPL-3.0-or-later) with
-the script wasm/build.sh and the C glue wasm/vietify_espeak.c. espeak/espeak.data
-is a subset of the eSpeak NG 1.51 data (phoneme tables, dictionaries and voices
-for English, French, German, Spanish, Russian, Mandarin, Japanese and Korean).
+the script wasm/build.sh and the C glue wasm/vietify_espeak.c. The files in
+espeak/data/ are a subset of the eSpeak NG 1.51 data (phoneme tables, dictionaries
+and voices for English, French, German, Spanish and Russian), loaded one language
+at a time.
 
 Vietify's conversion rules and parsers are a port of the Python "vietify"
 project, itself based on ipa-to-vie by Rezza Inc.
@@ -19,3 +20,13 @@ of substantial portions of that code; see THIRD_PARTY.md in the Python vietify
 repository (the notice is still a placeholder there and needs filling in).
 
 Emscripten (MIT/UIUC) generated the loader espeak/espeak.js.
+
+vendor/kuromoji@0.1.2/ is kuromoji.js (https://github.com/takuyaa/kuromoji.js,
+Apache License 2.0, LICENSE-2.0.txt and NOTICE.md are in that folder) with its dictionary
+in dict/, made from mecab-ipadic-2.7.0 (Copyright 2000-2003 Nara Institute of Science
+and Technology; the permission text is in NOTICE.md). It turns Japanese kanji and kana
+into romaji before the converter reads them, and loads only when kanji are typed.
+
+vendor/pinyin-pro@3.29.5/ is pinyin-pro (https://github.com/zh-lx/pinyin-pro,
+MIT License, copyright (c) 2022-present zh-lx; its LICENSE is in that folder), which turns
+Chinese characters into pinyin before the converter reads them.

@@ -1500,7 +1500,7 @@
   }
  },
  "zh": {
-  "title": "Tiếng Trung (pinyin)",
+  "title": "Tiếng Trung (chữ Hán, pinyin)",
   "file": "zh.html",
   "records": {
    "ZH-001": {
@@ -1748,7 +1748,7 @@
   }
  },
  "ja": {
-  "title": "Tiếng Nhật (Hepburn)",
+  "title": "Tiếng Nhật (kanji, kana, romaji)",
   "file": "ja.html",
   "records": {
    "JA-001": {

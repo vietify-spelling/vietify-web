@@ -1,6 +1,6 @@
-# Tiếng Trung (pinyin) {#zh}
+# Tiếng Trung (chữ Hán, pinyin) {#zh}
 
-Vietify nhận **pinyin** (không nhận chữ Hán): `Zhōngguó`, `ni3 hao3`, `xi'an`. Mỗi âm tiết được đổi sang các thành phần IPA rồi viết bằng chữ quốc ngữ. Hai chế độ: **Sát âm** (giữ thêm âm gốc, có dấu nháy `'` cho âm bật hơi) và **Thuần Việt**. Xem [Cách Vietify hoạt động](chung.html).
+Vietify nhận **pinyin**: `Zhōngguó`, `ni3 hao3`, `xi'an`, hoặc **chữ Hán** (`你好`), được đổi sang pinyin trước (dòng *Pinyin* hiện phía trên kết quả, nút *Sửa pinyin* để sửa cách đọc nếu chữ nhiều âm đọc sai). Bản web làm bước này; số và từ không phải pinyin bị bỏ và có cảnh báo. Mỗi âm tiết được đổi sang các thành phần IPA rồi viết bằng chữ quốc ngữ. Hai chế độ: **Sát âm** (giữ thêm âm gốc, có dấu nháy `'` cho âm bật hơi) và **Thuần Việt**. Xem [Cách Vietify hoạt động](chung.html).
 
 Tiếng Trung là ngôn ngữ duy nhất Vietify giữ **thanh điệu**, viết bằng dấu thanh tiếng Việt ở cả hai chế độ. Dòng IPA ở đây được dựng từ các thành phần của âm tiết (không hiện thanh điệu).
 

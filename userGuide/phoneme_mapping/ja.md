@@ -1,6 +1,6 @@
-# Tiếng Nhật (Hepburn) {#ja}
+# Tiếng Nhật (kanji, kana, romaji) {#ja}
 
-Vietify nhận tiếng Nhật viết bằng **chữ La-tinh (Hepburn)**: `konnichiwa`, `Tōkyō`, `arigatō`; chưa đọc kana hay kanji. Mỗi âm tiết được đổi sang các thành phần IPA rồi viết bằng chữ quốc ngữ. Hai chế độ: **Sát âm** và **Thuần Việt**. Xem [Cách Vietify hoạt động](chung.html).
+Vietify nhận tiếng Nhật viết bằng **chữ La-tinh (Hepburn)**: `konnichiwa`, `Tōkyō`, `arigatō`, hoặc bằng **kana và kanji** (`日本語`), được đổi sang romaji Hepburn trước (dòng *Rōmaji* hiện phía trên kết quả, nút *Sửa rōmaji* để sửa). Kana đọc được ngay; kanji cần từ điển tiếng Nhật (khoảng 18 MB, tải một lần sau khi bạn đồng ý). Mỗi âm tiết được đổi sang các thành phần IPA rồi viết bằng chữ quốc ngữ. Hai chế độ: **Sát âm** và **Thuần Việt**. Xem [Cách Vietify hoạt động](chung.html).
 
 Tiếng Nhật không có thanh điệu. Dòng IPA ở đây được dựng từ các thành phần của âm tiết.
 

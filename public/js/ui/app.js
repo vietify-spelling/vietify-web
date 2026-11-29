@@ -1,14 +1,16 @@
 import { loadEspeak, VOICES } from "../espeak.js";
-import { LANGUAGES, PHONEMIZED_LANGUAGES, formatBatch, processLines, textToVietify, textToVietifyAll } from "../pipeline.js";
+import { LANGUAGES, PHONEMIZED_LANGUAGES, formatBatch, processLines, textToVietify, textToVietifyAll, textToVietifyTrace } from "../pipeline.js";
+import { columnContent, createExplainer, ipaContent } from "./explain-ui.js";
 import { interleaveRows } from "../interleave.js";
-import { DEFAULT_UI_LANGUAGE, LANGUAGE_NAMES, MODES, UI_LANGUAGES, translate } from "../i18n.js";
+import { DEFAULT_UI_LANGUAGE, LANGUAGE_NAMES, MODES, OPTION_LABELS, OPTION_LANGUAGE, UI_LANGUAGES, translate } from "../i18n.js";
+import { CHOICES, DEFAULTS } from "../core/options.js";
 
 const $ = (id) => document.getElementById(id);
 const els = {
   text: $("text"), language: $("language"), modes: $("modes"), convert: $("convert"),
   status: $("status"), results: $("results"), notes: $("notes"), speak: $("speak"),
   speakLabel: $("speak-label"), file: $("file"), browse: $("browse"), clear: $("clear"),
-  fileLabel: $("file-label"), ilOpen: $("interleave-open"), ilQuit: $("interleave-quit"), il: $("interleave"), ilBody: $("interleave-body"), drop: $("drop"), uiLanguage: $("ui-language"),
+  fileLabel: $("file-label"), explain: $("explain"), guide: $("guide-drawer"), guideFrame: $("guide-frame"), guideClose: $("guide-close"), guideOpen: $("guide-open"), guideTitle: $("guide-title"), guideLink: $("guide-link"), langOptions: $("lang-options"), ilOpen: $("interleave-open"), ilQuit: $("interleave-quit"), il: $("interleave"), ilBody: $("interleave-body"), drop: $("drop"), uiLanguage: $("ui-language"),
 };
 
 const store = {
@@ -54,6 +56,46 @@ function ensureEngine() {
 function currentLanguage() { return els.language.value; }
 function currentMode() { return els.modes.querySelector("input:checked")?.value ?? "all"; }
 
+// ---- per-language options (the CLI's -o name=value) ------------------------
+function savedOptions() {
+  try { return JSON.parse(store.get("vietify.options") ?? "{}"); } catch { return {}; }
+}
+/** The options that belong to the selected language, as {name: value}. */
+function currentOptions() {
+  const language = currentLanguage();
+  const saved = savedOptions();
+  const chosen = {};
+  for (const name of Object.keys(CHOICES)) {
+    if (OPTION_LANGUAGE[name.split(".")[0]] !== language) continue;
+    chosen[name] = CHOICES[name].includes(saved[name]) ? saved[name] : DEFAULTS[name];
+  }
+  return chosen;
+}
+
+function renderOptions() {
+  const language = currentLanguage();
+  const idx = state.ui === "vi" ? 1 : 0;
+  const fields = Object.keys(CHOICES)
+    .filter((name) => OPTION_LANGUAGE[name.split(".")[0]] === language)
+    .map((name) => {
+      const [en, vi, values] = OPTION_LABELS[name].length === 3 ? OPTION_LABELS[name] : [name, name, {}];
+      const field = document.createElement("div");
+      field.className = "field";
+      const id = `opt-${name.replace(".", "-")}`;
+      const label = Object.assign(document.createElement("label"), { htmlFor: id, textContent: idx ? vi : en });
+      const select = Object.assign(document.createElement("select"), { id });
+      const current = currentOptions()[name];
+      select.replaceChildren(...CHOICES[name].map((value) => new Option(values[value]?.[idx] ?? value, value, false, value === current)));
+      select.addEventListener("change", () => {
+        store.set("vietify.options", JSON.stringify({ ...savedOptions(), [name]: select.value }));
+      });
+      field.append(label, select);
+      return field;
+    });
+  els.langOptions.replaceChildren(...fields);
+  els.langOptions.hidden = fields.length === 0;
+}
+
 function renderStaticText() {
   document.documentElement.lang = state.ui;
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
@@ -76,6 +118,7 @@ function renderStaticText() {
       return label;
     }),
   );
+  renderOptions();
   applyFileModeUi();
   updateSpeakButton();
   if (state.statusKey) setStatus(state.statusKey, state.statusValues, state.statusIsError);
@@ -92,7 +135,7 @@ function applyFileModeUi() {
 }
 
 // ---- results -------------------------------------------------------------
-function resultBox(titleKeyOrText, value, { emoji } = {}) {
+function resultBox(titleKeyOrText, value, { emoji, content } = {}) {
   const box = document.createElement("article");
   box.className = "result";
   const head = document.createElement("div");
@@ -110,7 +153,13 @@ function resultBox(titleKeyOrText, value, { emoji } = {}) {
   });
   head.append(h, copy);
   const out = document.createElement("output");
-  out.textContent = value;
+  if (content) {
+    out.append(content);
+    out.classList.add("explained");
+    out.tabIndex = 0;
+  } else {
+    out.textContent = value;
+  }
   box.append(head, out);
   return box;
 }
@@ -141,12 +190,15 @@ function renderNotes({ warnings = [], errors = [] }) {
 function renderSingle(single) {
   state.lastSingle = single;
   state.lastBatch = null;
+  const { trace } = single;
   const boxes = single.rows.map(({ mode, value }) =>
-    resultBox(mode === "ipa" ? t("result_ipa") : mode === "strong" ? t("result_strong") : t("result_weak"), value, {
-      emoji: MODES[mode === "ipa" ? "ipa" : mode][0],
+    resultBox(mode === "ipa" ? t("result_ipa") : mode === "native" ? t("result_native") : t("result_close"), value, {
+      emoji: MODES[mode][0],
+      content: trace ? (mode === "ipa" ? ipaContent(trace) : columnContent(trace[mode])) : null,
     }),
   );
   els.results.replaceChildren(...boxes);
+  bindExplainer(trace ?? null);
   renderNotes({ warnings: single.warnings });
 }
 
@@ -175,7 +227,7 @@ function renderBatch(batch) {
     src.className = "src";
     src.textContent = `${t("line", { n: entry.line })}: ${entry.text}`;
     const dl = document.createElement("dl");
-    for (const [label, value] of [["IPA", entry.ipa], [t("result_strong"), entry.strong], [t("result_weak"), entry.weak]]) {
+    for (const [label, value] of [["IPA", entry.ipa], [t("result_native"), entry.native], [t("result_close"), entry.close]]) {
       const dt = Object.assign(document.createElement("dt"), { textContent: label });
       const dd = Object.assign(document.createElement("dd"), { textContent: value });
       dl.append(dt, dd);
@@ -218,26 +270,32 @@ async function convert() {
   await new Promise((resolve) => setTimeout(resolve)); // let "Working…" paint
   try {
     if (state.file) {
-      const entries = processLines(source, language, state.engine);
+      const entries = processLines(source, language, state.engine, currentOptions());
       const failed = entries.filter((e) => e.errors.length).length;
       renderBatch({ name: state.file.name, entries, output: formatBatch(entries) });
-      state.lastSource = { text: source, language };
+      state.lastSource = { text: source, language, options: currentOptions() };
       els.ilOpen.hidden = false;
       setStatus(failed ? "lines_failed" : "lines_done", { count: failed || entries.length }, failed > 0);
     } else {
       const mode = currentMode();
       let rows, warnings;
+      let trace = null;
       if (mode === "all") {
-        const all = textToVietifyAll(source, language, state.engine);
-        rows = [{ mode: "ipa", value: all.ipa }, { mode: "strong", value: all.strong }, { mode: "weak", value: all.weak }];
+        const explain = els.explain.checked;
+        const all = explain
+          ? textToVietifyTrace(source, language, state.engine, currentOptions())
+          : textToVietifyAll(source, language, state.engine, currentOptions());
+        if (explain) trace = all;
+        const text = (column) => (typeof column === "string" ? column : column.text);
+        rows = [{ mode: "ipa", value: text(all.ipa) }, { mode: "native", value: text(all.native) }, { mode: "close", value: text(all.close) }];
         warnings = all.warnings;
       } else {
-        const one = textToVietify(source, language, mode, state.engine);
+        const one = textToVietify(source, language, mode, state.engine, currentOptions());
         rows = [{ mode, value: one.output }];
         warnings = one.warnings;
       }
-      renderSingle({ rows, warnings });
-      state.lastSource = { text: source, language };
+      renderSingle({ rows, warnings, trace });
+      state.lastSource = { text: source, language, options: currentOptions() };
       els.ilOpen.hidden = false;
       setStatus("done");
     }
@@ -252,8 +310,8 @@ async function convert() {
 // ---- sentence-by-sentence comparison ---------------------------------------
 let ilOpener = null;
 function renderInterleave() {
-  const { text, language } = state.lastSource;
-  const rows = interleaveRows(text, language, state.engine);
+  const { text, language, options } = state.lastSource;
+  const rows = interleaveRows(text, language, state.engine, options);
   const lineEl = (cls, tokens) => {
     const row = document.createElement("div");
     row.className = "line";
@@ -277,7 +335,7 @@ function renderInterleave() {
       pair.append(lineEl("src", [{ text: r.original, group: null }]));
       pair.append(Object.assign(document.createElement("div"), { className: "err", textContent: r.error }));
     } else {
-      pair.append(lineEl("src", r.src), lineEl("ipa", r.ipa), lineEl("weak", r.weak), lineEl("strong", r.strong));
+      pair.append(lineEl("src", r.src), lineEl("ipa", r.ipa), lineEl("close", r.close), lineEl("native", r.native));
     }
     return pair;
   }));
@@ -396,6 +454,27 @@ async function toggleSpeech() {
   }
 }
 
+// ---- the guide drawer and the explain toggle -----------------------------------------------------
+const bindExplainer = createExplainer(els.results, openGuide);
+
+function openGuide(file = "chung.html", anchor = "") {
+  const url = `guide/${file}`;
+  els.guideFrame.src = `${url}?embed=1${anchor ? `#${anchor}` : ""}`;
+  els.guideLink.href = `${url}${anchor ? `#${anchor}` : ""}`;
+  els.guide.hidden = false;
+  els.guideClose.focus();
+}
+function closeGuide() { els.guide.hidden = true; els.guideFrame.removeAttribute("src"); }
+els.guideOpen.addEventListener("click", () => openGuide());
+els.guideClose.addEventListener("click", closeGuide);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !els.guide.hidden) closeGuide(); });
+
+els.explain.checked = store.get("vietify.explain") !== "0";
+els.explain.addEventListener("change", () => {
+  store.set("vietify.explain", els.explain.checked ? "1" : "0");
+  if (state.lastSource && state.lastSingle && currentMode() === "all") convert();
+});
+
 // ---- wiring --------------------------------------------------------------
 els.uiLanguage.replaceChildren(...Object.entries(UI_LANGUAGES).map(([v, name]) => new Option(name, v, false, v === state.ui)));
 els.uiLanguage.addEventListener("change", () => {
@@ -405,7 +484,7 @@ els.uiLanguage.addEventListener("change", () => {
 });
 els.convert.addEventListener("click", convert);
 els.text.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); convert(); } });
-els.language.addEventListener("change", () => { stopSpeech(); updateSpeakButton(); store.set("vietify.lang", currentLanguage()); });
+els.language.addEventListener("change", () => { stopSpeech(); updateSpeakButton(); renderOptions(); store.set("vietify.lang", currentLanguage()); });
 els.speak.addEventListener("click", toggleSpeech);
 els.browse.addEventListener("click", () => els.file.click());
 els.file.addEventListener("change", () => loadFile(els.file.files[0]));
@@ -420,7 +499,7 @@ els.drop.addEventListener("drop", (e) => loadFile(e.dataTransfer?.files?.[0]));
 
 const savedLanguage = store.get("vietify.lang");
 renderStaticText();
-if (LANGUAGES.includes(savedLanguage)) { els.language.value = savedLanguage; updateSpeakButton(); }
+if (LANGUAGES.includes(savedLanguage)) { els.language.value = savedLanguage; updateSpeakButton(); renderOptions(); }
 setStatus("loading_engine");
 ensureEngine().then(
   () => { if (state.statusKey === "loading_engine") setStatus("ready"); },

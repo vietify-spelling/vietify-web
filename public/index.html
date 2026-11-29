@@ -15,10 +15,13 @@
         <h1>Vietify</h1>
         <p class="tagline" data-i18n="tagline"></p>
       </div>
-      <label class="ui-lang">
+      <div class="top-tools">
+        <button id="guide-open" type="button" class="btn" data-i18n="guide"></button>
+        <label class="ui-lang">
         <span class="sr-only" data-i18n="interface_language"></span>
         <select id="ui-language" aria-label="Interface language"></select>
-      </label>
+        </label>
+      </div>
     </div>
   </header>
 
@@ -54,9 +57,12 @@
         </fieldset>
       </div>
 
+      <div id="lang-options" class="options" hidden></div>
+
       <div class="actions">
         <button id="convert" type="button" class="btn primary"><span data-i18n="convert"></span> <kbd data-i18n="convert_hint"></kbd></button>
         <button id="interleave-open" type="button" class="btn" hidden data-i18n="interleave"></button>
+        <label class="check"><input id="explain" type="checkbox" checked> <span data-i18n="explain"></span></label>
         <p id="status" class="status" role="status" aria-live="polite"></p>
       </div>
     </section>
@@ -77,6 +83,15 @@
     </div>
     <div id="interleave-body" class="overlay-body" tabindex="-1"></div>
   </div>
+
+  <aside id="guide-drawer" class="drawer" aria-labelledby="guide-title" hidden>
+    <div class="drawer-bar">
+      <h2 id="guide-title" data-i18n="guide"></h2>
+      <a id="guide-link" class="btn" href="guide/chung.html" target="_blank" rel="noopener" data-i18n="guide_page"></a>
+      <button id="guide-close" type="button" class="btn" data-i18n="guide_close"></button>
+    </div>
+    <iframe id="guide-frame" title="Guide"></iframe>
+  </aside>
 
   <script type="module" src="js/ui/app.js"></script>
 </body>

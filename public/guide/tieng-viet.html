@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chữ và âm tiếng Việt</title>
+<style>:root {
+  --bg: #faf7f2; --surface: #ffffff; --text: #1f1b16; --muted: #6b645a; --line: #ddd5c8;
+  --accent: #b8332a; --soft: #f3eee6; --matched: #0f766e; --adapted: #c2410c;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17140f; --surface: #221e17; --text: #f1ece3; --muted: #a69d8f; --line: #3b352b;
+    --accent: #e0584d; --soft: #2c271f; --matched: #2dd4bf; --adapted: #fb923c;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+nav.pages { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 0.9rem; position: sticky; top: 0; }
+nav.pages a { color: var(--muted); text-decoration: none; }
+nav.pages a[aria-current] { color: var(--accent); font-weight: 600; }
+main { max-width: 760px; margin: 0 auto; padding: 8px 16px 64px; }
+h1 { font-size: 1.7rem; margin: 1.2rem 0 0.4rem; }
+h2 { font-size: 1.2rem; margin: 2.2rem 0 0.3rem; padding-top: 0.6rem; border-top: 1px solid var(--line); scroll-margin-top: 3.2rem; }
+h3 { font-size: 1.02rem; margin: 1.4rem 0 0.2rem; scroll-margin-top: 3.2rem; }
+h2:target, h3:target { background: var(--soft); }
+p { margin: 0.5em 0; }
+code { background: var(--soft); padding: 0.05em 0.35em; border-radius: 4px; font-size: 0.95em; }
+a { color: var(--accent); }
+.toc { columns: 2; list-style: none; padding: 0; margin: 0.6rem 0 0; font-size: 0.9rem; }
+.toc li { break-inside: avoid; padding: 1px 0; }
+.badge { font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; vertical-align: middle; border: 1px solid currentColor; margin-left: 6px; }
+.badge.matched { color: var(--matched); }
+.badge.adapted { color: var(--adapted); }
+.note { color: var(--muted); font-size: 0.9rem; margin: 0.1em 0 0.4em; font-style: italic; }
+.examples { margin: 0.6em 0; font-size: 0.92rem; }
+.examples ul { margin: 0.2em 0; padding-left: 1.2em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 0.8em 0; }
+th, td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+.embed nav.pages, .embed .toc { display: none; }
+.embed main { padding-top: 0; }
+@media (max-width: 560px) { .toc { columns: 1; } }
+</style>
+<script>if (location.search.includes("embed")) document.documentElement.classList.add("embed");</script>
+</head>
+<body>
+<nav class="pages"><a href="chung.html">Cách Vietify hoạt động</a> <a href="fr.html">Tiếng Pháp</a> <a href="en.html">Tiếng Anh</a> <a href="de.html">Tiếng Đức</a> <a href="es.html">Tiếng Tây Ban Nha</a> <a href="ru.html">Tiếng Nga</a> <a href="zh.html">Tiếng Trung (pinyin)</a> <a href="ja.html">Tiếng Nhật (Hepburn)</a> <a href="ko.html">Tiếng Hàn (Hangul)</a> <a href="tieng-viet.html" aria-current="page">Chữ và âm tiếng Việt</a></nav>
+<main>
+<ul class="toc"><li><a href="#vi-001">Quy tắc chính tả áp dụng sau khi chọn chữ</a></li><li><a href="#vi-002">Cách chọn chữ cho các âm nước ngoài</a></li><li><a href="#vi-005-note">Chữ ngoài quốc ngữ</a></li><li><a href="#vi-017">Thanh điệu</a></li></ul>
+<h1>Chữ và âm tiếng Việt</h1>
+<p>Trang này nói về phía tiếng Việt: Vietify viết bằng chữ quốc ngữ, nên cần biết mỗi chữ đại diện cho âm nào. Đây là phần tra cứu kỹ thuật; khi rê chuột lên một âm, thẻ giải thích <strong>không</strong> nhắc các quy tắc chính tả dưới đây.</p>
+<p>Hệ thống âm tiếng Việt mà chữ viết đại diện là sự pha trộn các phương ngữ, nghiêng về giọng Hà Nội. Mỗi chữ dưới đây là một lựa chọn có chủ ý.</p>
+<h2 id="vi-001">Quy tắc chính tả áp dụng sau khi chọn chữ</h2>
+<p><strong>Tóm tắt:</strong> sau khi chọn chữ cho từng âm, Vietify áp dụng chính tả quốc ngữ: <code>c/k/qu</code>, <code>g/gh</code>, <code>ng/ngh</code>, <code>ng→nh</code>, <code>c→ch</code>, <code>oa/uy</code>, <code>i/y</code>.</p>
+<ul><li><strong>c / k / qu:</strong> <code>k</code> trước <code>i y e ê</code>, <code>c</code> trước các nguyên âm khác; âm đệm /w/ sau <code>k</code> thành <code>qu</code> (<code>qua</code>, <code>quê</code>, <code>quy</code>).</li><li><strong>g / gh, ng / ngh:</strong> <code>gh</code>, <code>ngh</code> trước <code>i e ê</code>.</li><li><strong>gi + i:</strong> viết <code>gi</code>, không viết <code>gii</code>.</li><li><strong>nh, ch cuối:</strong> <code>ng</code> cuối thành <code>nh</code> sau <code>i</code>, <code>ê</code> (<em>xinh</em>); <code>c</code> cuối thành <code>ch</code> sau <code>e ê i</code> (<em>xich</em>), trừ sau <code>iê</code>, <code>yê</code> (<em>tiếng</em>, <em>tiếc</em>).</li><li><strong>i / y:</strong> âm /i/ viết <code>i</code>; <code>y</code> chỉ sau <code>u</code>/<code>qu</code> (<code>quy</code>), trong <code>ây</code>/<code>ay</code>, và đầu âm tiết trước <code>ê</code> (<em>yêu</em>).</li><li><strong>oa, oe, uy:</strong> <code>wa wi we</code> → <code>oa uy oe</code>.</li></ul>
+<h2 id="vi-002">Cách chọn chữ cho các âm nước ngoài</h2>
+<p><strong>Tóm tắt:</strong> mỗi lựa chọn dưới đây nhắm vào cách đọc của người Hà Nội và người Sài Gòn cùng lúc.</p>
+<table><thead><tr><th>âm nguồn</th><th>viết</th><th>Hà Nội đọc</th><th>Sài Gòn đọc</th></tr></thead><tbody>
+<tr><td>s</td><td><code>x</code></td><td>s</td><td>s</td></tr>
+<tr><td>ʃ ʂ ɕ</td><td><code>s</code> (Thuần Việt, tiếng Nga) / <code>sh</code> (tiếng Pháp)</td><td>s</td><td>ʂ</td></tr>
+<tr><td>z</td><td><code>z</code></td><td>không có (không bản địa)</td><td>không có</td></tr>
+<tr><td>j đầu âm tiết</td><td><code>y</code></td><td>j</td><td>j</td></tr>
+<tr><td>ʒ, dʒ</td><td><code>gi</code></td><td>z</td><td>j</td></tr>
+<tr><td>r, ɹ</td><td><code>r</code></td><td>z</td><td>ɹ / ʐ / r</td></tr>
+<tr><td>tɹ</td><td><code>tr</code></td><td>c</td><td>ʈ</td></tr>
+<tr><td>tʃ</td><td><code>ch</code></td><td>c</td><td>c</td></tr>
+<tr><td>d</td><td><code>đ</code></td><td>ɗ</td><td>ɗ</td></tr>
+<tr><td>v</td><td><code>v</code></td><td>v</td><td>j (nói thân mật)</td></tr>
+<tr><td>x, ç</td><td><code>kh</code></td><td>x</td><td>kʰ / x</td></tr>
+</tbody></table>
+<h2 id="vi-005-note">Chữ ngoài quốc ngữ</h2>
+<p><strong>Tóm tắt:</strong> Thuần Việt được dùng <code>z w f j</code> và <code>sh zh ts</code> vì người Việt quen và chúng giữ âm khỏi lẫn. Sát âm còn dùng thêm ký hiệu IPA và dấu phụ cho âm tiếng Việt không có.</p>
+<h2 id="vi-017">Thanh điệu</h2>
+<p><strong>Tóm tắt:</strong> chỉ tiếng Trung có thanh. Thanh 1 viết bằng dấu <code>¯</code>, thanh 2 sắc, thanh 3 hỏi, thanh 4 huyền, thanh nhẹ không dấu. Ngôn ngữ khác không có thanh, kể cả âm tiết kết thúc bằng <code>p t c ch</code>.</p>
+</main>
+</body>
+</html>

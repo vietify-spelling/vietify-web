@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🇻🇳 Vietify-web
+# 🇻🇳✨ Vietify-web
 
 **Give foreign pronunciation a Vietnamese-style spelling.**
 
@@ -18,7 +18,7 @@
 >
 > Type or paste text (or drop a `.txt` file), pick a language, and get the Vietnamese-style spelling. Works on phone and desktop. Nothing is uploaded: everything runs locally in your browser.
 
-Supports **English (UK/US), French, German, Russian, Mandarin (pinyin), Japanese (Hepburn)** and raw **IPA** input. The interface is in **Tiếng Việt** or **English**.
+Supports **English (UK/US), French, German, Spanish (Spain/Latin America), Russian, Mandarin (pinyin), Japanese (Hepburn), Korean (Hangul)** and raw **IPA** input. The interface is in **Tiếng Việt** or **English**.
 
 ---
 
@@ -41,18 +41,20 @@ This is the browser version of the Python tool Vietify (itself based on [ipa-to-
 
 ### 1. Enter your text
 
-Type or paste text, or drop / browse a UTF-8 `.txt` file. Mandarin takes **pinyin** (`ni3 hao3`), Japanese takes **Hepburn romaji** (`konnichiwa`), not hanzi or kana.
+Type or paste text, or drop / browse a UTF-8 `.txt` file. Mandarin takes **pinyin** (`ni3 hao3`), Japanese takes **Hepburn romaji** (`konnichiwa`), Korean takes **Hangul** (`한국말`), not hanzi or kana.
 
 ### 2. Pick a language and mode
 
 | Mode | What it does |
 | --- | --- |
 | 😊 **Default** | Shows all three results below. |
-| 🤓 **Weak** (*Sát*) | Keeps foreign sounds as they are. |
-| 🤪 **Strong** (*Việt hóa mạnh*) | Replaces sounds Vietnamese lacks with close Vietnamese ones. |
+| 🤓 **Close** (*Sát âm*) | Keeps more of the original sounds, with letters Vietnamese does not have. |
+| 🤪 **Native** (*Thuần Việt*) | Adapts harder to Vietnamese: sounds it lacks are replaced, vowels are inserted where needed. |
 | 💯 **IPA** | The IPA pronunciation only. |
 
-A loaded **file** is converted line by line (IPA, strong and weak for every line) and can be downloaded as a `.txt`.
+Some languages have **options** (shown under the language): French liaison and `r`, English words inside French text, Mandarin tone sandhi, Japanese long vowels and spelling, Korean sound rules across a space. They are the CLI's `-o name=value`.
+
+A loaded **file** is converted line by line (IPA, native and close for every line) and can be downloaded as a `.txt`.
 
 ### 3. Convert, listen, compare
 
@@ -60,13 +62,14 @@ A loaded **file** is converted line by line (IPA, strong and weak for every line
 - **So sánh từng câu** (*Compare sentence by sentence*) opens a full-screen view, one block per sentence:
 
 ```text
- GỐC    Bonjour tout le monde.
- IPA    bɔ̃ʒuʁ tulmɔ̃d.
- SÁT    bông-ʒuʁ tul-môngd.
- MẠNH   bông-giuc tu-mông-đơ.
+ GỐC        Bonjour tout le monde.
+ IPA        bɔ̃ʒuʁ tulmɔ̃d.
+ SÁT ÂM     bông-ʒuʁ tul-môngd.
+ THUẦN VIỆT bông-giuc tu-lơ-mông-đơ.
 ```
 
   **Select words** in any line and the matching words light up in all four lines — even when eSpeak fuses several words into one. <kbd>Esc</kbd> or **Thoát** returns to the converter.
+- **Giải thích âm khi rê chuột** (*Explain sounds on hover*, on by default; mode *All*): hover (or tap) a sound in the IPA line, or its letters in a spelling line, and the matching parts light up in all three lines. A small card says in Vietnamese what the sound became in **Sát âm** and **Thuần Việt**, whether it is a *Khớp* (matched) or *Thích nghi* (adapted) sound, and how to pronounce it compared with Vietnamese sounds; **FR-103 ›** opens that section of the guide in a side drawer. The **Hướng dẫn** button opens the guide (one page per language, also `public/guide/*.html`).
 
 ---
 
@@ -74,12 +77,12 @@ A loaded **file** is converted line by line (IPA, strong and weak for every line
 
 ```text
           ┌────────────┐   ┌──────────────┐   ┌────────────────┐
- text ───▶│ eSpeak NG  │──▶│ normalise    │──▶│ parse + rules  │──▶ weak / strong
+ text ───▶│ eSpeak NG  │──▶│ normalise    │──▶│ parse + rules  │──▶ close / native
           │ (WASM, IPA)│   │ IPA quirks   │   │ per syllable   │
           └────────────┘   └──────────────┘   └────────────────┘
 ```
 
-Everything is plain static files: no server, no build step, no framework. The Python pipeline was ported function by function, and a test suite replays **400+ results from the Python version** and requires identical output.
+Everything is plain static files: no server, no build step, no framework. The Python pipeline was ported function by function, and a test suite replays **480+ results from the Python version** (every language, both modes, the options) and requires identical output.
 
 ---
 
@@ -88,14 +91,16 @@ Everything is plain static files: no server, no build step, no framework. The Py
 | Path | Purpose |
 | --- | --- |
 | `public/` | The deployable site (HTML, CSS, JS, WASM). |
-| `public/js/core/` | Parsers and converters ported from Python. |
+| `public/js/core/` | Parsers, rule lookup and converters ported from Python; `rules.generated.js` holds the Python tables (generated). |
 | `public/js/phonemize.js`, `pipeline.js` | The `phonemizer` replacement and the text → Vietnamese pipeline. |
 | `public/js/align.js`, `interleave.js` | Sentence splitting and word alignment for the comparison view. |
-| `public/espeak/` | eSpeak NG 1.51 as WebAssembly, with English/French/German/Russian/Mandarin/Japanese data (≈ 2.4 MB gzipped). |
+| `public/js/core/trace.js`, `explain.js`, `ui/explain-ui.js` | The trace (which IPA piece wrote which letters), the guide lookup, and the hover view. |
+| `userGuide/phoneme_mapping/` | The guide sources (Vietnamese Markdown, one page per language). |
+| `public/guide/` | The guide built from them (`*.html`, `index.json`; generated, see below). |
+| `public/espeak/` | eSpeak NG 1.51 as WebAssembly, with English/French/German/Spanish/Russian/Mandarin/Japanese/Korean data (≈ 2.4 MB gzipped). |
 | `wasm/` | Build script and C glue for the WebAssembly engine. |
 | `tools/` | Generate rule tables and the Python reference corpus. |
 | `test/` | Parity and alignment tests. |
-| `PORTING.md` | Design notes and known differences from the Python version. |
 
 ### Run locally
 
@@ -103,7 +108,11 @@ Everything is plain static files: no server, no build step, no framework. The Py
 npm run serve        # http://localhost:8080  (needs http, not file://)
 npm test             # Node ≥ 22, no dependencies
 npm run build:wasm   # rebuild the eSpeak engine (emsdk, autotools, espeak-ng 1.51 data)
+npm run build:guide  # userGuide/phoneme_mapping/*.md + ../vietify decisions -> public/guide/
+npm run lint:guide   # sounds of the decision examples and the corpus that no record covers
 ```
+
+**The guide.** Each language page is written in Vietnamese in `userGuide/phoneme_mapping/<lang>.md`: one `## FR-103 · title {#fr-103}` section per decision record with a one-line `**Tóm tắt:**` (shown in the hover card). What the build adds from the Python repo: the examples under each section (from the record's `Examples`), the summary table (from the rule tables), and which sounds a record explains (its `Covers:` line, GEN-019). After a decision changes: edit the record (and its `Covers:` line) in `../vietify/devDoc/decision/`, the section here, then `npm run export:rules && npm run export:golden && npm run build:guide && npm test`.
 
 ---
 

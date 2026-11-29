@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiếng Đức</title>
+<style>:root {
+  --bg: #faf7f2; --surface: #ffffff; --text: #1f1b16; --muted: #6b645a; --line: #ddd5c8;
+  --accent: #b8332a; --soft: #f3eee6; --matched: #0f766e; --adapted: #c2410c;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17140f; --surface: #221e17; --text: #f1ece3; --muted: #a69d8f; --line: #3b352b;
+    --accent: #e0584d; --soft: #2c271f; --matched: #2dd4bf; --adapted: #fb923c;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+nav.pages { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 0.9rem; position: sticky; top: 0; }
+nav.pages a { color: var(--muted); text-decoration: none; }
+nav.pages a[aria-current] { color: var(--accent); font-weight: 600; }
+main { max-width: 760px; margin: 0 auto; padding: 8px 16px 64px; }
+h1 { font-size: 1.7rem; margin: 1.2rem 0 0.4rem; }
+h2 { font-size: 1.2rem; margin: 2.2rem 0 0.3rem; padding-top: 0.6rem; border-top: 1px solid var(--line); scroll-margin-top: 3.2rem; }
+h3 { font-size: 1.02rem; margin: 1.4rem 0 0.2rem; scroll-margin-top: 3.2rem; }
+h2:target, h3:target { background: var(--soft); }
+p { margin: 0.5em 0; }
+code { background: var(--soft); padding: 0.05em 0.35em; border-radius: 4px; font-size: 0.95em; }
+a { color: var(--accent); }
+.toc { columns: 2; list-style: none; padding: 0; margin: 0.6rem 0 0; font-size: 0.9rem; }
+.toc li { break-inside: avoid; padding: 1px 0; }
+.badge { font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; vertical-align: middle; border: 1px solid currentColor; margin-left: 6px; }
+.badge.matched { color: var(--matched); }
+.badge.adapted { color: var(--adapted); }
+.note { color: var(--muted); font-size: 0.9rem; margin: 0.1em 0 0.4em; font-style: italic; }
+.examples { margin: 0.6em 0; font-size: 0.92rem; }
+.examples ul { margin: 0.2em 0; padding-left: 1.2em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 0.8em 0; }
+th, td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+.embed nav.pages, .embed .toc { display: none; }
+.embed main { padding-top: 0; }
+@media (max-width: 560px) { .toc { columns: 1; } }
+</style>
+<script>if (location.search.includes("embed")) document.documentElement.classList.add("embed");</script>
+</head>
+<body>
+<nav class="pages"><a href="chung.html">Cách Vietify hoạt động</a> <a href="fr.html">Tiếng Pháp</a> <a href="en.html">Tiếng Anh</a> <a href="de.html" aria-current="page">Tiếng Đức</a> <a href="es.html">Tiếng Tây Ban Nha</a> <a href="ru.html">Tiếng Nga</a> <a href="zh.html">Tiếng Trung (pinyin)</a> <a href="ja.html">Tiếng Nhật (Hepburn)</a> <a href="ko.html">Tiếng Hàn (Hangul)</a> <a href="tieng-viet.html">Chữ và âm tiếng Việt</a></nav>
+<main>
+<ul class="toc"><li><a href="#de-table">Bảng tra nhanh</a></li><li><a href="#de-001">DE-001 · Phụ âm đầu có sẵn trong tiếng Việt</a></li><li><a href="#de-002">DE-002 · Nguyên âm có sẵn</a></li><li><a href="#de-003">DE-003 · Nguyên âm đôi</a></li><li><a href="#de-004">DE-004 · Phụ âm cuối có sẵn</a></li><li><a href="#de-101">DE-101 · Nguyên âm tròn môi: y ʏ ø œ</a></li><li><a href="#de-102">DE-102 · Âm ich và ach: ç x</a></li><li><a href="#de-103">DE-103 · Âm bật xát: ts pf tʃ</a></li><li><a href="#de-104">DE-104 · sch và các cụm sch-</a></li><li><a href="#de-105">DE-105 · r sau nguyên âm</a></li><li><a href="#de-106">DE-106 · Đuôi -er</a></li><li><a href="#de-107">DE-107 · Độ dài nguyên âm</a></li><li><a href="#de-108">DE-108 · Phụ âm cuối tiếng Việt không có</a></li><li><a href="#de-109">DE-109 · Cụm phụ âm</a></li><li><a href="#de-110">DE-110 · Bật hơi, âm tắc thanh hầu, trọng âm</a></li><li><a href="#de-111">DE-111 · Âm UR của eSpeak</a></li></ul>
+<h1>Tiếng Đức</h1>
+<p>Vietify lấy phiên âm IPA của eSpeak NG cho tiếng Đức rồi viết lại bằng chữ quốc ngữ. Hai chế độ: <strong>Sát âm</strong> (giữ thêm âm gốc, được dùng chữ tiếng Việt không có) và <strong>Thuần Việt</strong> (ép về âm tiếng Việt, chèn <code>ơ</code> khi cần). Xem <a href="chung.html">Cách Vietify hoạt động</a>.</p>
+<p>Độ dài nguyên âm không được viết (<em>Staat</em> và <em>Stadt</em> viết giống nhau). Trọng âm không được viết.</p>
+<h2 id="de-table">Bảng tra nhanh</h2>
+<p>Cách viết cơ bản của từng âm (có thể đổi theo ngữ cảnh, xem từng mục).</p>
+<table><thead><tr><th>IPA</th><th>vị trí</th><th>Sát âm</th><th>Thuần Việt</th><th>mục</th></tr></thead><tbody>
+<tr><td>b</td><td>đầu</td><td><code>b</code></td><td><code>b</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>d</td><td>đầu</td><td><code>đ</code></td><td><code>đ</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>ɡ</td><td>đầu</td><td><code>g</code></td><td><code>g</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>p</td><td>đầu</td><td><code>p</code></td><td><code>p</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>t</td><td>đầu</td><td><code>t</code></td><td><code>t</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>k</td><td>đầu</td><td><code>k</code></td><td><code>k</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>m</td><td>đầu</td><td><code>m</code></td><td><code>m</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>n</td><td>đầu</td><td><code>n</code></td><td><code>n</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>l</td><td>đầu</td><td><code>l</code></td><td><code>l</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>f</td><td>đầu</td><td><code>ph</code></td><td><code>ph</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>v</td><td>đầu</td><td><code>v</code></td><td><code>v</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>h</td><td>đầu</td><td><code>h</code></td><td><code>h</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>z</td><td>đầu</td><td><code>z</code></td><td><code>z</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>s</td><td>đầu</td><td><code>x</code></td><td><code>x</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>j</td><td>đầu</td><td><code>y</code></td><td><code>y</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>ŋ</td><td>đầu</td><td><code>ng</code></td><td><code>ng</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>r</td><td>đầu</td><td><code>g</code></td><td><code>g</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>ɾ</td><td>đầu</td><td>—</td><td>—</td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>j</td><td>giữa</td><td><code>i</code></td><td><code>i</code></td><td><a href="#de-001">DE-001</a></td></tr>
+<tr><td>i</td><td>vần</td><td><code>i</code></td><td><code>i</code></td><td><a href="#de-002">DE-002</a></td></tr>
+<tr><td>ɪ</td><td>vần</td><td><code>i</code></td><td><code>i</code></td><td><a href="#de-002">DE-002</a></td></tr>
+<tr><td>u</td><td>vần</td><td><code>u</code></td><td><code>u</code></td><td><a href="#de-002">DE-002</a></td></tr>
+<tr><td>ʊ</td><td>vần</td><td><code>u</code></td><td><code>u</code></td><td><a href="#de-002">DE-002</a></td></tr>
+<tr><td>e</td><td>vần</td><td><code>ê</code></td><td><code>ê</code></td><td><a href="#de-002">DE-002</a></td></tr>
+<tr><td>ɛ</td><td>vần</td><td><code>e</code></td><td><code>e</code></td><td><a href="#de-002">DE-002</a></td></tr>
+<tr><td>o</td><td>vần</td><td><code>ô</code></td><td><code>ô</code></td><td><a href="#de-002">DE-002</a></td></tr>
+<tr><td>ɔ</td><td>vần</td><td><code>o</code></td><td><code>o</code></td><td><a href="#de-002">DE-002</a></td></tr>
+<tr><td>a</td><td>vần</td><td><code>a</code></td><td><code>a</code></td><td><a href="#de-002">DE-002</a></td></tr>
+<tr><td>ɑ</td><td>vần</td><td><code>a</code></td><td><code>a</code></td><td><a href="#de-002">DE-002</a></td></tr>
+<tr><td>ə</td><td>vần</td><td><code>ơ</code></td><td><code>ơ</code></td><td><a href="#de-002">DE-002</a></td></tr>
+<tr><td>ɜ</td><td>vần</td><td>—</td><td>—</td><td><a href="#de-002">DE-002</a></td></tr>
+<tr><td>aɪ</td><td>vần</td><td><code>ai</code></td><td><code>ai</code></td><td><a href="#de-003">DE-003</a></td></tr>
+<tr><td>aʊ</td><td>vần</td><td><code>ao</code></td><td><code>ao</code></td><td><a href="#de-003">DE-003</a></td></tr>
+<tr><td>ɔʏ</td><td>vần</td><td><code>oi</code></td><td><code>oi</code></td><td><a href="#de-003">DE-003</a></td></tr>
+<tr><td>p</td><td>cuối</td><td><code>p</code></td><td><code>p</code></td><td><a href="#de-004">DE-004</a></td></tr>
+<tr><td>t</td><td>cuối</td><td><code>t</code></td><td><code>t</code></td><td><a href="#de-004">DE-004</a></td></tr>
+<tr><td>k</td><td>cuối</td><td><code>c</code></td><td><code>c</code></td><td><a href="#de-004">DE-004</a></td></tr>
+<tr><td>m</td><td>cuối</td><td><code>m</code></td><td><code>m</code></td><td><a href="#de-004">DE-004</a></td></tr>
+<tr><td>n</td><td>cuối</td><td><code>n</code></td><td><code>n</code></td><td><a href="#de-004">DE-004</a></td></tr>
+<tr><td>ŋ</td><td>cuối</td><td><code>ng</code></td><td><code>ng</code></td><td><a href="#de-004">DE-004</a></td></tr>
+<tr><td>y</td><td>vần</td><td><code>ü</code></td><td><code>uy</code></td><td><a href="#de-101">DE-101</a></td></tr>
+<tr><td>ʏ</td><td>vần</td><td><code>ü</code></td><td><code>uy</code></td><td><a href="#de-101">DE-101</a></td></tr>
+<tr><td>ø</td><td>vần</td><td><code>ö</code></td><td><code>ơ</code></td><td><a href="#de-101">DE-101</a></td></tr>
+<tr><td>œ</td><td>vần</td><td><code>ö</code></td><td><code>ơ</code></td><td><a href="#de-101">DE-101</a></td></tr>
+<tr><td>ɥ</td><td>giữa</td><td><code>uy</code></td><td><code>uy</code></td><td><a href="#de-101">DE-101</a></td></tr>
+<tr><td>ç</td><td>đầu</td><td><code>kh</code></td><td><code>kh</code></td><td><a href="#de-102">DE-102</a></td></tr>
+<tr><td>x</td><td>đầu</td><td><code>kh</code></td><td><code>kh</code></td><td><a href="#de-102">DE-102</a></td></tr>
+<tr><td>ç</td><td>cuối</td><td><code>kh</code></td><td><code>c</code></td><td><a href="#de-102">DE-102</a></td></tr>
+<tr><td>x</td><td>cuối</td><td><code>kh</code></td><td><code>c</code></td><td><a href="#de-102">DE-102</a></td></tr>
+<tr><td>pf</td><td>đầu</td><td><code>pf</code></td><td><code>ph</code></td><td><a href="#de-103">DE-103</a></td></tr>
+<tr><td>tʃ</td><td>đầu</td><td><code>ch</code></td><td><code>ch</code></td><td><a href="#de-103">DE-103</a></td></tr>
+<tr><td>pf</td><td>cuối</td><td><code>pf</code></td><td><code>p</code></td><td><a href="#de-103">DE-103</a></td></tr>
+<tr><td>tʃ</td><td>cuối</td><td><code>ch</code></td><td><code>ch</code></td><td><a href="#de-103">DE-103</a></td></tr>
+<tr><td>ʦ</td><td>cuối</td><td><code>ts</code></td><td><code>t</code></td><td><a href="#de-103">DE-103</a></td></tr>
+<tr><td>ʃ</td><td>đầu</td><td><code>sh</code></td><td><code>sh</code></td><td><a href="#de-104">DE-104</a></td></tr>
+<tr><td>ʃ</td><td>cuối</td><td><code>sh</code></td><td><code>sh</code></td><td><a href="#de-104">DE-104</a></td></tr>
+<tr><td>r</td><td>cuối</td><td><code>r</code></td><td><code>r</code></td><td><a href="#de-105">DE-105</a></td></tr>
+<tr><td>ɐ</td><td>vần</td><td><code>a</code></td><td><code>a</code></td><td><a href="#de-106">DE-106</a></td></tr>
+<tr><td>b</td><td>cuối</td><td><code>b</code></td><td><code>p</code></td><td><a href="#de-108">DE-108</a></td></tr>
+<tr><td>d</td><td>cuối</td><td><code>d</code></td><td><code>t</code></td><td><a href="#de-108">DE-108</a></td></tr>
+<tr><td>ɡ</td><td>cuối</td><td><code>g</code></td><td><code>c</code></td><td><a href="#de-108">DE-108</a></td></tr>
+<tr><td>f</td><td>cuối</td><td><code>f</code></td><td><code>p</code></td><td><a href="#de-108">DE-108</a></td></tr>
+<tr><td>v</td><td>cuối</td><td><code>v</code></td><td><code>p</code></td><td><a href="#de-108">DE-108</a></td></tr>
+<tr><td>s</td><td>cuối</td><td><code>s</code></td><td><code>t</code></td><td><a href="#de-108">DE-108</a></td></tr>
+<tr><td>z</td><td>cuối</td><td><code>z</code></td><td><code>t</code></td><td><a href="#de-108">DE-108</a></td></tr>
+<tr><td>l</td><td>cuối</td><td><code>l</code></td><td>—</td><td><a href="#de-108">DE-108</a></td></tr>
+<tr><td>tʰ</td><td>đầu</td><td><code>th</code></td><td><code>th</code></td><td><a href="#de-110">DE-110</a></td></tr>
+</tbody></table>
+<h2 id="de-001">DE-001 · Phụ âm đầu có sẵn trong tiếng Việt <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> b d g p t k m n l f v h z s j ŋ viết <code>b đ g p t c/k m n l ph v h z x y ng</code>. r Đức viết <code>g</code> ở cả hai chế độ.</p>
+<p>r Đức thường là âm cuống lưỡi [ʁ], gần <code>g</code> tiếng Việt [ɣ] hơn <code>r</code>. Đây là ngoại lệ so với các ngôn ngữ khác (xem <a href="chung.html#vi-007">VI-007</a>).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>gut</em> → Sát âm <code>gut</code> · Thuần Việt <code>gut</code></li><li><em>Sohn</em> → Sát âm <code>zôn</code> · Thuần Việt <code>zôn</code></li><li><em>ja</em> → Sát âm <code>ya</code> · Thuần Việt <code>ya</code></li><li><em>Rücken</em> → Sát âm <code>gü-cân</code> · Thuần Việt <code>guy-cân</code></li><li><em>Brot</em> → Sát âm <code>b-gôt</code> · Thuần Việt <code>bơ-gôt</code></li></ul></div>
+<h2 id="de-002">DE-002 · Nguyên âm có sẵn <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> i ɪ u ʊ e ɛ o ɔ a ə → <code>i i u u ê e ô o a ơ</code>. Dài hay ngắn viết như nhau.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>Lied</em> → Sát âm <code>lit</code> · Thuần Việt <code>lit</code></li><li><em>See</em> → Sát âm <code>zê</code> · Thuần Việt <code>zê</code></li><li><em>Bett</em> → Sát âm <code>bet</code> · Thuần Việt <code>bet</code></li><li><em>Brot</em> → Sát âm <code>b-gôt</code> · Thuần Việt <code>bơ-gôt</code></li><li><em>Mann</em> → Sát âm <code>man</code> · Thuần Việt <code>man</code></li></ul></div>
+<h2 id="de-003">DE-003 · Nguyên âm đôi <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> <code>aɪ</code>→<code>ai</code>, <code>aʊ</code>→<code>ao</code>, <code>ɔʏ</code>→<code>oi</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>Zeit</em> → Sát âm <code>tsai-t</code> · Thuần Việt <code>tsai-tơ</code></li><li><em>Haus</em> → Sát âm <code>hao-x</code> · Thuần Việt <code>hao-xơ</code></li><li><em>Leute</em> → Sát âm <code>loi-tơ</code> · Thuần Việt <code>loi-tơ</code></li><li><em>Eule</em> → Sát âm <code>oi-lơ</code> · Thuần Việt <code>oi-lơ</code></li></ul></div>
+<h2 id="de-004">DE-004 · Phụ âm cuối có sẵn <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> p t k m n ŋ cuối âm tiết viết <code>p t c m n ng</code>. eSpeak đã làm vô thanh hóa cuối từ (<em>Tag</em> đọc như <em>Tak</em>).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>Bett</em> → Sát âm <code>bet</code> · Thuần Việt <code>bet</code></li><li><em>jung</em> → Sát âm <code>yung</code> · Thuần Việt <code>yung</code></li><li><em>Weg</em> → Sát âm <code>vêch</code> · Thuần Việt <code>vêch</code></li></ul></div>
+<h2 id="de-101">DE-101 · Nguyên âm tròn môi: y ʏ ø œ <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> y ʏ = <code>i</code> với môi tròn như <code>u</code>; ø œ = <code>ê</code>/<code>e</code> tròn môi. Gần <code>uy</code>/<code>ơ</code>. Sát âm <code>ü ö ö</code>, Thuần Việt <code>uy ơ ơ</code>.</p>
+<p>Cách đọc thật: đặt lưỡi như khi nói <code>i</code> (hoặc <code>ê</code>, <code>e</code>) rồi tròn môi như khi nói <code>u</code>. Gần nhất: y nghe như <code>uy</code> nói nhanh; ø và œ nghe như <code>ơ</code>, <code>ê</code> hoặc <code>âu</code> tùy người nghe.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>Müller</em> → Sát âm <code>mü-la</code> · Thuần Việt <code>muy-la</code></li><li><em>schön</em> → Sát âm <code>shön</code> · Thuần Việt <code>shơn</code></li><li><em>Hölle</em> → Sát âm <code>hö-lơ</code> · Thuần Việt <code>hơ-lơ</code></li></ul></div>
+<h2 id="de-102">DE-102 · Âm ich và ach: ç x <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> ç (<em>ich</em>, xì nhẹ ở ngạc cứng) và x (<em>Bach</em>, xát ở cuống lưỡi) đều gần <code>kh</code>, ç còn gần <code>h</code>/<code>x</code>. Viết <code>kh</code> ở đầu âm tiết; cuối âm tiết Sát âm <code>kh</code>, Thuần Việt <code>c</code> (<code>ich</code> sau <code>i</code>/<code>e</code>).</p>
+<p>Cách đọc thật: ç đặt lưỡi như <code>i</code> rồi thổi hơi xát; x đặt lưỡi sát cuống họng như <code>kh</code> tiếng Việt nhưng mạnh hơn.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>ich</em> → Sát âm <code>ikh</code> · Thuần Việt <code>ich</code></li><li><em>ach</em> → Sát âm <code>akh</code> · Thuần Việt <code>ac</code></li><li><em>Chemie</em> → Sát âm <code>khê-mi</code> · Thuần Việt <code>khê-mi</code></li><li><em>lachen</em> → Sát âm <code>la-khân</code> · Thuần Việt <code>la-khân</code></li></ul></div>
+<h2 id="de-103">DE-103 · Âm bật xát: ts pf tʃ <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> <code>ts</code> (<em>Zeit</em>) viết <code>ts</code>; <code>pf</code> (<em>Pferd</em>) hai âm dính liền, gần <code>ph</code>/<code>p</code>: Sát âm <code>pf</code>, Thuần Việt <code>ph</code> (cuối từ <code>p</code>); <code>tʃ</code> viết <code>ch</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>Zug</em> → Sát âm <code>tsuc</code> · Thuần Việt <code>tsuc</code></li><li><em>Pfanne</em> → Sát âm <code>pfa-nơ</code> · Thuần Việt <code>pha-nơ</code></li></ul></div>
+<h2 id="de-104">DE-104 · sch và các cụm sch- <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> ʃ (<em>schön</em>) viết <code>sh</code>. <code>ʃt</code>, <code>ʃp</code> đầu từ: ʃ thành âm tiết riêng (Sát âm <code>sh</code> trần, Thuần Việt <code>shơ</code>). ʃ cuối từ: Sát âm giữ <code>sh</code>, Thuần Việt tách <code>shơ</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>Stadt</em> → Sát âm <code>sh-tat</code> · Thuần Việt <code>shơ-tat</code></li><li><em>Tisch</em> → Sát âm <code>thish</code> · Thuần Việt <code>thi-shơ</code></li><li><em>sprechen</em> → Sát âm <code>sh-p-ghe-khân</code> · Thuần Việt <code>shơ-pơ-ghe-khân</code></li></ul></div>
+<h2 id="de-105">DE-105 · r sau nguyên âm <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> r cuối âm tiết đọc như nguyên âm nhẹ (<em>Uhr</em>, <em>Haar</em>), không viết thành phụ âm: nguyên âm + r tra theo bảng (<code>i</code>+r → <code>ia</code>/<code>iê</code>, <code>a</code>+r → <code>a</code>/<code>a-ơ</code>...).</p>
+<p>Giống cách tiếng Việt bỏ r cuối từ vay mượn. Bảng đầy đủ nằm ở trang kỹ thuật của dự án.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>Bier</em> → Sát âm <code>bia</code> · Thuần Việt <code>bia</code></li><li><em>Uhr</em> → Sát âm <code>ua</code> · Thuần Việt <code>ua</code></li><li><em>Tür</em> → Sát âm <code>thüa</code> · Thuần Việt <code>thuya</code></li><li><em>Herr</em> → Sát âm <code>he-ơ</code> · Thuần Việt <code>he</code></li><li><em>Jahr</em> → Sát âm <code>ya-ơ</code> · Thuần Việt <code>ya</code></li><li><em>Ohr</em> → Sát âm <code>ô-ơ</code> · Thuần Việt <code>ô</code></li><li><em>Jörg</em> → Sát âm <code>iö-ơ-k</code> · Thuần Việt <code>yơ-cơ</code></li><li><em>Wurst</em> → Sát âm <code>vuô-x-t</code> · Thuần Việt <code>vuô-xơ-tơ</code></li></ul></div>
+<h2 id="de-106">DE-106 · Đuôi -er <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> -er không nhấn (<em>Lehrer</em>) đọc là ɐ, viết <code>a</code> ở cả hai chế độ.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>Mutter</em> → Sát âm <code>mu-ta</code> · Thuần Việt <code>mu-ta</code></li><li><em>Wasser</em> → Sát âm <code>va-xa</code> · Thuần Việt <code>va-xa</code></li><li><em>Bücher</em> → Sát âm <code>bü-kha</code> · Thuần Việt <code>buy-kha</code></li><li><em>Fenster</em> → Sát âm <code>phen-x-ta</code> · Thuần Việt <code>phen-xơ-ta</code></li></ul></div>
+<h2 id="de-107">DE-107 · Độ dài nguyên âm <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> nguyên âm dài và ngắn viết giống nhau (<em>Staat</em> = <em>Stadt</em>).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>Vater</em> → Sát âm <code>pha-ta</code> · Thuần Việt <code>pha-ta</code></li><li><em>Zahn</em> → Sát âm <code>tsan</code> · Thuần Việt <code>tsan</code></li><li><em>Mann</em> → Sát âm <code>man</code> · Thuần Việt <code>man</code></li></ul></div>
+<h2 id="de-108">DE-108 · Phụ âm cuối tiếng Việt không có <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> Sát âm giữ phụ âm; Thuần Việt đổi <code>s z</code>→<code>t</code>, <code>f v</code>→<code>p</code>, <code>ts</code>→<code>t</code>, <code>pf</code>→<code>p</code>, <code>ç x</code>→<code>c</code>. <code>l</code> cuối tách <code>lơ</code>. <code>ts</code> sau nguyên âm là một âm cuối: Sát âm <code>ts</code>, Thuần Việt <code>t</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>Haus</em> → Sát âm <code>hao-x</code> · Thuần Việt <code>hao-xơ</code></li><li><em>Apfel</em> → Sát âm <code>ap-phơl</code> · Thuần Việt <code>ap-phơ-lơ</code></li><li><em>Vogel</em> → Sát âm <code>phô-gơl</code> · Thuần Việt <code>phô-gơ-lơ</code></li><li><em>Gast</em> → Sát âm <code>gas-t</code> · Thuần Việt <code>gat-tơ</code></li><li><em>Platz</em> → Sát âm <code>p-lats</code> · Thuần Việt <code>pơ-lat</code></li><li><em>Blitz</em> → Sát âm <code>b-lits</code> · Thuần Việt <code>bơ-lit</code></li><li><em>jetzt</em> → Sát âm <code>yêts-t</code> · Thuần Việt <code>yêt-tơ</code></li></ul></div>
+<h2 id="de-109">DE-109 · Cụm phụ âm <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> một âm tiết chỉ có một phụ âm đầu và một phụ âm cuối. Phụ âm thừa thành âm tiết riêng: Sát âm để trần, Thuần Việt thêm <code>ơ</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>Fenster</em> → Sát âm <code>phen-x-ta</code> · Thuần Việt <code>phen-xơ-ta</code></li><li><em>Quelle</em> → Sát âm <code>k-ve-lơ</code> · Thuần Việt <code>cơ-ve-lơ</code></li></ul></div>
+<h2 id="de-110">DE-110 · Bật hơi, âm tắc thanh hầu, trọng âm <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> t bật hơi ở đầu âm tiết nhấn, không sau <code>s</code>/<code>ʃ</code>, viết <code>th</code>. Âm tắc thanh hầu bị bỏ, trọng âm không được viết.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>Tag</em> → Sát âm <code>thac</code> · Thuần Việt <code>thac</code></li><li><em>Tisch</em> → Sát âm <code>thish</code> · Thuần Việt <code>thi-shơ</code></li><li><em>Stadt</em> → Sát âm <code>sh-tat</code> · Thuần Việt <code>shơ-tat</code></li><li><em>Bett</em> → Sát âm <code>bet</code> · Thuần Việt <code>bet</code></li></ul></div>
+<h2 id="de-111">DE-111 · Âm UR của eSpeak <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> eSpeak có một âm riêng cho <em>ur</em> (<em>Burg</em>, <em>durch</em>) mà IPA không có ký hiệu; Vietify đọc là <code>ʊ</code> + r, viết <code>ươ</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>Hamburg</em> → Sát âm <code>ham-bươ-k</code> · Thuần Việt <code>ham-bươ-cơ</code></li><li><em>Burg</em> → Sát âm <code>bươ-k</code> · Thuần Việt <code>bươ-cơ</code></li><li><em>durch</em> → Sát âm <code>đươ-kh</code> · Thuần Việt <code>đươ-khơ</code></li></ul></div>
+</main>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// Word alignment between an original sentence and its IPA / weak / strong lines.
+// Word alignment between an original sentence and its IPA / close / native lines.
 // Every output line is a list of {text, group}; tokens sharing a group number
 // correspond to each other. group is null when no reliable alignment exists.
 
@@ -88,9 +88,9 @@ function coarseBlocks(origWords, ipaWords, language, engine) {
   return { origOwner, ipaOwner };
 }
 
-/** -> { src, ipa, weak, strong, aligned, warnings } */
-export function alignSentence(original, language, engine) {
-  const r = textToVietifyWords(original, language, engine);
+/** -> { src, ipa, close, native, aligned, warnings } */
+export function alignSentence(original, language, engine, options = {}) {
+  const r = textToVietifyWords(original, language, engine, options);
   const origWords = words(original);
   const counts = r.aligned ? ipaCounts(origWords, language, engine, r.ipaWords.length) : null;
 
@@ -100,7 +100,7 @@ export function alignSentence(original, language, engine) {
       const tagBy = (list, owner) => list.map((text, j) => ({ text, group: owner[j] }));
       return {
         src: tagBy(origWords, blocks.origOwner), ipa: tagBy(r.ipaWords, blocks.ipaOwner),
-        weak: tagBy(r.weakWords, blocks.ipaOwner), strong: tagBy(r.strongWords, blocks.ipaOwner),
+        close: tagBy(r.closeWords, blocks.ipaOwner), native: tagBy(r.nativeWords, blocks.ipaOwner),
         aligned: true, coarse: true, warnings: r.warnings,
       };
     }
@@ -109,15 +109,15 @@ export function alignSentence(original, language, engine) {
   const plain = (list) => list.map((text) => ({ text, group: null }));
   if (!counts) {
     return {
-      src: plain(origWords), ipa: plain(r.ipaWords), weak: plain(r.weakWords),
-      strong: plain(r.strongWords), aligned: false, warnings: r.warnings,
+      src: plain(origWords), ipa: plain(r.ipaWords), close: plain(r.closeWords),
+      native: plain(r.nativeWords), aligned: false, warnings: r.warnings,
     };
   }
   const owner = counts.flatMap((n, i) => Array(n).fill(i));
   const tag = (list) => list.map((text, j) => ({ text, group: owner[j] }));
   return {
     src: origWords.map((text, i) => ({ text, group: i })),
-    ipa: tag(r.ipaWords), weak: tag(r.weakWords), strong: tag(r.strongWords),
+    ipa: tag(r.ipaWords), close: tag(r.closeWords), native: tag(r.nativeWords),
     aligned: true, warnings: r.warnings,
   };
 }

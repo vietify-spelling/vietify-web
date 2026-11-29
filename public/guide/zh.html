@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiếng Trung (pinyin)</title>
+<style>:root {
+  --bg: #faf7f2; --surface: #ffffff; --text: #1f1b16; --muted: #6b645a; --line: #ddd5c8;
+  --accent: #b8332a; --soft: #f3eee6; --matched: #0f766e; --adapted: #c2410c;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17140f; --surface: #221e17; --text: #f1ece3; --muted: #a69d8f; --line: #3b352b;
+    --accent: #e0584d; --soft: #2c271f; --matched: #2dd4bf; --adapted: #fb923c;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+nav.pages { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 0.9rem; position: sticky; top: 0; }
+nav.pages a { color: var(--muted); text-decoration: none; }
+nav.pages a[aria-current] { color: var(--accent); font-weight: 600; }
+main { max-width: 760px; margin: 0 auto; padding: 8px 16px 64px; }
+h1 { font-size: 1.7rem; margin: 1.2rem 0 0.4rem; }
+h2 { font-size: 1.2rem; margin: 2.2rem 0 0.3rem; padding-top: 0.6rem; border-top: 1px solid var(--line); scroll-margin-top: 3.2rem; }
+h3 { font-size: 1.02rem; margin: 1.4rem 0 0.2rem; scroll-margin-top: 3.2rem; }
+h2:target, h3:target { background: var(--soft); }
+p { margin: 0.5em 0; }
+code { background: var(--soft); padding: 0.05em 0.35em; border-radius: 4px; font-size: 0.95em; }
+a { color: var(--accent); }
+.toc { columns: 2; list-style: none; padding: 0; margin: 0.6rem 0 0; font-size: 0.9rem; }
+.toc li { break-inside: avoid; padding: 1px 0; }
+.badge { font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; vertical-align: middle; border: 1px solid currentColor; margin-left: 6px; }
+.badge.matched { color: var(--matched); }
+.badge.adapted { color: var(--adapted); }
+.note { color: var(--muted); font-size: 0.9rem; margin: 0.1em 0 0.4em; font-style: italic; }
+.examples { margin: 0.6em 0; font-size: 0.92rem; }
+.examples ul { margin: 0.2em 0; padding-left: 1.2em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 0.8em 0; }
+th, td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+.embed nav.pages, .embed .toc { display: none; }
+.embed main { padding-top: 0; }
+@media (max-width: 560px) { .toc { columns: 1; } }
+</style>
+<script>if (location.search.includes("embed")) document.documentElement.classList.add("embed");</script>
+</head>
+<body>
+<nav class="pages"><a href="chung.html">Cách Vietify hoạt động</a> <a href="fr.html">Tiếng Pháp</a> <a href="en.html">Tiếng Anh</a> <a href="de.html">Tiếng Đức</a> <a href="es.html">Tiếng Tây Ban Nha</a> <a href="ru.html">Tiếng Nga</a> <a href="zh.html" aria-current="page">Tiếng Trung (pinyin)</a> <a href="ja.html">Tiếng Nhật (Hepburn)</a> <a href="ko.html">Tiếng Hàn (Hangul)</a> <a href="tieng-viet.html">Chữ và âm tiếng Việt</a></nav>
+<main>
+<ul class="toc"><li><a href="#zh-table">Bảng tra nhanh</a></li><li><a href="#zh-001">ZH-001 · Thanh mẫu có sẵn</a></li><li><a href="#zh-002">ZH-002 · g và k</a></li><li><a href="#zh-003">ZH-003 · Vận mẫu có sẵn</a></li><li><a href="#zh-101">ZH-101 · Ba nhóm âm xát: z c s / zh ch sh / j q x</a></li><li><a href="#zh-102">ZH-102 · Nguyên âm &quot;vo ve&quot; trong zi ci si zhi chi shi ri</a></li><li><a href="#zh-103">ZH-103 · ü và üe, üan, ün</a></li><li><a href="#zh-104">ZH-104 · Bán nguyên âm y- / -i-</a></li><li><a href="#zh-105">ZH-105 · Bán nguyên âm w- / -u- và o sau môi</a></li><li><a href="#zh-106">ZH-106 · er và vần r</a></li><li><a href="#zh-107">ZH-107 · Thanh điệu</a></li><li><a href="#zh-108">ZH-108 · Biến điệu</a></li><li><a href="#zh-109">ZH-109 · Từ viết liền và dấu nháy</a></li></ul>
+<h1>Tiếng Trung (pinyin)</h1>
+<p>Vietify nhận <strong>pinyin</strong> (không nhận chữ Hán): <code>Zhōngguó</code>, <code>ni3 hao3</code>, <code>xi'an</code>. Mỗi âm tiết được đổi sang các thành phần IPA rồi viết bằng chữ quốc ngữ. Hai chế độ: <strong>Sát âm</strong> (giữ thêm âm gốc, có dấu nháy <code>'</code> cho âm bật hơi) và <strong>Thuần Việt</strong>. Xem <a href="chung.html">Cách Vietify hoạt động</a>.</p>
+<p>Tiếng Trung là ngôn ngữ duy nhất Vietify giữ <strong>thanh điệu</strong>, viết bằng dấu thanh tiếng Việt ở cả hai chế độ. Dòng IPA ở đây được dựng từ các thành phần của âm tiết (không hiện thanh điệu).</p>
+<p>Tùy chọn: <code>zh.sandhi</code> = <code>apply</code> (mặc định) hoặc <code>off</code>.</p>
+<h2 id="zh-table">Bảng tra nhanh</h2>
+<p>Cách viết cơ bản của từng âm (có thể đổi theo ngữ cảnh, xem từng mục).</p>
+<table><thead><tr><th>IPA</th><th>vị trí</th><th>Sát âm</th><th>Thuần Việt</th><th>mục</th></tr></thead><tbody>
+<tr><td>p</td><td>đầu</td><td><code>b</code></td><td><code>b</code></td><td><a href="#zh-001">ZH-001</a></td></tr>
+<tr><td>pʰ</td><td>đầu</td><td><code>p'</code></td><td><code>p</code></td><td><a href="#zh-001">ZH-001</a></td></tr>
+<tr><td>t</td><td>đầu</td><td><code>t</code></td><td><code>t</code></td><td><a href="#zh-001">ZH-001</a></td></tr>
+<tr><td>tʰ</td><td>đầu</td><td><code>th</code></td><td><code>th</code></td><td><a href="#zh-001">ZH-001</a></td></tr>
+<tr><td>m</td><td>đầu</td><td><code>m</code></td><td><code>m</code></td><td><a href="#zh-001">ZH-001</a></td></tr>
+<tr><td>n</td><td>đầu</td><td><code>n</code></td><td><code>n</code></td><td><a href="#zh-001">ZH-001</a></td></tr>
+<tr><td>l</td><td>đầu</td><td><code>l</code></td><td><code>l</code></td><td><a href="#zh-001">ZH-001</a></td></tr>
+<tr><td>f</td><td>đầu</td><td><code>ph</code></td><td><code>ph</code></td><td><a href="#zh-001">ZH-001</a></td></tr>
+<tr><td>x</td><td>đầu</td><td><code>kh</code></td><td><code>kh</code></td><td><a href="#zh-001">ZH-001</a></td></tr>
+<tr><td>s</td><td>đầu</td><td><code>x</code></td><td><code>x</code></td><td><a href="#zh-001">ZH-001</a></td></tr>
+<tr><td>ʐ</td><td>đầu</td><td><code>r</code></td><td><code>r</code></td><td><a href="#zh-001">ZH-001</a></td></tr>
+<tr><td>k</td><td>đầu</td><td><code>k</code></td><td><code>k</code></td><td><a href="#zh-002">ZH-002</a></td></tr>
+<tr><td>kʰ</td><td>đầu</td><td><code>k'</code></td><td><code>k</code></td><td><a href="#zh-002">ZH-002</a></td></tr>
+<tr><td>a</td><td>vần</td><td><code>a</code></td><td><code>a</code></td><td><a href="#zh-003">ZH-003</a></td></tr>
+<tr><td>ɔ</td><td>vần</td><td><code>o</code></td><td><code>o</code></td><td><a href="#zh-003">ZH-003</a></td></tr>
+<tr><td>ə</td><td>vần</td><td><code>ơ</code></td><td><code>ơ</code></td><td><a href="#zh-003">ZH-003</a></td></tr>
+<tr><td>ɤ</td><td>vần</td><td>—</td><td>—</td><td><a href="#zh-003">ZH-003</a></td></tr>
+<tr><td>aɪ</td><td>vần</td><td><code>ai</code></td><td><code>ai</code></td><td><a href="#zh-003">ZH-003</a></td></tr>
+<tr><td>eɪ</td><td>vần</td><td><code>ây</code></td><td><code>ây</code></td><td><a href="#zh-003">ZH-003</a></td></tr>
+<tr><td>aʊ</td><td>vần</td><td><code>ao</code></td><td><code>ao</code></td><td><a href="#zh-003">ZH-003</a></td></tr>
+<tr><td>oʊ</td><td>vần</td><td><code>âu</code></td><td><code>âu</code></td><td><a href="#zh-003">ZH-003</a></td></tr>
+<tr><td>ɛ</td><td>vần</td><td><code>e</code></td><td><code>e</code></td><td><a href="#zh-003">ZH-003</a></td></tr>
+<tr><td>i</td><td>vần</td><td><code>i</code></td><td><code>i</code></td><td><a href="#zh-003">ZH-003</a></td></tr>
+<tr><td>u</td><td>vần</td><td><code>u</code></td><td><code>u</code></td><td><a href="#zh-003">ZH-003</a></td></tr>
+<tr><td>ʊ</td><td>vần</td><td><code>u</code></td><td><code>u</code></td><td><a href="#zh-003">ZH-003</a></td></tr>
+<tr><td>n</td><td>cuối</td><td><code>n</code></td><td><code>n</code></td><td><a href="#zh-003">ZH-003</a></td></tr>
+<tr><td>ŋ</td><td>cuối</td><td><code>ng</code></td><td><code>ng</code></td><td><a href="#zh-003">ZH-003</a></td></tr>
+<tr><td>ts</td><td>đầu</td><td><code>ts</code></td><td><code>ts</code></td><td><a href="#zh-101">ZH-101</a></td></tr>
+<tr><td>tsʰ</td><td>đầu</td><td><code>ts'</code></td><td><code>ts</code></td><td><a href="#zh-101">ZH-101</a></td></tr>
+<tr><td>ʈʂ</td><td>đầu</td><td><code>tr</code></td><td><code>tr</code></td><td><a href="#zh-101">ZH-101</a></td></tr>
+<tr><td>ʈʂʰ</td><td>đầu</td><td><code>tr'</code></td><td><code>tr</code></td><td><a href="#zh-101">ZH-101</a></td></tr>
+<tr><td>ʂ</td><td>đầu</td><td><code>sh</code></td><td><code>sh</code></td><td><a href="#zh-101">ZH-101</a></td></tr>
+<tr><td>tɕ</td><td>đầu</td><td><code>ch</code></td><td><code>ch</code></td><td><a href="#zh-101">ZH-101</a></td></tr>
+<tr><td>tɕʰ</td><td>đầu</td><td><code>ch'</code></td><td><code>ch</code></td><td><a href="#zh-101">ZH-101</a></td></tr>
+<tr><td>ɕ</td><td>đầu</td><td><code>s</code></td><td><code>s</code></td><td><a href="#zh-101">ZH-101</a></td></tr>
+<tr><td>ɨ</td><td>vần</td><td><code>ư</code></td><td><code>ư</code></td><td><a href="#zh-102">ZH-102</a></td></tr>
+<tr><td>y</td><td>vần</td><td><code>ü</code></td><td><code>uy</code></td><td><a href="#zh-103">ZH-103</a></td></tr>
+<tr><td>ɥ</td><td>giữa</td><td><code>uy</code></td><td><code>uy</code></td><td><a href="#zh-103">ZH-103</a></td></tr>
+<tr><td>j</td><td>giữa</td><td><code>i</code></td><td><code>i</code></td><td><a href="#zh-104">ZH-104</a></td></tr>
+<tr><td>ja</td><td>vần</td><td>—</td><td>—</td><td><a href="#zh-104">ZH-104</a></td></tr>
+<tr><td>jɛ</td><td>vần</td><td><code>iê</code></td><td><code>iê</code></td><td><a href="#zh-104">ZH-104</a></td></tr>
+<tr><td>jaʊ</td><td>vần</td><td><code>iau</code></td><td><code>iau</code></td><td><a href="#zh-104">ZH-104</a></td></tr>
+<tr><td>joʊ</td><td>vần</td><td><code>iau</code></td><td><code>iau</code></td><td><a href="#zh-104">ZH-104</a></td></tr>
+<tr><td>jɔ</td><td>vần</td><td><code>io</code></td><td><code>io</code></td><td><a href="#zh-104">ZH-104</a></td></tr>
+<tr><td>jʊ</td><td>vần</td><td><code>iu</code></td><td><code>iu</code></td><td><a href="#zh-104">ZH-104</a></td></tr>
+<tr><td>w</td><td>giữa</td><td><code>u</code></td><td><code>u</code></td><td><a href="#zh-105">ZH-105</a></td></tr>
+<tr><td>wa</td><td>vần</td><td><code>oa</code></td><td><code>oa</code></td><td><a href="#zh-105">ZH-105</a></td></tr>
+<tr><td>wo</td><td>vần</td><td>—</td><td>—</td><td><a href="#zh-105">ZH-105</a></td></tr>
+<tr><td>waɪ</td><td>vần</td><td><code>uai</code></td><td><code>uai</code></td><td><a href="#zh-105">ZH-105</a></td></tr>
+<tr><td>weɪ</td><td>vần</td><td><code>uây</code></td><td><code>uây</code></td><td><a href="#zh-105">ZH-105</a></td></tr>
+<tr><td>wə</td><td>vần</td><td><code>uơ</code></td><td><code>uơ</code></td><td><a href="#zh-105">ZH-105</a></td></tr>
+</tbody></table>
+<h2 id="zh-001">ZH-001 · Thanh mẫu có sẵn <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> b→<code>b</code>, d→<code>t</code>, t→<code>th</code>, m n l→<code>m n l</code>, f→<code>ph</code>, h→<code>kh</code>, s→<code>x</code>, r→<code>r</code>; <code>p</code> bật hơi viết <code>p'</code> ở Sát âm, <code>p</code> ở Thuần Việt.</p>
+<p>Chữ pinyin khác âm: <code>b</code> là [p] không bật hơi (viết <code>b</code>), <code>p</code> là [pʰ] bật hơi. <code>ph</code> tiếng Việt là [f] nên không dùng cho <code>p</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>ba1</em> → Sát âm <code>bā</code> · Thuần Việt <code>bā</code></li><li><em>da1</em> → Sát âm <code>tā</code> · Thuần Việt <code>tā</code></li><li><em>ta1</em> → Sát âm <code>thā</code> · Thuần Việt <code>thā</code></li><li><em>ha1</em> → Sát âm <code>khā</code> · Thuần Việt <code>khā</code></li><li><em>sa1</em> → Sát âm <code>xā</code> · Thuần Việt <code>xā</code></li><li><em>ren2</em> → Sát âm <code>rấn</code> · Thuần Việt <code>rấn</code></li></ul></div>
+<h2 id="zh-002">ZH-002 · g và k <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> <code>g</code> [k] viết <code>c/k/qu</code>; <code>k</code> [kʰ] bật hơi viết <code>k'</code> ở Sát âm, còn Thuần Việt viết như <code>g</code> (không đánh dấu bật hơi).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>ga1</em> → Sát âm <code>cā</code> · Thuần Việt <code>cā</code></li><li><em>ka1</em> → Sát âm <code>k&#x27;ā</code> · Thuần Việt <code>cā</code></li><li><em>gua1</em> → Sát âm <code>quā</code> · Thuần Việt <code>quā</code></li></ul></div>
+<h2 id="zh-003">ZH-003 · Vận mẫu có sẵn <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> a ai ao an ang → <code>a ai ao an ang</code>; e → <code>ơ</code>; ei ou → <code>ây âu</code>; en eng → <code>ân âng</code>; i in ing → <code>i in inh</code>; u → <code>u</code>; ong → <code>ung</code>. Hai chế độ giống nhau.</p>
+<p>Nguyên âm schwa trước âm cuối viết <code>â</code> (theo VI-015).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>hao3</em> → Sát âm <code>khảo</code> · Thuần Việt <code>khảo</code></li><li><em>ou3</em> → Sát âm <code>ẩu</code> · Thuần Việt <code>ẩu</code></li><li><em>lei4</em> → Sát âm <code>lầy</code> · Thuần Việt <code>lầy</code></li><li><em>ming2</em> → Sát âm <code>mính</code> · Thuần Việt <code>mính</code></li><li><em>zhong1</em> → Sát âm <code>trūng</code> · Thuần Việt <code>trūng</code></li><li><em>lian2</em> → Sát âm <code>liến</code> · Thuần Việt <code>liến</code></li><li><em>dun4</em> → Sát âm <code>tuần</code> · Thuần Việt <code>tuần</code></li><li><em>wei4</em> → Sát âm <code>uầy</code> · Thuần Việt <code>uầy</code></li><li><em>dui4</em> → Sát âm <code>tuầy</code> · Thuần Việt <code>tuầy</code></li><li><em>hen3</em> → Sát âm <code>khẩn</code> · Thuần Việt <code>khẩn</code></li><li><em>feng1</em> → Sát âm <code>phâ̄ng</code> · Thuần Việt <code>phâ̄ng</code></li></ul></div>
+<h2 id="zh-101">ZH-101 · Ba nhóm âm xát: z c s / zh ch sh / j q x <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> <code>j</code> [tɕ] giống <code>ch</code> Việt; <code>zh</code> [ʈʂ] giống <code>tr</code> Việt (<em>Zhōngguó</em> → <code>Trung Quốc</code>). z c → <code>ts</code>; sh → <code>sh</code>; x → <code>s</code>. Âm bật hơi q ch c thêm <code>'</code> ở Sát âm.</p>
+<p>Cách đọc thật: <code>j q x</code> đặt lưỡi ở vòm cứng như <code>ch</code>/<code>s</code> Việt; <code>zh ch sh</code> cuốn lưỡi, gần <code>tr</code>, <code>ch</code>, <code>s</code> miền Nam.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>za1</em> → Sát âm <code>tsā</code> · Thuần Việt <code>tsā</code></li><li><em>ca1</em> → Sát âm <code>ts&#x27;ā</code> · Thuần Việt <code>tsā</code></li><li><em>zha1</em> → Sát âm <code>trā</code> · Thuần Việt <code>trā</code></li><li><em>cha1</em> → Sát âm <code>tr&#x27;ā</code> · Thuần Việt <code>trā</code></li><li><em>sha1</em> → Sát âm <code>shā</code> · Thuần Việt <code>shā</code></li><li><em>ji1</em> → Sát âm <code>chī</code> · Thuần Việt <code>chī</code></li><li><em>qi1</em> → Sát âm <code>ch&#x27;ī</code> · Thuần Việt <code>chī</code></li><li><em>xi1</em> → Sát âm <code>sī</code> · Thuần Việt <code>sī</code></li></ul></div>
+<h2 id="zh-102">ZH-102 · Nguyên âm "vo ve" trong zi ci si zhi chi shi ri <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> <code>-i</code> sau âm xát không phải [i] mà là âm kéo dài của phụ âm (hay [ɨ]). Viết <code>ư</code> ở cả hai chế độ (<code>ư</code> Việt đúng là [ɨ]).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>zhi1</em> → Sát âm <code>trư̄</code> · Thuần Việt <code>trư̄</code></li><li><em>shi1</em> → Sát âm <code>shư̄</code> · Thuần Việt <code>shư̄</code></li><li><em>zi4</em> → Sát âm <code>tsừ</code> · Thuần Việt <code>tsừ</code></li><li><em>si1</em> → Sát âm <code>xư̄</code> · Thuần Việt <code>xư̄</code></li><li><em>ri4</em> → Sát âm <code>rừ</code> · Thuần Việt <code>rừ</code></li></ul></div>
+<h2 id="zh-103">ZH-103 · ü và üe, üan, ün <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> <code>ü</code> giống <code>i</code> tròn môi như <code>u</code>. Sát âm viết <code>ü</code>, Thuần Việt <code>uy</code>. <code>üe</code>, <code>üan</code> là một âm tiết: <code>üen</code>/<code>uyên</code>, <code>üê</code>/<code>uya</code>.</p>
+<p>Cách đọc thật: đặt lưỡi như nói <code>i</code> rồi tròn môi như nói <code>u</code>; gần nhất là <code>uy</code> nói nhanh.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>nü3</em> → Sát âm <code>nü̉</code> · Thuần Việt <code>nuỷ</code></li><li><em>lü4</em> → Sát âm <code>lǜ</code> · Thuần Việt <code>luỳ</code></li><li><em>jun1</em> → Sát âm <code>chǖn</code> · Thuần Việt <code>chuȳn</code></li><li><em>xue2</em> → Sát âm <code>süế</code> · Thuần Việt <code>suýa</code></li><li><em>lüe4</em> → Sát âm <code>lüề</code> · Thuần Việt <code>luỳa</code></li><li><em>yuan2</em> → Sát âm <code>üén</code> · Thuần Việt <code>uyến</code></li></ul></div>
+<h2 id="zh-104">ZH-104 · Bán nguyên âm y- / -i- <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> <code>y</code> đầu âm tiết viết <code>y</code>, sau thanh mẫu viết <code>i</code>: <em>ya</em> → <code>ya</code>, <em>ye</em> → <code>yê</code>, <em>yan</em> → <code>yên</code>, <em>yi</em> → <code>i</code>, <em>bie</em> → <code>biê</code>. <code>iu</code> → <code>iêu</code>; <code>iao</code> → <code>iao</code> (Sát âm) / <code>iêu</code> (Thuần Việt).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>ya1</em> → Sát âm <code>yā</code> · Thuần Việt <code>yā</code></li><li><em>you3</em> → Sát âm <code>yểu</code> · Thuần Việt <code>yểu</code></li><li><em>liu2</em> → Sát âm <code>liếu</code> · Thuần Việt <code>liếu</code></li><li><em>bie2</em> → Sát âm <code>biế</code> · Thuần Việt <code>biế</code></li><li><em>jiao4</em> → Sát âm <code>chiào</code> · Thuần Việt <code>chiều</code></li><li><em>biao1</em> → Sát âm <code>biāo</code> · Thuần Việt <code>biê̄u</code></li><li><em>xiang3</em> → Sát âm <code>siảng</code> · Thuần Việt <code>siảng</code></li><li><em>yong3</em> → Sát âm <code>yủng</code> · Thuần Việt <code>yủng</code></li><li><em>yan2</em> → Sát âm <code>yến</code> · Thuần Việt <code>yến</code></li><li><em>yin1</em> → Sát âm <code>īn</code> · Thuần Việt <code>īn</code></li></ul></div>
+<h2 id="zh-105">ZH-105 · Bán nguyên âm w- / -u- và o sau môi <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> <code>wu</code>→<code>u</code>; <code>wo</code>/<code>uo</code>→<code>ua</code>; <code>wa wai wan wang</code>→<code>oa oai oan oang</code>; <code>wei wen weng</code>→<code>uây uân uâng</code>; <code>bo po mo fo</code>→<code>bua pua mua phua</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>wo3</em> → Sát âm <code>uả</code> · Thuần Việt <code>uả</code></li><li><em>guo2</em> → Sát âm <code>quá</code> · Thuần Việt <code>quá</code></li><li><em>bo1</em> → Sát âm <code>buā</code> · Thuần Việt <code>buā</code></li><li><em>wu3</em> → Sát âm <code>ủ</code> · Thuần Việt <code>ủ</code></li><li><em>huai4</em> → Sát âm <code>khoài</code> · Thuần Việt <code>khoài</code></li><li><em>wei4</em> → Sát âm <code>uầy</code> · Thuần Việt <code>uầy</code></li></ul></div>
+<h2 id="zh-106">ZH-106 · er và vần r <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> <code>er</code> và đuôi <code>r</code> (<em>huar</em>) làm âm tiết có màu r: Sát âm giữ <code>r</code> ở cuối âm tiết, Thuần Việt không viết.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>er4</em> → Sát âm <code>ờr</code> · Thuần Việt <code>ờ</code></li><li><em>huar4</em> → Sát âm <code>khoàr</code> · Thuần Việt <code>khoà</code></li><li><em>nar3</em> → Sát âm <code>nảr</code> · Thuần Việt <code>nả</code></li></ul></div>
+<h2 id="zh-107">ZH-107 · Thanh điệu <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> thanh pinyin thành dấu thanh tiếng Việt, hai chế độ giống nhau: 1 → dấu <code>¯</code> (ā), 2 → sắc, 3 → hỏi, 4 → huyền, 5 (nhẹ) → không dấu.</p>
+<table><thead><tr><th>thanh</th><th>đường nét</th><th>viết</th><th>thanh tiếng Việt</th></tr></thead><tbody>
+<tr><td>1</td><td>cao bằng 55</td><td><code>ā</code></td><td>không phải ngang, nên giữ dấu riêng</td></tr>
+<tr><td>2</td><td>lên 35</td><td><code>á</code></td><td>sắc</td></tr>
+<tr><td>3</td><td>thấp xuống rồi lên 214</td><td><code>ả</code></td><td>hỏi</td></tr>
+<tr><td>4</td><td>cao xuống 51</td><td><code>à</code></td><td>huyền</td></tr>
+<tr><td>5</td><td>nhẹ, ngắn</td><td>không dấu</td><td>ngang</td></tr>
+</tbody></table>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>ma1</em> → Sát âm <code>mā</code> · Thuần Việt <code>mā</code></li><li><em>ma2</em> → Sát âm <code>má</code> · Thuần Việt <code>má</code></li><li><em>ma3</em> → Sát âm <code>mả</code> · Thuần Việt <code>mả</code></li><li><em>ma4</em> → Sát âm <code>mà</code> · Thuần Việt <code>mà</code></li><li><em>ma5</em> → Sát âm <code>ma</code> · Thuần Việt <code>ma</code></li></ul></div>
+<h2 id="zh-108">ZH-108 · Biến điệu <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> thanh viết được đổi theo biến điệu thông thường: 3+3 → 2+3; 不 <em>bù</em> trước thanh 4 → thanh 2; 一 <em>yī</em> đổi theo thanh sau. <code>zh.sandhi=off</code> tắt.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>nǐ hǎo</em> → Sát âm <code>ní khảo</code> · Thuần Việt <code>ní khảo</code></li><li><em>wǒ hěn hǎo</em> → Sát âm <code>uá khấn khảo</code> · Thuần Việt <code>uá khấn khảo</code></li><li><em>bù duì</em> → Sát âm <code>bú tuầy</code> · Thuần Việt <code>bú tuầy</code></li><li><em>yī gè</em> → Sát âm <code>í cờ</code> · Thuần Việt <code>í cờ</code></li><li><em>yī tiān</em> → Sát âm <code>ì thiê̄n</code> · Thuần Việt <code>ì thiê̄n</code></li></ul></div>
+<h2 id="zh-109">ZH-109 · Từ viết liền và dấu nháy <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> nhận pinyin viết liền (<code>Zhōngguó</code>, <code>ni3hao3</code>, <code>jīn'ān</code>); âm tiết bắt đầu bằng a, o, e sau âm tiết khác cần dấu nháy (<code>xi'an</code> ≠ <code>xian</code>).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>Zhōngguó</em> → Sát âm <code>trūng-quá</code> · Thuần Việt <code>trūng-quá</code></li><li><em>Běijīng</em> → Sát âm <code>bẩy-chīnh</code> · Thuần Việt <code>bẩy-chīnh</code></li><li><em>jīn&#x27;ān</em> → Sát âm <code>chīn-ān</code> · Thuần Việt <code>chīn-ān</code></li><li><em>ni3hao3</em> → Sát âm <code>ní-khảo</code> · Thuần Việt <code>ní-khảo</code></li></ul></div>
+</main>
+</body>
+</html>

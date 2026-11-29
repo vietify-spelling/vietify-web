@@ -6,20 +6,42 @@ export const UI_LANGUAGES = { vi: "Tiếng Việt", en: "English" };
 // value -> [emoji, English label, Vietnamese label]
 export const MODES = {
   all: ["😊", "Default (all three results)", "Mặc định (cả ba kết quả)"],
-  weak: ["🤓", "Weak", "Sát"],
-  strong: ["🤪", "Strong", "Việt hóa mạnh"],
+  close: ["🤓", "Close", "Sát âm"],
+  native: ["🤪", "Native", "Thuần Việt"],
   ipa: ["💯", "IPA", "IPA"],
 };
 
 export const LANGUAGE_NAMES = {
   en: {
-    "en-gb": "English (UK)", "en-us": "English (US)", fr: "French", de: "German", ru: "Russian",
-    ch: "Chinese (pinyin)", ja: "Japanese (Hepburn)", ipa: "Input is IPA",
+    "en-gb": "English (UK)", "en-us": "English (US)", fr: "French", de: "German",
+    "es-es": "Spanish (Spain)", "es-419": "Spanish (Latin America)", ru: "Russian",
+    ch: "Chinese (pinyin)", ja: "Japanese (Hepburn)", ko: "Korean (Hangul)", ipa: "Input is IPA",
   },
   vi: {
-    "en-gb": "Tiếng Anh (Anh)", "en-us": "Tiếng Anh (Mỹ)", fr: "Tiếng Pháp", de: "Tiếng Đức", ru: "Tiếng Nga",
-    ch: "Tiếng Trung (pinyin)", ja: "Tiếng Nhật (Hepburn)", ipa: "Đầu vào là IPA",
+    "en-gb": "Tiếng Anh (Anh)", "en-us": "Tiếng Anh (Mỹ)", fr: "Tiếng Pháp", de: "Tiếng Đức",
+    "es-es": "Tiếng Tây Ban Nha (Tây Ban Nha)", "es-419": "Tiếng Tây Ban Nha (Mỹ Latinh)", ru: "Tiếng Nga",
+    ch: "Tiếng Trung (pinyin)", ja: "Tiếng Nhật (Hepburn)", ko: "Tiếng Hàn (Hangul)", ipa: "Đầu vào là IPA",
   },
+};
+
+// Per-language options (the CLI's -o name=value): name -> [English, Vietnamese, {value: [English, Vietnamese]}].
+// Which input language an option belongs to: the part of the name before the dot.
+export const OPTION_LANGUAGE = { fr: "fr", zh: "ch", ja: "ja", ko: "ko" };
+export const OPTION_LABELS = {
+  "fr.liaison": ["French liaison", "Nối âm tiếng Pháp (liaison)", {
+    move: ["Move to the next word", "Chuyển sang từ sau"], arrow: ["Arrow after the word", "Mũi tên sau từ"] }],
+  "fr.r": ["French r by a voiceless consonant", "Âm r tiếng Pháp cạnh phụ âm vô thanh", {
+    devoiced: ["Written kh", "Viết kh"], plain: ["Like every other r", "Như mọi âm r khác"] }],
+  "fr.english": ["English words in French text", "Từ tiếng Anh trong văn bản Pháp", {
+    convert: ["Spell with the English rules", "Viết theo quy tắc tiếng Anh"], keep: ["Keep the IPA", "Giữ nguyên IPA"] }],
+  "zh.sandhi": ["Mandarin tone sandhi", "Biến điệu thanh Quan thoại", {
+    apply: ["Apply", "Áp dụng"], off: ["Write the tones as typed", "Giữ thanh như đã gõ"] }],
+  "ja.long": ["Japanese long vowels", "Nguyên âm dài tiếng Nhật", {
+    macron: ["Only ā ī ū ē ō (ou, ei)", "Chỉ ā ī ū ē ō (ou, ei)"], wapuro: ["Doubled vowels too (tookyoo)", "Cả nguyên âm đôi (tookyoo)"] }],
+  "ja.input": ["Japanese spelling", "Cách viết tiếng Nhật", {
+    hepburn: ["Hepburn (ti, tu are loan sounds)", "Hepburn (ti, tu là âm vay mượn)"], kunrei: ["Kunrei (ti = chi, tu = tsu)", "Kunrei (ti = chi, tu = tsu)"] }],
+  "ko.phrase": ["Korean sound rules", "Quy tắc âm tiếng Hàn", {
+    word: ["Inside a word only", "Chỉ trong một từ"], phrase: ["Across a single space", "Qua một dấu cách"] }],
 };
 
 export const STRINGS = {
@@ -28,8 +50,8 @@ export const STRINGS = {
     quit: "Quit",
     tag_src: "Original",
     tag_ipa: "IPA",
-    tag_weak: "Weak",
-    tag_strong: "Strong",
+    tag_close: "Close",
+    tag_native: "Native",
     tagline: "Give foreign pronunciation a Vietnamese-style spelling.",
     text_heading: "Text to convert",
     text_placeholder: "Type or paste text…",
@@ -42,7 +64,8 @@ export const STRINGS = {
     convert: "Convert",
     convert_hint: "Ctrl+Enter",
     ready: "Type or paste text, or drop/browse a file.",
-    file_mode: "File input gives IPA, strong and weak for every line, as the CLI does.",
+    file_mode: "File input gives IPA, native and close for every line, as the CLI does.",
+    options: "Options",
     loading_engine: "Loading the eSpeak engine…",
     engine_failed: "Could not load the eSpeak engine: {error}",
     engine_needed: "This language needs the eSpeak engine, which is still loading.",
@@ -61,9 +84,17 @@ export const STRINGS = {
     paste_to_hear: "Type some text to hear it.",
     no_voice: "There is no voice for this input type.",
     speech_failed: "Could not speak: {error}",
+    explain: "Explain sounds on hover",
+    guide: "Guide",
+    guide_close: "Close",
+    guide_page: "Open the full page",
+    explain: "Giải thích âm khi rê chuột",
+    guide: "Hướng dẫn",
+    guide_close: "Đóng",
+    guide_page: "Mở trang đầy đủ",
     result_ipa: "IPA",
-    result_strong: "Strong",
-    result_weak: "Weak",
+    result_native: "Native",
+    result_close: "Close",
     warnings: "Warnings",
     errors: "Errors",
     line: "Line {n}",
@@ -80,8 +111,8 @@ export const STRINGS = {
     quit: "Thoát",
     tag_src: "Gốc",
     tag_ipa: "IPA",
-    tag_weak: "Sát",
-    tag_strong: "Mạnh",
+    tag_close: "Sát âm",
+    tag_native: "Thuần Việt",
     tagline: "Việt hóa phiên âm ngoại ngữ",
     text_heading: "Văn bản cần chuyển đổi",
     text_placeholder: "Nhập hoặc dán văn bản…",
@@ -94,7 +125,8 @@ export const STRINGS = {
     convert: "Chuyển đổi",
     convert_hint: "Ctrl+Enter",
     ready: "Nhập hoặc dán văn bản, hoặc thả/chọn một tệp.",
-    file_mode: "Tệp đầu vào luôn xuất IPA, Việt hóa mạnh và Sát cho từng dòng, giống dòng lệnh.",
+    file_mode: "Tệp đầu vào luôn xuất IPA, Thuần Việt và Sát âm cho từng dòng, giống dòng lệnh.",
+    options: "Tùy chọn",
     loading_engine: "Đang tải bộ máy eSpeak…",
     engine_failed: "Không tải được bộ máy eSpeak: {error}",
     engine_needed: "Ngôn ngữ này cần bộ máy eSpeak, đang tải.",
@@ -114,8 +146,8 @@ export const STRINGS = {
     no_voice: "Kiểu đầu vào này không có giọng đọc.",
     speech_failed: "Không đọc được: {error}",
     result_ipa: "IPA",
-    result_strong: "Việt hóa mạnh",
-    result_weak: "Sát",
+    result_native: "Thuần Việt",
+    result_close: "Sát âm",
     warnings: "Cảnh báo",
     errors: "Lỗi",
     line: "Dòng {n}",

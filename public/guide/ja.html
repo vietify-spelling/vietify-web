@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiếng Nhật (Hepburn)</title>
+<style>:root {
+  --bg: #faf7f2; --surface: #ffffff; --text: #1f1b16; --muted: #6b645a; --line: #ddd5c8;
+  --accent: #b8332a; --soft: #f3eee6; --matched: #0f766e; --adapted: #c2410c;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17140f; --surface: #221e17; --text: #f1ece3; --muted: #a69d8f; --line: #3b352b;
+    --accent: #e0584d; --soft: #2c271f; --matched: #2dd4bf; --adapted: #fb923c;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+nav.pages { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 0.9rem; position: sticky; top: 0; }
+nav.pages a { color: var(--muted); text-decoration: none; }
+nav.pages a[aria-current] { color: var(--accent); font-weight: 600; }
+main { max-width: 760px; margin: 0 auto; padding: 8px 16px 64px; }
+h1 { font-size: 1.7rem; margin: 1.2rem 0 0.4rem; }
+h2 { font-size: 1.2rem; margin: 2.2rem 0 0.3rem; padding-top: 0.6rem; border-top: 1px solid var(--line); scroll-margin-top: 3.2rem; }
+h3 { font-size: 1.02rem; margin: 1.4rem 0 0.2rem; scroll-margin-top: 3.2rem; }
+h2:target, h3:target { background: var(--soft); }
+p { margin: 0.5em 0; }
+code { background: var(--soft); padding: 0.05em 0.35em; border-radius: 4px; font-size: 0.95em; }
+a { color: var(--accent); }
+.toc { columns: 2; list-style: none; padding: 0; margin: 0.6rem 0 0; font-size: 0.9rem; }
+.toc li { break-inside: avoid; padding: 1px 0; }
+.badge { font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; vertical-align: middle; border: 1px solid currentColor; margin-left: 6px; }
+.badge.matched { color: var(--matched); }
+.badge.adapted { color: var(--adapted); }
+.note { color: var(--muted); font-size: 0.9rem; margin: 0.1em 0 0.4em; font-style: italic; }
+.examples { margin: 0.6em 0; font-size: 0.92rem; }
+.examples ul { margin: 0.2em 0; padding-left: 1.2em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 0.8em 0; }
+th, td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+.embed nav.pages, .embed .toc { display: none; }
+.embed main { padding-top: 0; }
+@media (max-width: 560px) { .toc { columns: 1; } }
+</style>
+<script>if (location.search.includes("embed")) document.documentElement.classList.add("embed");</script>
+</head>
+<body>
+<nav class="pages"><a href="chung.html">Cách Vietify hoạt động</a> <a href="fr.html">Tiếng Pháp</a> <a href="en.html">Tiếng Anh</a> <a href="de.html">Tiếng Đức</a> <a href="es.html">Tiếng Tây Ban Nha</a> <a href="ru.html">Tiếng Nga</a> <a href="zh.html">Tiếng Trung (pinyin)</a> <a href="ja.html" aria-current="page">Tiếng Nhật (Hepburn)</a> <a href="ko.html">Tiếng Hàn (Hangul)</a> <a href="tieng-viet.html">Chữ và âm tiếng Việt</a></nav>
+<main>
+<ul class="toc"><li><a href="#ja-table">Bảng tra nhanh</a></li><li><a href="#ja-001">JA-001 · Phụ âm đầu có sẵn</a></li><li><a href="#ja-002">JA-002 · Năm nguyên âm</a></li><li><a href="#ja-003">JA-003 · Cặp nguyên âm ai oi ui au</a></li><li><a href="#ja-101">JA-101 · ん (n âm mũi ở cuối)</a></li><li><a href="#ja-102">JA-102 · Âm xát và bật xát: sh ch ts j z</a></li><li><a href="#ja-103">JA-103 · Âm đệm i sau phụ âm (yōon): ky gy ny by py my ry hy</a></li><li><a href="#ja-104">JA-104 · y- và w- đầu âm tiết</a></li><li><a href="#ja-105">JA-105 · Nguyên âm dài</a></li><li><a href="#ja-108">JA-108 · Phụ âm đôi (sokuon)</a></li><li><a href="#ja-109">JA-109 · Âm vay mượn: v kw gw fy</a></li><li><a href="#ja-110">JA-110 · s</a></li><li><a href="#ja-111">JA-111 · r</a></li><li><a href="#ja-112">JA-112 · h</a></li><li><a href="#ja-114">JA-114 · ti di tu du si zi và tùy chọn Kunrei</a></li><li><a href="#ja-115">JA-115 · Nguyên âm đôi viết liền là nguyên âm dài: tùy chọn `ja.long`</a></li><li><a href="#ja-116">JA-116 · Nguyên âm câm vẫn được viết</a></li></ul>
+<h1>Tiếng Nhật (Hepburn)</h1>
+<p>Vietify nhận tiếng Nhật viết bằng <strong>chữ La-tinh (Hepburn)</strong>: <code>konnichiwa</code>, <code>Tōkyō</code>, <code>arigatō</code>; chưa đọc kana hay kanji. Mỗi âm tiết được đổi sang các thành phần IPA rồi viết bằng chữ quốc ngữ. Hai chế độ: <strong>Sát âm</strong> và <strong>Thuần Việt</strong>. Xem <a href="chung.html">Cách Vietify hoạt động</a>.</p>
+<p>Tiếng Nhật không có thanh điệu. Dòng IPA ở đây được dựng từ các thành phần của âm tiết.</p>
+<p>Tùy chọn: <code>ja.long</code> = <code>macron</code> (mặc định) hoặc <code>wapuro</code>; <code>ja.input</code> = <code>hepburn</code> (mặc định) hoặc <code>kunrei</code>.</p>
+<h2 id="ja-table">Bảng tra nhanh</h2>
+<p>Cách viết cơ bản của từng âm (có thể đổi theo ngữ cảnh, xem từng mục).</p>
+<table><thead><tr><th>IPA</th><th>vị trí</th><th>Sát âm</th><th>Thuần Việt</th><th>mục</th></tr></thead><tbody>
+<tr><td>b</td><td>đầu</td><td><code>b</code></td><td><code>b</code></td><td><a href="#ja-001">JA-001</a></td></tr>
+<tr><td>p</td><td>đầu</td><td><code>p</code></td><td><code>p</code></td><td><a href="#ja-001">JA-001</a></td></tr>
+<tr><td>m</td><td>đầu</td><td><code>m</code></td><td><code>m</code></td><td><a href="#ja-001">JA-001</a></td></tr>
+<tr><td>d</td><td>đầu</td><td><code>đ</code></td><td><code>đ</code></td><td><a href="#ja-001">JA-001</a></td></tr>
+<tr><td>t</td><td>đầu</td><td><code>t</code></td><td><code>t</code></td><td><a href="#ja-001">JA-001</a></td></tr>
+<tr><td>n</td><td>đầu</td><td><code>n</code></td><td><code>n</code></td><td><a href="#ja-001">JA-001</a></td></tr>
+<tr><td>ɡ</td><td>đầu</td><td><code>g</code></td><td><code>g</code></td><td><a href="#ja-001">JA-001</a></td></tr>
+<tr><td>k</td><td>đầu</td><td><code>k</code></td><td><code>k</code></td><td><a href="#ja-001">JA-001</a></td></tr>
+<tr><td>a</td><td>vần</td><td><code>a</code></td><td><code>a</code></td><td><a href="#ja-002">JA-002</a></td></tr>
+<tr><td>i</td><td>vần</td><td><code>i</code></td><td><code>i</code></td><td><a href="#ja-002">JA-002</a></td></tr>
+<tr><td>ɯ</td><td>vần</td><td><code>ư</code></td><td><code>ư</code></td><td><a href="#ja-002">JA-002</a></td></tr>
+<tr><td>e</td><td>vần</td><td><code>ê</code></td><td><code>ê</code></td><td><a href="#ja-002">JA-002</a></td></tr>
+<tr><td>o</td><td>vần</td><td><code>ô</code></td><td><code>ô</code></td><td><a href="#ja-002">JA-002</a></td></tr>
+<tr><td>aj</td><td>vần</td><td><code>ai</code></td><td><code>ai</code></td><td><a href="#ja-003">JA-003</a></td></tr>
+<tr><td>oj</td><td>vần</td><td><code>ôi</code></td><td><code>ôi</code></td><td><a href="#ja-003">JA-003</a></td></tr>
+<tr><td>ɯj</td><td>vần</td><td><code>ưi</code></td><td><code>ưi</code></td><td><a href="#ja-003">JA-003</a></td></tr>
+<tr><td>aʊ</td><td>vần</td><td><code>ao</code></td><td><code>ao</code></td><td><a href="#ja-003">JA-003</a></td></tr>
+<tr><td>m</td><td>cuối</td><td><code>m</code></td><td><code>m</code></td><td><a href="#ja-101">JA-101</a></td></tr>
+<tr><td>ŋ</td><td>cuối</td><td><code>ng</code></td><td><code>ng</code></td><td><a href="#ja-101">JA-101</a></td></tr>
+<tr><td>ɲ</td><td>cuối</td><td><code>nh</code></td><td><code>nh</code></td><td><a href="#ja-101">JA-101</a></td></tr>
+<tr><td>n</td><td>cuối</td><td><code>n</code></td><td><code>n</code></td><td><a href="#ja-101">JA-101</a></td></tr>
+<tr><td>ɕ</td><td>đầu</td><td><code>sh</code></td><td><code>s</code></td><td><a href="#ja-102">JA-102</a></td></tr>
+<tr><td>tɕ</td><td>đầu</td><td><code>ch</code></td><td><code>ch</code></td><td><a href="#ja-102">JA-102</a></td></tr>
+<tr><td>ts</td><td>đầu</td><td><code>ts</code></td><td><code>ts</code></td><td><a href="#ja-102">JA-102</a></td></tr>
+<tr><td>dʑ</td><td>đầu</td><td><code>j</code></td><td><code>gi</code></td><td><a href="#ja-102">JA-102</a></td></tr>
+<tr><td>z</td><td>đầu</td><td><code>z</code></td><td><code>z</code></td><td><a href="#ja-102">JA-102</a></td></tr>
+<tr><td>ɸ</td><td>đầu</td><td><code>ph</code></td><td><code>ph</code></td><td><a href="#ja-102">JA-102</a></td></tr>
+<tr><td>j</td><td>giữa</td><td><code>i</code></td><td><code>i</code></td><td><a href="#ja-103">JA-103</a></td></tr>
+<tr><td>ɲ</td><td>đầu</td><td><code>nh</code></td><td><code>nh</code></td><td><a href="#ja-103">JA-103</a></td></tr>
+<tr><td>w</td><td>giữa</td><td><code>u</code></td><td><code>u</code></td><td><a href="#ja-104">JA-104</a></td></tr>
+<tr><td>j</td><td>đầu</td><td><code>y</code></td><td><code>y</code></td><td><a href="#ja-104">JA-104</a></td></tr>
+<tr><td>w</td><td>đầu</td><td><code>w</code></td><td><code>w</code></td><td><a href="#ja-104">JA-104</a></td></tr>
+<tr><td>k</td><td>cuối</td><td><code>c</code></td><td><code>c</code></td><td><a href="#ja-108">JA-108</a></td></tr>
+<tr><td>ɡ</td><td>cuối</td><td><code>g</code></td><td><code>c</code></td><td><a href="#ja-108">JA-108</a></td></tr>
+<tr><td>s</td><td>cuối</td><td><code>s</code></td><td><code>t</code></td><td><a href="#ja-108">JA-108</a></td></tr>
+<tr><td>z</td><td>cuối</td><td><code>z</code></td><td><code>t</code></td><td><a href="#ja-108">JA-108</a></td></tr>
+<tr><td>t</td><td>cuối</td><td><code>t</code></td><td><code>t</code></td><td><a href="#ja-108">JA-108</a></td></tr>
+<tr><td>d</td><td>cuối</td><td><code>d</code></td><td><code>t</code></td><td><a href="#ja-108">JA-108</a></td></tr>
+<tr><td>p</td><td>cuối</td><td><code>p</code></td><td><code>p</code></td><td><a href="#ja-108">JA-108</a></td></tr>
+<tr><td>b</td><td>cuối</td><td><code>b</code></td><td><code>p</code></td><td><a href="#ja-108">JA-108</a></td></tr>
+<tr><td>f</td><td>cuối</td><td><code>f</code></td><td><code>p</code></td><td><a href="#ja-108">JA-108</a></td></tr>
+<tr><td>x</td><td>cuối</td><td><code>kh</code></td><td><code>c</code></td><td><a href="#ja-108">JA-108</a></td></tr>
+<tr><td>v</td><td>đầu</td><td><code>v</code></td><td><code>v</code></td><td><a href="#ja-109">JA-109</a></td></tr>
+<tr><td>s</td><td>đầu</td><td><code>x</code></td><td><code>x</code></td><td><a href="#ja-110">JA-110</a></td></tr>
+<tr><td>ɾ</td><td>đầu</td><td><code>r</code></td><td><code>r</code></td><td><a href="#ja-111">JA-111</a></td></tr>
+<tr><td>h</td><td>đầu</td><td><code>h</code></td><td><code>h</code></td><td><a href="#ja-112">JA-112</a></td></tr>
+<tr><td>ç</td><td>đầu</td><td><code>h</code></td><td><code>h</code></td><td><a href="#ja-112">JA-112</a></td></tr>
+</tbody></table>
+<h2 id="ja-001">JA-001 · Phụ âm đầu có sẵn <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> b p m n k g t d viết <code>b p m n c/k/qu g/gh t đ</code>. Quy tắc quốc ngữ chạy như thường (<code>k</code> trước <code>a ư ô</code> là <code>c</code>, <code>g</code> trước <code>e ê i</code> là <code>gh</code>).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>ka</em> → Sát âm <code>ca</code> · Thuần Việt <code>ca</code></li><li><em>ku</em> → Sát âm <code>cư</code> · Thuần Việt <code>cư</code></li><li><em>ko</em> → Sát âm <code>cô</code> · Thuần Việt <code>cô</code></li><li><em>ki</em> → Sát âm <code>ki</code> · Thuần Việt <code>ki</code></li><li><em>ge</em> → Sát âm <code>ghê</code> · Thuần Việt <code>ghê</code></li><li><em>gi</em> → Sát âm <code>ghi</code> · Thuần Việt <code>ghi</code></li><li><em>ba</em> → Sát âm <code>ba</code> · Thuần Việt <code>ba</code></li><li><em>te</em> → Sát âm <code>tê</code> · Thuần Việt <code>tê</code></li><li><em>de</em> → Sát âm <code>đê</code> · Thuần Việt <code>đê</code></li><li><em>mikan</em> → Sát âm <code>mi-cang</code> · Thuần Việt <code>mi-cang</code></li><li><em>kwa</em> → Sát âm <code>qua</code> · Thuần Việt <code>qua</code></li></ul></div>
+<h2 id="ja-002">JA-002 · Năm nguyên âm <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> a i u e o → <code>a i ư ê ô</code>. <code>u</code> Nhật là [ɯ] (không tròn môi) nên viết <code>ư</code>, đúng là âm <code>ư</code> tiếng Việt.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>sakura</em> → Sát âm <code>xa-cư-ra</code> · Thuần Việt <code>xa-cư-ra</code></li><li><em>anime</em> → Sát âm <code>a-ni-mê</code> · Thuần Việt <code>a-ni-mê</code></li><li><em>kumo</em> → Sát âm <code>cư-mô</code> · Thuần Việt <code>cư-mô</code></li><li><em>ocha</em> → Sát âm <code>ô-cha</code> · Thuần Việt <code>ô-cha</code></li><li><em>tenki</em> → Sát âm <code>tênh-ki</code> · Thuần Việt <code>tênh-ki</code></li></ul></div>
+<h2 id="ja-003">JA-003 · Cặp nguyên âm ai oi ui au <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> <code>ai</code>, <code>oi</code>, <code>ui</code> viết <code>ai ôi ưi</code>; <code>au</code> viết <code>ao</code>. <code>ei</code> và <code>ou</code> đọc dài <code>ê:</code> <code>ô:</code> nên không tính là cặp.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>kai</em> → Sát âm <code>cai</code> · Thuần Việt <code>cai</code></li><li><em>tai</em> → Sát âm <code>tai</code> · Thuần Việt <code>tai</code></li><li><em>oi</em> → Sát âm <code>ôi</code> · Thuần Việt <code>ôi</code></li><li><em>ui</em> → Sát âm <code>ưi</code> · Thuần Việt <code>ưi</code></li><li><em>au</em> → Sát âm <code>ao</code> · Thuần Việt <code>ao</code></li></ul></div>
+<h2 id="ja-101">JA-101 · ん (n âm mũi ở cuối) <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> ん đổi theo âm đứng sau, cả qua khoảng trắng: trước <code>p b m</code> → <code>m</code>; trước <code>k g</code> → <code>ng</code>; trước <code>ch j ny</code> → <code>nh</code>; trước <code>t d ts z n r</code> hoặc nguyên âm → <code>n</code>; cuối câu → <code>ng</code>.</p>
+<p>Cách đọc thật: ん không phải <code>n</code> nhất định mà là một nhịp mũi đổi chỗ phát âm theo âm sau.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>kanpai</em> → Sát âm <code>cam-pai</code> · Thuần Việt <code>cam-pai</code></li><li><em>nihongo</em> → Sát âm <code>ni-hông-gô</code> · Thuần Việt <code>ni-hông-gô</code></li><li><em>kanji</em> → Sát âm <code>canh-ji</code> · Thuần Việt <code>canh-gi</code></li><li><em>mikan</em> → Sát âm <code>mi-cang</code> · Thuần Việt <code>mi-cang</code></li><li><em>kon&#x27;ya</em> → Sát âm <code>côn-ya</code> · Thuần Việt <code>côn-ya</code></li><li><em>densha</em> → Sát âm <code>đên-sha</code> · Thuần Việt <code>đên-sa</code></li><li><em>kanfu</em> → Sát âm <code>cang-phư</code> · Thuần Việt <code>cang-phư</code></li><li><em>onsen</em> → Sát âm <code>ôn-xênh</code> · Thuần Việt <code>ôn-xênh</code></li><li><em>shinkansen</em> → Sát âm <code>shinh-can-xênh</code> · Thuần Việt <code>sinh-can-xênh</code></li><li><em>Shimbashi</em> → Sát âm <code>Shim-ba-shi</code> · Thuần Việt <code>Sim-ba-si</code></li><li><em>san mai</em> → Sát âm <code>xam mai</code> · Thuần Việt <code>xam mai</code></li><li><em>san ni</em> → Sát âm <code>xan ni</code> · Thuần Việt <code>xan ni</code></li><li><em>kain</em> → Sát âm <code>cai-ng</code> · Thuần Việt <code>cai-ngơ</code></li></ul></div>
+<h2 id="ja-102">JA-102 · Âm xát và bật xát: sh ch ts j z <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> <code>sh</code> [ɕ]: Sát âm <code>sh</code>, Thuần Việt <code>s</code>; <code>ch</code> → <code>ch</code>; <code>ts</code> → <code>ts</code>; <code>z</code> → <code>z</code>; <code>j</code> [dʑ]: Sát âm <code>j</code>, Thuần Việt <code>gi</code>; <code>fu</code> → <code>ph</code>.</p>
+<p>Cách đọc thật: <code>sh</code> [ɕ] là <code>x</code> nhẹ ở vòm cứng, gần <code>s</code> miền Nam (hay <code>x</code> khi nói chậm).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>shashin</em> → Sát âm <code>sha-shinh</code> · Thuần Việt <code>sa-sinh</code></li><li><em>fuji</em> → Sát âm <code>phư-ji</code> · Thuần Việt <code>phư-gi</code></li><li><em>ji</em> → Sát âm <code>ji</code> · Thuần Việt <code>gi</code></li><li><em>ju</em> → Sát âm <code>jư</code> · Thuần Việt <code>giư</code></li><li><em>jo</em> → Sát âm <code>jô</code> · Thuần Việt <code>giô</code></li><li><em>zu</em> → Sát âm <code>zư</code> · Thuần Việt <code>zư</code></li><li><em>za</em> → Sát âm <code>za</code> · Thuần Việt <code>za</code></li><li><em>sya</em> → Sát âm <code>sha</code> · Thuần Việt <code>sa</code></li><li><em>tya</em> → Sát âm <code>cha</code> · Thuần Việt <code>cha</code></li><li><em>tsunami</em> → Sát âm <code>tsư-na-mi</code> · Thuần Việt <code>tsư-na-mi</code></li><li><em>fa</em> → Sát âm <code>pha</code> · Thuần Việt <code>pha</code></li></ul></div>
+<h2 id="ja-103">JA-103 · Âm đệm i sau phụ âm (yōon): ky gy ny by py my ry hy <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> <code>kya</code>→<code>kia</code>, <code>kyu</code>→<code>kiư</code>, <code>kyo</code>→<code>kiô</code>, <code>bya</code>→<code>bia</code>, <code>gya</code>→<code>ghia</code>, <code>rya</code>→<code>ria</code>; <code>ny</code> → <code>nh</code>; <code>hy</code> → <code>h</code> + <code>i</code> (<code>hya</code>→<code>hia</code>).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>kyaku</em> → Sát âm <code>kia-cư</code> · Thuần Việt <code>kia-cư</code></li><li><em>hyaku</em> → Sát âm <code>hia-cư</code> · Thuần Việt <code>hia-cư</code></li><li><em>ryokō</em> → Sát âm <code>riô-cô:</code> · Thuần Việt <code>riô-cô</code></li><li><em>kyō</em> → Sát âm <code>kiô:</code> · Thuần Việt <code>kiô</code></li><li><em>gyūnyū</em> → Sát âm <code>ghiư:-như:</code> · Thuần Việt <code>ghiư-như</code></li><li><em>byō</em> → Sát âm <code>biô:</code> · Thuần Việt <code>biô</code></li><li><em>pya</em> → Sát âm <code>pia</code> · Thuần Việt <code>pia</code></li><li><em>nya</em> → Sát âm <code>nha</code> · Thuần Việt <code>nha</code></li><li><em>jyu</em> → Sát âm <code>jư</code> · Thuần Việt <code>giư</code></li><li><em>fyu</em> → Sát âm <code>phiư</code> · Thuần Việt <code>phiư</code></li></ul></div>
+<h2 id="ja-104">JA-104 · y- và w- đầu âm tiết <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> <code>y</code> đầu âm tiết viết <code>y</code> (<code>ya yư yô</code>); <code>w</code> thành <code>u</code>/<code>o</code>: <code>wa</code>→<code>oa</code>, <code>we</code>→<code>uê</code>, <code>wi</code>→<code>uy</code>; <code>wo</code> (trợ từ を) viết <code>ô</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>yama</em> → Sát âm <code>ya-ma</code> · Thuần Việt <code>ya-ma</code></li><li><em>ya</em> → Sát âm <code>ya</code> · Thuần Việt <code>ya</code></li><li><em>yu</em> → Sát âm <code>yư</code> · Thuần Việt <code>yư</code></li><li><em>yo</em> → Sát âm <code>yô</code> · Thuần Việt <code>yô</code></li><li><em>wa</em> → Sát âm <code>oa</code> · Thuần Việt <code>oa</code></li><li><em>watashi</em> → Sát âm <code>oa-ta-shi</code> · Thuần Việt <code>oa-ta-si</code></li><li><em>wo</em> → Sát âm <code>ô</code> · Thuần Việt <code>ô</code></li><li><em>kon&#x27;ya</em> → Sát âm <code>côn-ya</code> · Thuần Việt <code>côn-ya</code></li></ul></div>
+<h2 id="ja-105">JA-105 · Nguyên âm dài <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> Sát âm đánh dấu nguyên âm dài bằng dấu hai chấm ngay sau nguyên âm (<code>ā</code>→<code>a:</code>, <code>ō</code>→<code>ô:</code>, <code>kān</code>→<code>ca:ng</code>). Thuần Việt không đánh dấu độ dài.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>Tōkyō</em> → Sát âm <code>Tô:-kiô:</code> · Thuần Việt <code>Tô-kiô</code></li><li><em>kinō</em> → Sát âm <code>ki-nô:</code> · Thuần Việt <code>ki-nô</code></li><li><em>ōkii</em> → Sát âm <code>ô:-ki:</code> · Thuần Việt <code>ô-ki</code></li><li><em>hanbāgā</em> → Sát âm <code>ham-ba:-ga:</code> · Thuần Việt <code>ham-ba-ga</code></li><li><em>jūsu</em> → Sát âm <code>jư:-xư</code> · Thuần Việt <code>giư-xư</code></li><li><em>Tôkyô</em> → Sát âm <code>Tô:-kiô:</code> · Thuần Việt <code>Tô-kiô</code></li><li><em>sensei</em> → Sát âm <code>xên-xê:</code> · Thuần Việt <code>xên-xê</code></li><li><em>Toukyou</em> → Sát âm <code>Tô:-kiô:</code> · Thuần Việt <code>Tô-kiô</code></li><li><em>Tohkyoh</em> → Sát âm <code>Tô:-kiô:</code> · Thuần Việt <code>Tô-kiô</code></li><li><em>oo</em> → Sát âm <code>ô-ô</code> · Thuần Việt <code>ô-ô</code></li><li><em>Niigata</em> → Sát âm <code>Ni:-ga-ta</code> · Thuần Việt <code>Ni-ga-ta</code></li><li><em>oishii</em> → Sát âm <code>ôi-shi:</code> · Thuần Việt <code>ôi-si</code></li><li><em>kiiro</em> → Sát âm <code>ki:-rô</code> · Thuần Việt <code>ki-rô</code></li><li><em>aa</em> → Sát âm <code>a-a</code> · Thuần Việt <code>a-a</code></li></ul></div>
+<h2 id="ja-108">JA-108 · Phụ âm đôi (sokuon) <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> phụ âm đôi khép âm tiết trước bằng chính phụ âm đó, âm tiết sau bắt đầu bằng nó: <code>gakkō</code> → <code>gac-cô</code>, <code>chotto</code> → <code>chôt-tô</code>. <code>ss</code>: Sát âm <code>s</code>, Thuần Việt <code>t</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>gakkō</em> → Sát âm <code>gac-cô:</code> · Thuần Việt <code>gac-cô</code></li><li><em>chotto</em> → Sát âm <code>chôt-tô</code> · Thuần Việt <code>chôt-tô</code></li><li><em>kippu</em> → Sát âm <code>kip-pư</code> · Thuần Việt <code>kip-pư</code></li><li><em>Nippon</em> → Sát âm <code>Nip-pông</code> · Thuần Việt <code>Nip-pông</code></li><li><em>matcha</em> → Sát âm <code>mat-cha</code> · Thuần Việt <code>mat-cha</code></li><li><em>mittsu</em> → Sát âm <code>mit-tsư</code> · Thuần Việt <code>mit-tsư</code></li><li><em>zasshi</em> → Sát âm <code>zas-shi</code> · Thuần Việt <code>zat-si</code></li></ul></div>
+<h2 id="ja-109">JA-109 · Âm vay mượn: v kw gw fy <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> <code>va vi vu ve vo</code> viết <code>v</code> (cả hai chế độ); <code>kwa</code> → <code>qua</code>, <code>gwa</code> → <code>goa</code>; <code>fa fi fe fo</code> → <code>ph...</code>; <code>she che je</code> → <code>sh/ch/j</code> + <code>ê</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>va</em> → Sát âm <code>va</code> · Thuần Việt <code>va</code></li><li><em>Eruvisu</em> → Sát âm <code>Ê-rư-vi-xư</code> · Thuần Việt <code>Ê-rư-vi-xư</code></li><li><em>kwa</em> → Sát âm <code>qua</code> · Thuần Việt <code>qua</code></li><li><em>gwa</em> → Sát âm <code>goa</code> · Thuần Việt <code>goa</code></li><li><em>fyu</em> → Sát âm <code>phiư</code> · Thuần Việt <code>phiư</code></li><li><em>she</em> → Sát âm <code>shê</code> · Thuần Việt <code>sê</code></li><li><em>je</em> → Sát âm <code>jê</code> · Thuần Việt <code>giê</code></li></ul></div>
+<h2 id="ja-110">JA-110 · s <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> <code>s</code> [s] viết <code>x</code> ở cả hai chế độ, như mọi ngôn ngữ; <code>sh</code> khác (xem JA-102).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>sakura</em> → Sát âm <code>xa-cư-ra</code> · Thuần Việt <code>xa-cư-ra</code></li><li><em>su</em> → Sát âm <code>xư</code> · Thuần Việt <code>xư</code></li><li><em>so</em> → Sát âm <code>xô</code> · Thuần Việt <code>xô</code></li><li><em>sha</em> → Sát âm <code>sha</code> · Thuần Việt <code>sa</code></li></ul></div>
+<h2 id="ja-111">JA-111 · r <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> âm vỗ [ɾ] viết <code>r</code> ở cả hai chế độ (một ngoại lệ so với âm vỗ <code>đ</code> của tiếng Anh).</p>
+<p>Cách đọc thật: đầu lưỡi vỗ nhẹ một lần vào lợi trên, giống <code>r</code> miền Nam nói nhanh, hoặc nghe như <code>l</code>/<code>đ</code> tùy người.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>ra</em> → Sát âm <code>ra</code> · Thuần Việt <code>ra</code></li><li><em>ringo</em> → Sát âm <code>rinh-gô</code> · Thuần Việt <code>rinh-gô</code></li><li><em>ryokō</em> → Sát âm <code>riô-cô:</code> · Thuần Việt <code>riô-cô</code></li></ul></div>
+<h2 id="ja-112">JA-112 · h <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> <code>h</code> viết <code>h</code> cả trước <code>i</code> (khi đọc là [ç]) và <code>hy</code>; <code>hu</code> ([ɸ], hai môi xát) viết <code>ph</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>ha</em> → Sát âm <code>ha</code> · Thuần Việt <code>ha</code></li><li><em>hi</em> → Sát âm <code>hi</code> · Thuần Việt <code>hi</code></li><li><em>hito</em> → Sát âm <code>hi-tô</code> · Thuần Việt <code>hi-tô</code></li><li><em>hu</em> → Sát âm <code>phư</code> · Thuần Việt <code>phư</code></li></ul></div>
+<h2 id="ja-114">JA-114 · ti di tu du si zi và tùy chọn Kunrei <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> đầu vào là Hepburn cải tiến: <code>ti di tu du si zi</code> đọc đúng như viết (<code>ti</code>, <code>đi</code>, <code>tư</code>, <code>đư</code>, <code>xi</code>, <code>zi</code>). <code>ja.input=kunrei</code> đọc theo Kunrei (<code>ti</code>=<code>chi</code>, <code>si</code>=<code>shi</code>...).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>ti</em> → Sát âm <code>ti</code> · Thuần Việt <code>ti</code></li><li><em>di</em> → Sát âm <code>đi</code> · Thuần Việt <code>đi</code></li><li><em>tu</em> → Sát âm <code>tư</code> · Thuần Việt <code>tư</code></li><li><em>du</em> → Sát âm <code>đư</code> · Thuần Việt <code>đư</code></li><li><em>si</em> → Sát âm <code>xi</code> · Thuần Việt <code>xi</code></li><li><em>zi</em> → Sát âm <code>zi</code> · Thuần Việt <code>zi</code></li><li><em>pāti</em> → Sát âm <code>pa:-ti</code> · Thuần Việt <code>pa-ti</code></li></ul></div>
+<h2 id="ja-115">JA-115 · Nguyên âm đôi viết liền là nguyên âm dài: tùy chọn <code>ja.long</code> <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> mặc định chỉ dấu <code>ō</code>, <code>ô</code>, <code>oh</code>, <code>ei</code>, <code>ou</code>, <code>ii</code> là dài; <code>oo ee aa uu</code> là hai âm tiết. <code>ja.long=wapuro</code> đọc mọi nguyên âm đôi là dài (<code>tookyoo</code>, <code>okaasan</code>).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>Tookyoo</em> → Sát âm <code>Tô-ô-kiô-ô</code> · Thuần Việt <code>Tô-ô-kiô-ô</code></li><li><em>okaasan</em> → Sát âm <code>ô-ca-a-xang</code> · Thuần Việt <code>ô-ca-a-xang</code></li></ul></div>
+<h2 id="ja-116">JA-116 · Nguyên âm câm vẫn được viết <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> <em>desu</em>, <em>masu</em> thật ra đọc nuốt nguyên âm cuối nhưng vẫn viết đủ <code>đê-xư</code>, <code>ma-xư</code>, vì bỏ đi sẽ tạo âm cuối tiếng Việt không có.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>desu</em> → Sát âm <code>đê-xư</code> · Thuần Việt <code>đê-xư</code></li><li><em>masu</em> → Sát âm <code>ma-xư</code> · Thuần Việt <code>ma-xư</code></li><li><em>shita</em> → Sát âm <code>shi-ta</code> · Thuần Việt <code>si-ta</code></li></ul></div>
+</main>
+</body>
+</html>

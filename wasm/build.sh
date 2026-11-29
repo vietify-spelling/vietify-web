@@ -34,12 +34,13 @@ $(for f in compiledata compiledict dictionary encoding error espeak_api ieee80 i
 # Trimmed data: tables, the dictionaries and voices of the supported languages.
 DATA="$WORK/data/espeak-ng-data"
 rm -rf "$WORK/data"; mkdir -p "$DATA"/lang/{gmw,roa,zle,sit,jpx}
-for f in phondata phonindex phontab intonations en_dict fr_dict de_dict ru_dict cmn_dict ja_dict; do cp "$DATA_SRC/$f" "$DATA/"; done
+for f in phondata phonindex phontab intonations en_dict fr_dict de_dict ru_dict cmn_dict ja_dict es_dict ko_dict; do cp "$DATA_SRC/$f" "$DATA/"; done
 cp "$DATA_SRC"/lang/gmw/{en,en-US,en-GB-x-rp,de} "$DATA/lang/gmw/"
-cp "$DATA_SRC/lang/roa/fr" "$DATA/lang/roa/"
+cp "$DATA_SRC"/lang/roa/{fr,es,es-419} "$DATA/lang/roa/"
 cp "$DATA_SRC/lang/zle/ru" "$DATA/lang/zle/"
 cp "$DATA_SRC/lang/sit/cmn" "$DATA/lang/sit/"
 cp "$DATA_SRC/lang/jpx/ja" "$DATA/lang/jpx/"
+cp "$DATA_SRC/lang/ko" "$DATA/lang/"   # Korean: only the voice for read-aloud (the text is read by Vietify itself)
 
 emcc -O2 -I. -Isrc/include -Isrc/ucd-tools/src/include -Isrc/libespeak-ng \
   -DHAVE_CONFIG_H -DPATH_ESPEAK_DATA='"/espeak-ng-data"' \

@@ -10,6 +10,8 @@
     "serve": "python3 -m http.server 8080 --directory public",
     "build:wasm": "wasm/build.sh",
     "export:rules": "python3 tools/export_rules.py",
-    "export:golden": "python3 tools/make_golden.py"
+    "export:golden": "python3 tools/make_golden.py",
+    "build:guide": "python3 tools/build_guide.py",
+    "lint:guide": "node tools/guide_coverage.mjs"
   }
 }

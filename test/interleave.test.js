@@ -11,12 +11,12 @@ test("splits sentences, keeps abbreviations, decimals and quotes together", () =
   assert.deepEqual(splitSentences("Один.\n\nДва", "ru"), ["Один.", "Два"]);
 });
 
-test("each sentence gets ipa, weak and strong; failures stay per sentence", async () => {
+test("each sentence gets ipa, close and native; failures stay per sentence", async () => {
   const engine = await getEngine();
   const rows = interleaveRows("Hello world. Water.", "en-us", engine);
   assert.equal(rows.length, 2);
-  assert.ok(rows.every((r) => r.ipa && r.weak && r.strong && !r.error));
-  const bad = interleaveRows("qqq. xyz.", "ipa", engine);
+  assert.ok(rows.every((r) => r.ipa && r.close && r.native && !r.error));
+  const bad = interleaveRows("xyz. sja.", "ja", engine);
   assert.ok(bad.some((r) => r.error));
 });
 
@@ -30,13 +30,13 @@ test("word alignment: same count, split (numbers), and punctuation", async () =>
   assert.ok(b.aligned);
   // "19,99" becomes three IPA words that share the original word's group.
   assert.deepEqual(b.ipa.map((t) => t.group), [0, 1, 2, 2, 2, 3]);
-  assert.deepEqual(b.weak.map((t) => t.group), b.ipa.map((t) => t.group));
+  assert.deepEqual(b.close.map((t) => t.group), b.ipa.map((t) => t.group));
   const c = alignSentence("Bonjour tout le monde", "fr", engine);
   // eSpeak fuses "tout le monde" into one IPA word: those original words share a group.
   assert.ok(c.aligned && c.coarse);
   assert.deepEqual(c.src.map((t) => t.group), [0, 1, 1, 1]);
   assert.deepEqual(c.ipa.map((t) => t.group), [0, 1]);
-  assert.deepEqual(c.weak.map((t) => t.group), [0, 1]);
+  assert.deepEqual(c.close.map((t) => t.group), [0, 1]);
   const d = alignSentence("san mai", "ja", engine);
   assert.ok(d.aligned);
 });
@@ -52,7 +52,7 @@ test("alignment: long French sentence with liaison and elisions stays word-for-w
   assert.ok(a.aligned && !a.coarse);
   assert.equal(a.src.length, 17);
   const identity = a.src.map((_, i) => i);
-  for (const line of [a.src, a.ipa, a.weak, a.strong]) assert.deepEqual(line.map((t) => t.group), identity);
+  for (const line of [a.src, a.ipa, a.close, a.native]) assert.deepEqual(line.map((t) => t.group), identity);
   assert.equal(a.ipa[0].text, "vuz");
   assert.equal(a.ipa[16].text, "øʁø.");
 });

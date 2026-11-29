@@ -3,3 +3,4 @@ node_modules/
 wasm/.build/
 .DS_Store
 __pycache__/
+devDoc/

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiếng Tây Ban Nha</title>
+<style>:root {
+  --bg: #faf7f2; --surface: #ffffff; --text: #1f1b16; --muted: #6b645a; --line: #ddd5c8;
+  --accent: #b8332a; --soft: #f3eee6; --matched: #0f766e; --adapted: #c2410c;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17140f; --surface: #221e17; --text: #f1ece3; --muted: #a69d8f; --line: #3b352b;
+    --accent: #e0584d; --soft: #2c271f; --matched: #2dd4bf; --adapted: #fb923c;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+nav.pages { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 0.9rem; position: sticky; top: 0; }
+nav.pages a { color: var(--muted); text-decoration: none; }
+nav.pages a[aria-current] { color: var(--accent); font-weight: 600; }
+main { max-width: 760px; margin: 0 auto; padding: 8px 16px 64px; }
+h1 { font-size: 1.7rem; margin: 1.2rem 0 0.4rem; }
+h2 { font-size: 1.2rem; margin: 2.2rem 0 0.3rem; padding-top: 0.6rem; border-top: 1px solid var(--line); scroll-margin-top: 3.2rem; }
+h3 { font-size: 1.02rem; margin: 1.4rem 0 0.2rem; scroll-margin-top: 3.2rem; }
+h2:target, h3:target { background: var(--soft); }
+p { margin: 0.5em 0; }
+code { background: var(--soft); padding: 0.05em 0.35em; border-radius: 4px; font-size: 0.95em; }
+a { color: var(--accent); }
+.toc { columns: 2; list-style: none; padding: 0; margin: 0.6rem 0 0; font-size: 0.9rem; }
+.toc li { break-inside: avoid; padding: 1px 0; }
+.badge { font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; vertical-align: middle; border: 1px solid currentColor; margin-left: 6px; }
+.badge.matched { color: var(--matched); }
+.badge.adapted { color: var(--adapted); }
+.note { color: var(--muted); font-size: 0.9rem; margin: 0.1em 0 0.4em; font-style: italic; }
+.examples { margin: 0.6em 0; font-size: 0.92rem; }
+.examples ul { margin: 0.2em 0; padding-left: 1.2em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 0.8em 0; }
+th, td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+.embed nav.pages, .embed .toc { display: none; }
+.embed main { padding-top: 0; }
+@media (max-width: 560px) { .toc { columns: 1; } }
+</style>
+<script>if (location.search.includes("embed")) document.documentElement.classList.add("embed");</script>
+</head>
+<body>
+<nav class="pages"><a href="chung.html">Cách Vietify hoạt động</a> <a href="fr.html">Tiếng Pháp</a> <a href="en.html">Tiếng Anh</a> <a href="de.html">Tiếng Đức</a> <a href="es.html" aria-current="page">Tiếng Tây Ban Nha</a> <a href="ru.html">Tiếng Nga</a> <a href="zh.html">Tiếng Trung (pinyin)</a> <a href="ja.html">Tiếng Nhật (Hepburn)</a> <a href="ko.html">Tiếng Hàn (Hangul)</a> <a href="tieng-viet.html">Chữ và âm tiếng Việt</a></nav>
+<main>
+<ul class="toc"><li><a href="#es-table">Bảng tra nhanh</a></li><li><a href="#es-001">ES-001 · Phụ âm đầu có sẵn trong tiếng Việt</a></li><li><a href="#es-002">ES-002 · Năm nguyên âm</a></li><li><a href="#es-003">ES-003 · Phụ âm cuối có sẵn</a></li><li><a href="#es-004">ES-004 · Nguyên âm đôi</a></li><li><a href="#es-101">ES-101 · b d g giữa hai nguyên âm: β ð ɣ</a></li><li><a href="#es-102">ES-102 · Hai âm r: ɾ và r rung</a></li><li><a href="#es-103">ES-103 · Phụ âm cuối tiếng Việt không có</a></li><li><a href="#es-104">ES-104 · n đổi theo phụ âm sau</a></li><li><a href="#es-105">ES-105 · θ (z, ce, ci ở Tây Ban Nha)</a></li><li><a href="#es-106">ES-106 · y, ll: ʝ ʎ</a></li><li><a href="#es-107">ES-107 · Cụm phụ âm đầu</a></li></ul>
+<h1>Tiếng Tây Ban Nha</h1>
+<p>Vietify lấy phiên âm IPA của eSpeak NG cho tiếng Tây Ban Nha rồi viết lại bằng chữ quốc ngữ. Hai giọng: Tây Ban Nha (<code>es-es</code>, có θ và phân biệt ll/y) và Mỹ Latinh (<code>es-419</code>, không có θ, ll đọc như y). Hai chế độ: <strong>Sát âm</strong> (giữ thêm âm gốc) và <strong>Thuần Việt</strong> (ép về âm tiếng Việt, chèn <code>ơ</code> khi cần). Xem <a href="chung.html">Cách Vietify hoạt động</a>.</p>
+<p>Tiếng Tây Ban Nha chỉ có năm nguyên âm và không rút gọn nguyên âm không nhấn, nên nguyên âm dễ viết. Trọng âm không được viết.</p>
+<h2 id="es-table">Bảng tra nhanh</h2>
+<p>Cách viết cơ bản của từng âm (có thể đổi theo ngữ cảnh, xem từng mục).</p>
+<table><thead><tr><th>IPA</th><th>vị trí</th><th>Sát âm</th><th>Thuần Việt</th><th>mục</th></tr></thead><tbody>
+<tr><td>p</td><td>đầu</td><td><code>p</code></td><td><code>p</code></td><td><a href="#es-001">ES-001</a></td></tr>
+<tr><td>t</td><td>đầu</td><td><code>t</code></td><td><code>t</code></td><td><a href="#es-001">ES-001</a></td></tr>
+<tr><td>k</td><td>đầu</td><td><code>k</code></td><td><code>k</code></td><td><a href="#es-001">ES-001</a></td></tr>
+<tr><td>b</td><td>đầu</td><td><code>b</code></td><td><code>b</code></td><td><a href="#es-001">ES-001</a></td></tr>
+<tr><td>d</td><td>đầu</td><td><code>đ</code></td><td><code>đ</code></td><td><a href="#es-001">ES-001</a></td></tr>
+<tr><td>ɡ</td><td>đầu</td><td><code>g</code></td><td><code>g</code></td><td><a href="#es-001">ES-001</a></td></tr>
+<tr><td>m</td><td>đầu</td><td><code>m</code></td><td><code>m</code></td><td><a href="#es-001">ES-001</a></td></tr>
+<tr><td>n</td><td>đầu</td><td><code>n</code></td><td><code>n</code></td><td><a href="#es-001">ES-001</a></td></tr>
+<tr><td>ɲ</td><td>đầu</td><td><code>nh</code></td><td><code>nh</code></td><td><a href="#es-001">ES-001</a></td></tr>
+<tr><td>f</td><td>đầu</td><td><code>ph</code></td><td><code>ph</code></td><td><a href="#es-001">ES-001</a></td></tr>
+<tr><td>s</td><td>đầu</td><td><code>x</code></td><td><code>x</code></td><td><a href="#es-001">ES-001</a></td></tr>
+<tr><td>tʃ</td><td>đầu</td><td><code>ch</code></td><td><code>ch</code></td><td><a href="#es-001">ES-001</a></td></tr>
+<tr><td>x</td><td>đầu</td><td><code>kh</code></td><td><code>kh</code></td><td><a href="#es-001">ES-001</a></td></tr>
+<tr><td>l</td><td>đầu</td><td><code>l</code></td><td><code>l</code></td><td><a href="#es-001">ES-001</a></td></tr>
+<tr><td>a</td><td>vần</td><td><code>a</code></td><td><code>a</code></td><td><a href="#es-002">ES-002</a></td></tr>
+<tr><td>e</td><td>vần</td><td><code>ê</code></td><td><code>ê</code></td><td><a href="#es-002">ES-002</a></td></tr>
+<tr><td>i</td><td>vần</td><td><code>i</code></td><td><code>i</code></td><td><a href="#es-002">ES-002</a></td></tr>
+<tr><td>o</td><td>vần</td><td><code>ô</code></td><td><code>ô</code></td><td><a href="#es-002">ES-002</a></td></tr>
+<tr><td>u</td><td>vần</td><td><code>u</code></td><td><code>u</code></td><td><a href="#es-002">ES-002</a></td></tr>
+<tr><td>ɛ</td><td>vần</td><td><code>e</code></td><td><code>e</code></td><td><a href="#es-002">ES-002</a></td></tr>
+<tr><td>ɔ</td><td>vần</td><td><code>o</code></td><td><code>o</code></td><td><a href="#es-002">ES-002</a></td></tr>
+<tr><td>n</td><td>cuối</td><td><code>n</code></td><td><code>n</code></td><td><a href="#es-003">ES-003</a></td></tr>
+<tr><td>m</td><td>cuối</td><td><code>m</code></td><td><code>m</code></td><td><a href="#es-003">ES-003</a></td></tr>
+<tr><td>p</td><td>cuối</td><td><code>p</code></td><td><code>p</code></td><td><a href="#es-003">ES-003</a></td></tr>
+<tr><td>t</td><td>cuối</td><td><code>t</code></td><td><code>t</code></td><td><a href="#es-003">ES-003</a></td></tr>
+<tr><td>k</td><td>cuối</td><td><code>c</code></td><td><code>c</code></td><td><a href="#es-003">ES-003</a></td></tr>
+<tr><td>j</td><td>giữa</td><td><code>i</code></td><td><code>i</code></td><td><a href="#es-004">ES-004</a></td></tr>
+<tr><td>w</td><td>giữa</td><td><code>u</code></td><td><code>u</code></td><td><a href="#es-004">ES-004</a></td></tr>
+<tr><td>aj</td><td>vần</td><td><code>ai</code></td><td><code>ai</code></td><td><a href="#es-004">ES-004</a></td></tr>
+<tr><td>aw</td><td>vần</td><td>—</td><td>—</td><td><a href="#es-004">ES-004</a></td></tr>
+<tr><td>ej</td><td>vần</td><td><code>ây</code></td><td><code>ây</code></td><td><a href="#es-004">ES-004</a></td></tr>
+<tr><td>ew</td><td>vần</td><td><code>êu</code></td><td><code>êu</code></td><td><a href="#es-004">ES-004</a></td></tr>
+<tr><td>oj</td><td>vần</td><td><code>ôi</code></td><td><code>ôi</code></td><td><a href="#es-004">ES-004</a></td></tr>
+<tr><td>uj</td><td>vần</td><td><code>ui</code></td><td><code>ui</code></td><td><a href="#es-004">ES-004</a></td></tr>
+<tr><td>β</td><td>đầu</td><td><code>v</code></td><td><code>v</code></td><td><a href="#es-101">ES-101</a></td></tr>
+<tr><td>ð</td><td>đầu</td><td><code>ð</code></td><td><code>đ</code></td><td><a href="#es-101">ES-101</a></td></tr>
+<tr><td>ɣ</td><td>đầu</td><td><code>g</code></td><td><code>g</code></td><td><a href="#es-101">ES-101</a></td></tr>
+<tr><td>ɾ</td><td>đầu</td><td><code>r</code></td><td><code>r</code></td><td><a href="#es-102">ES-102</a></td></tr>
+<tr><td>r</td><td>đầu</td><td><code>rr</code></td><td><code>r</code></td><td><a href="#es-102">ES-102</a></td></tr>
+<tr><td>r</td><td>cuối</td><td><code>r</code></td><td><code>r</code></td><td><a href="#es-102">ES-102</a></td></tr>
+<tr><td>s</td><td>cuối</td><td><code>s</code></td><td><code>t</code></td><td><a href="#es-103">ES-103</a></td></tr>
+<tr><td>z</td><td>cuối</td><td><code>z</code></td><td><code>t</code></td><td><a href="#es-103">ES-103</a></td></tr>
+<tr><td>d</td><td>cuối</td><td><code>d</code></td><td><code>t</code></td><td><a href="#es-103">ES-103</a></td></tr>
+<tr><td>l</td><td>cuối</td><td><code>l</code></td><td>—</td><td><a href="#es-103">ES-103</a></td></tr>
+<tr><td>x</td><td>cuối</td><td><code>kh</code></td><td><code>c</code></td><td><a href="#es-103">ES-103</a></td></tr>
+<tr><td>ɡ</td><td>cuối</td><td><code>g</code></td><td><code>c</code></td><td><a href="#es-103">ES-103</a></td></tr>
+<tr><td>b</td><td>cuối</td><td><code>b</code></td><td><code>p</code></td><td><a href="#es-103">ES-103</a></td></tr>
+<tr><td>ŋ</td><td>cuối</td><td><code>ng</code></td><td><code>ng</code></td><td><a href="#es-104">ES-104</a></td></tr>
+<tr><td>θ</td><td>đầu</td><td><code>θ</code></td><td><code>th</code></td><td><a href="#es-105">ES-105</a></td></tr>
+<tr><td>θ̟</td><td>cuối</td><td><code>θ</code></td><td><code>t</code></td><td><a href="#es-105">ES-105</a></td></tr>
+<tr><td>ʝ</td><td>đầu</td><td><code>y</code></td><td><code>y</code></td><td><a href="#es-106">ES-106</a></td></tr>
+</tbody></table>
+<h2 id="es-001">ES-001 · Phụ âm đầu có sẵn trong tiếng Việt <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> p t k b d g m n ɲ f s tʃ x l viết <code>p t c/k/qu b đ g m n nh ph x ch kh l</code>. <code>ñ</code> = <code>nh</code> đúng âm; jota <code>x</code> = <code>kh</code>.</p>
+<p><code>p t k</code> không bật hơi như tiếng Việt, nên không viết <code>th</code>. <code>g</code> thành <code>gh</code> trước <code>e ê i</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>casa</em> → Sát âm <code>ca-xa</code> · Thuần Việt <code>ca-xa</code></li><li><em>mano</em> → Sát âm <code>ma-nô</code> · Thuần Việt <code>ma-nô</code></li><li><em>año</em> → Sát âm <code>a-nhô</code> · Thuần Việt <code>a-nhô</code></li><li><em>chico</em> → Sát âm <code>chi-cô</code> · Thuần Việt <code>chi-cô</code></li><li><em>jamón</em> → Sát âm <code>kha-môn</code> · Thuần Việt <code>kha-môn</code></li><li><em>foto</em> → Sát âm <code>phô-tô</code> · Thuần Việt <code>phô-tô</code></li><li><em>queso</em> → Sát âm <code>kê-xô</code> · Thuần Việt <code>kê-xô</code></li><li><em>vino</em> → Sát âm <code>bi-nô</code> · Thuần Việt <code>bi-nô</code></li><li><em>guiso</em> → Sát âm <code>ghi-xô</code> · Thuần Việt <code>ghi-xô</code></li></ul></div>
+<h2 id="es-002">ES-002 · Năm nguyên âm <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> a e i o u → <code>a ê i ô u</code>, cả khi nhấn lẫn không nhấn. Hai chế độ giống nhau.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>piso</em> → Sát âm <code>pi-xô</code> · Thuần Việt <code>pi-xô</code></li><li><em>peso</em> → Sát âm <code>pê-xô</code> · Thuần Việt <code>pê-xô</code></li><li><em>paso</em> → Sát âm <code>pa-xô</code> · Thuần Việt <code>pa-xô</code></li><li><em>puso</em> → Sát âm <code>pu-xô</code> · Thuần Việt <code>pu-xô</code></li><li><em>gente</em> → Sát âm <code>khên-tê</code> · Thuần Việt <code>khên-tê</code></li></ul></div>
+<h2 id="es-003">ES-003 · Phụ âm cuối có sẵn <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> n m p t k cuối âm tiết viết <code>n m p t c</code> (<code>c</code> thành <code>ch</code> sau <code>i</code>, <code>ê</code>).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>pan</em> → Sát âm <code>pan</code> · Thuần Việt <code>pan</code></li><li><em>con</em> → Sát âm <code>côn</code> · Thuần Việt <code>côn</code></li><li><em>canto</em> → Sát âm <code>can-tô</code> · Thuần Việt <code>can-tô</code></li><li><em>Pepsi</em> → Sát âm <code>pêp-xi</code> · Thuần Việt <code>pêp-xi</code></li></ul></div>
+<h2 id="es-004">ES-004 · Nguyên âm đôi <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> hai nguyên âm kề nhau thành một vần: <code>ai</code>→<code>ai</code>, <code>au</code>→<code>ao</code>, <code>ei</code>→<code>ây</code>, <code>eu</code>→<code>êu</code>, <code>oi</code>→<code>ôi</code>, <code>ui</code>→<code>ui</code>; <code>ia ie io</code>→<code>ia iê iô</code>, <code>ua ue ui uo</code>→<code>oa uê uy uô</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>aire</em> → Sát âm <code>ai-rê</code> · Thuần Việt <code>ai-rê</code></li><li><em>pausa</em> → Sát âm <code>pao-xa</code> · Thuần Việt <code>pao-xa</code></li><li><em>ley</em> → Sát âm <code>lây</code> · Thuần Việt <code>lây</code></li><li><em>hoy</em> → Sát âm <code>ôi</code> · Thuần Việt <code>ôi</code></li><li><em>muy</em> → Sát âm <code>mui</code> · Thuần Việt <code>mui</code></li><li><em>bien</em> → Sát âm <code>biên</code> · Thuần Việt <code>biên</code></li><li><em>fuego</em> → Sát âm <code>phuê-gô</code> · Thuần Việt <code>phuê-gô</code></li><li><em>cuando</em> → Sát âm <code>quan-đô</code> · Thuần Việt <code>quan-đô</code></li><li><em>radio</em> → Sát âm <code>ra-ðiô</code> · Thuần Việt <code>ra-điô</code></li></ul></div>
+<h2 id="es-101">ES-101 · b d g giữa hai nguyên âm: β ð ɣ <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> giữa hai nguyên âm b d g mềm thành xát. β viết <code>v</code>; ɣ viết <code>g</code> (<code>g</code> Việt đúng là [ɣ]); ð như <code>th</code> tiếng Anh <em>this</em>: Sát âm <code>ð</code>, Thuần Việt <code>đ</code>.</p>
+<p>Cách đọc thật: β là <code>b</code> nhưng hai môi không khép hẳn; ð đặt đầu lưỡi giữa răng. Gần nhất: ð nghe như <code>đ</code>, <code>d</code> hoặc <code>z</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>haba</em> → Sát âm <code>a-va</code> · Thuần Việt <code>a-va</code></li><li><em>dedo</em> → Sát âm <code>đê-ðô</code> · Thuần Việt <code>đê-đô</code></li><li><em>lago</em> → Sát âm <code>la-gô</code> · Thuần Việt <code>la-gô</code></li><li><em>escribir</em> → Sát âm <code>ês-k-ri-vir</code> · Thuần Việt <code>êt-cơ-ri-vir</code></li></ul></div>
+<h2 id="es-102">ES-102 · Hai âm r: ɾ và r rung <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> <code>ɾ</code> (<em>pero</em>, đầu lưỡi vỗ một lần) viết <code>r</code>. <code>r</code> rung (<em>perro</em>, <em>rey</em>) giữa hai nguyên âm: Sát âm <code>rr</code>, Thuần Việt <code>r</code>; đầu từ hoặc sau phụ âm luôn <code>r</code>.</p>
+<p>Cách đọc thật: <code>ɾ</code> như <code>r</code> tiếng Việt miền Nam nói nhanh; r rung là đầu lưỡi rung nhiều lần, như tiếng "rrr" của trẻ em giả tiếng xe.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>pero</em> → Sát âm <code>pê-rô</code> · Thuần Việt <code>pê-rô</code></li><li><em>perro</em> → Sát âm <code>pê-rrô</code> · Thuần Việt <code>pê-rô</code></li><li><em>rey</em> → Sát âm <code>rây</code> · Thuần Việt <code>rây</code></li><li><em>tierra</em> → Sát âm <code>tiê-rra</code> · Thuần Việt <code>tiê-ra</code></li></ul></div>
+<h2 id="es-103">ES-103 · Phụ âm cuối tiếng Việt không có <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> Sát âm giữ phụ âm cuối; Thuần Việt đổi <code>s z θ d</code>→<code>t</code>, <code>x</code>→<code>c</code>; <code>l</code> cuối tách <code>lơ</code>; <code>r</code> cuối giữ <code>r</code> ở cả hai chế độ.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>más</em> → Sát âm <code>mas</code> · Thuần Việt <code>mat</code></li><li><em>Carlos</em> → Sát âm <code>car-lôs</code> · Thuần Việt <code>car-lôt</code></li><li><em>sol</em> → Sát âm <code>xôl</code> · Thuần Việt <code>xô-lơ</code></li><li><em>amor</em> → Sát âm <code>a-môr</code> · Thuần Việt <code>a-môr</code></li><li><em>Madrid</em> → Sát âm <code>ma-ð-rid</code> · Thuần Việt <code>ma-đơ-rit</code></li><li><em>reloj</em> → Sát âm <code>rê-lôkh</code> · Thuần Việt <code>rê-lôc</code></li><li><em>España</em> → Sát âm <code>ês-pa-nha</code> · Thuần Việt <code>êt-pa-nha</code></li></ul></div>
+<h2 id="es-104">ES-104 · n đổi theo phụ âm sau <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> <code>n</code> cuối âm tiết đọc theo phụ âm đứng sau: <code>ng</code> trước <code>k g x</code> (<em>banco</em>), <code>m</code> trước <code>p b m f</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>banco</em> → Sát âm <code>bang-cô</code> · Thuần Việt <code>bang-cô</code></li><li><em>invierno</em> → Sát âm <code>im-biêr-nô</code> · Thuần Việt <code>im-biêr-nô</code></li><li><em>cinco</em> → Sát âm <code>θinh-cô</code> · Thuần Việt <code>thinh-cô</code></li><li><em>cinco</em> <small>(es-419)</small> → Sát âm <code>xinh-cô</code> · Thuần Việt <code>xinh-cô</code></li></ul></div>
+<h2 id="es-105">ES-105 · θ (z, ce, ci ở Tây Ban Nha) <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> θ giống <code>th</code> tiếng Anh <em>think</em>: đầu lưỡi giữa răng, hơi xát. Đầu âm tiết Sát âm <code>θ</code>, Thuần Việt <code>th</code>; cuối âm tiết Thuần Việt <code>t</code>. Giọng Mỹ Latinh không có θ (đọc <code>s</code>, viết <code>x</code>).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>zapato</em> → Sát âm <code>θa-pa-tô</code> · Thuần Việt <code>tha-pa-tô</code></li><li><em>zapato</em> <small>(es-419)</small> → Sát âm <code>xa-pa-tô</code> · Thuần Việt <code>xa-pa-tô</code></li><li><em>feliz</em> → Sát âm <code>phê-liθ</code> · Thuần Việt <code>phê-lit</code></li><li><em>luz</em> → Sát âm <code>luθ</code> · Thuần Việt <code>lut</code></li><li><em>jazmín</em> → Sát âm <code>khaθ-min</code> · Thuần Việt <code>khat-min</code></li><li><em>feliz</em> <small>(es-419)</small> → Sát âm <code>phê-lis</code> · Thuần Việt <code>phê-lit</code></li></ul></div>
+<h2 id="es-106">ES-106 · y, ll: ʝ ʎ <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> ʝ và ʎ (<em>yo</em>, <em>calle</em>, <em>llave</em>) đều viết <code>y</code>: <code>yô</code>, <code>ca-yê</code>, <code>ya-vê</code>. Không giữ âm ʎ riêng của Castilian.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>yo</em> → Sát âm <code>yô</code> · Thuần Việt <code>yô</code></li><li><em>ayer</em> → Sát âm <code>a-yêr</code> · Thuần Việt <code>a-yêr</code></li><li><em>calle</em> → Sát âm <code>ca-yê</code> · Thuần Việt <code>ca-yê</code></li><li><em>llave</em> → Sát âm <code>ya-vê</code> · Thuần Việt <code>ya-vê</code></li></ul></div>
+<h2 id="es-107">ES-107 · Cụm phụ âm đầu <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> pr, tr, bl, fl... không đứng đầu một âm tiết tiếng Việt: phụ âm đầu thành âm tiết riêng, Sát âm để trần, Thuần Việt thêm <code>ơ</code> (<em>tres</em> → <code>t-rês</code> / <code>tơ-rêt</code>).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>tres</em> → Sát âm <code>t-rês</code> · Thuần Việt <code>tơ-rêt</code></li><li><em>flaco</em> → Sát âm <code>ph-la-cô</code> · Thuần Việt <code>phơ-la-cô</code></li><li><em>Pablo</em> → Sát âm <code>pa-v-lô</code> · Thuần Việt <code>pa-vơ-lô</code></li><li><em>transporte</em> → Sát âm <code>t-ran-x-pôr-tê</code> · Thuần Việt <code>tơ-ran-xơ-pôr-tê</code></li></ul></div>
+</main>
+</body>
+</html>

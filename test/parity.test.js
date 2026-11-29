@@ -16,7 +16,7 @@ for (const [lang, cases] of Object.entries(byLang)) {
     for (const c of cases) {
       let got;
       try {
-        got = textToVietifyAll(c.text, lang, engine);
+        got = textToVietifyAll(c.text, lang, engine, c.options);
       } catch (error) {
         got = { error: error.message };
       }
@@ -24,9 +24,9 @@ for (const [lang, cases] of Object.entries(byLang)) {
         if (!got.error) failures.push({ text: c.text, expected: `error ${c.error}`, got });
         continue;
       }
-      for (const field of ["ipa", "strong", "weak"]) {
+      for (const field of ["ipa", "native", "close"]) {
         if (got[field] !== c[field]) {
-          failures.push({ text: c.text, field, expected: c[field], got: got[field] ?? got.error });
+          failures.push({ text: c.text, options: c.options, field, expected: c[field], got: got[field] ?? got.error });
         }
       }
     }

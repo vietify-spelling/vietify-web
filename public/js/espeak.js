@@ -7,9 +7,12 @@ export const VOICES = {
   "en-us": "gmw/en-US",
   fr: "roa/fr",
   de: "gmw/de",
+  "es-es": "roa/es",
+  "es-419": "roa/es-419",
   ru: "zle/ru",
   ch: "sit/cmn",
   ja: "jpx/ja",
+  ko: "ko",
 };
 
 export class Espeak {

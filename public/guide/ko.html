@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiếng Hàn (Hangul)</title>
+<style>:root {
+  --bg: #faf7f2; --surface: #ffffff; --text: #1f1b16; --muted: #6b645a; --line: #ddd5c8;
+  --accent: #b8332a; --soft: #f3eee6; --matched: #0f766e; --adapted: #c2410c;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17140f; --surface: #221e17; --text: #f1ece3; --muted: #a69d8f; --line: #3b352b;
+    --accent: #e0584d; --soft: #2c271f; --matched: #2dd4bf; --adapted: #fb923c;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+nav.pages { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 0.9rem; position: sticky; top: 0; }
+nav.pages a { color: var(--muted); text-decoration: none; }
+nav.pages a[aria-current] { color: var(--accent); font-weight: 600; }
+main { max-width: 760px; margin: 0 auto; padding: 8px 16px 64px; }
+h1 { font-size: 1.7rem; margin: 1.2rem 0 0.4rem; }
+h2 { font-size: 1.2rem; margin: 2.2rem 0 0.3rem; padding-top: 0.6rem; border-top: 1px solid var(--line); scroll-margin-top: 3.2rem; }
+h3 { font-size: 1.02rem; margin: 1.4rem 0 0.2rem; scroll-margin-top: 3.2rem; }
+h2:target, h3:target { background: var(--soft); }
+p { margin: 0.5em 0; }
+code { background: var(--soft); padding: 0.05em 0.35em; border-radius: 4px; font-size: 0.95em; }
+a { color: var(--accent); }
+.toc { columns: 2; list-style: none; padding: 0; margin: 0.6rem 0 0; font-size: 0.9rem; }
+.toc li { break-inside: avoid; padding: 1px 0; }
+.badge { font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; vertical-align: middle; border: 1px solid currentColor; margin-left: 6px; }
+.badge.matched { color: var(--matched); }
+.badge.adapted { color: var(--adapted); }
+.note { color: var(--muted); font-size: 0.9rem; margin: 0.1em 0 0.4em; font-style: italic; }
+.examples { margin: 0.6em 0; font-size: 0.92rem; }
+.examples ul { margin: 0.2em 0; padding-left: 1.2em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 0.8em 0; }
+th, td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+.embed nav.pages, .embed .toc { display: none; }
+.embed main { padding-top: 0; }
+@media (max-width: 560px) { .toc { columns: 1; } }
+</style>
+<script>if (location.search.includes("embed")) document.documentElement.classList.add("embed");</script>
+</head>
+<body>
+<nav class="pages"><a href="chung.html">Cách Vietify hoạt động</a> <a href="fr.html">Tiếng Pháp</a> <a href="en.html">Tiếng Anh</a> <a href="de.html">Tiếng Đức</a> <a href="es.html">Tiếng Tây Ban Nha</a> <a href="ru.html">Tiếng Nga</a> <a href="zh.html">Tiếng Trung (pinyin)</a> <a href="ja.html">Tiếng Nhật (Hepburn)</a> <a href="ko.html" aria-current="page">Tiếng Hàn (Hangul)</a> <a href="tieng-viet.html">Chữ và âm tiếng Việt</a></nav>
+<main>
+<ul class="toc"><li><a href="#ko-table">Bảng tra nhanh</a></li><li><a href="#ko-001">KO-001 · Âm mũi và h</a></li><li><a href="#ko-003">KO-003 · ㅌ và phụ âm cuối</a></li><li><a href="#ko-004">KO-004 · Nguyên âm có sẵn</a></li><li><a href="#ko-101">KO-101 · ㄱ ㄷ ㅂ ㅈ (và ㅅ) theo vị trí</a></li><li><a href="#ko-102">KO-102 · ㅋ ㅍ ㅊ (bật hơi)</a></li><li><a href="#ko-103">KO-103 · ㄹ ở cuối</a></li><li><a href="#ko-104">KO-104 · ㅓ: `â` hoặc `ơ`</a></li><li><a href="#ko-105">KO-105 · Nguyên âm có bán nguyên âm</a></li><li><a href="#ko-107">KO-107 · ㅅ trước i và j: [ɕ]</a></li><li><a href="#ko-111">KO-111 · ㄲ ㄸ ㅃ ㅉ ㅆ (căng)</a></li></ul>
+<h1>Tiếng Hàn (Hangul)</h1>
+<p>Vietify nhận <strong>chữ Hangul</strong> (không nhận chữ La-tinh Revised Romanization vì nó mơ hồ): <code>한국말</code>, <code>안녕하세요</code>. Văn bản được đổi sang cách đọc thật (nối âm, đổi âm vị, vô thanh hóa...) trước khi viết, nên dòng IPA ở đây là <strong>cách đọc thật</strong>, dựng từ các thành phần của âm tiết. Hai chế độ: <strong>Sát âm</strong> và <strong>Thuần Việt</strong>. Xem <a href="chung.html">Cách Vietify hoạt động</a>.</p>
+<p>Tiếng Hàn không có thanh điệu và không phân biệt độ dài nguyên âm. Mỗi cụm chữ Hangul liền nhau là một từ; luật đổi âm chạy trong từ, không qua khoảng trắng (trừ tùy chọn <code>ko.phrase=phrase</code>).</p>
+<h2 id="ko-table">Bảng tra nhanh</h2>
+<p>Cách viết cơ bản của từng âm (có thể đổi theo ngữ cảnh, xem từng mục).</p>
+<table><thead><tr><th>IPA</th><th>vị trí</th><th>Sát âm</th><th>Thuần Việt</th><th>mục</th></tr></thead><tbody>
+<tr><td>m</td><td>đầu</td><td><code>m</code></td><td><code>m</code></td><td><a href="#ko-001">KO-001</a></td></tr>
+<tr><td>n</td><td>đầu</td><td><code>n</code></td><td><code>n</code></td><td><a href="#ko-001">KO-001</a></td></tr>
+<tr><td>h</td><td>đầu</td><td><code>h</code></td><td><code>h</code></td><td><a href="#ko-001">KO-001</a></td></tr>
+<tr><td>ɾ</td><td>đầu</td><td><code>r</code></td><td><code>r</code></td><td><a href="#ko-001">KO-001</a></td></tr>
+<tr><td>l</td><td>đầu</td><td><code>l</code></td><td><code>l</code></td><td><a href="#ko-001">KO-001</a></td></tr>
+<tr><td>ŋ</td><td>cuối</td><td><code>ng</code></td><td><code>ng</code></td><td><a href="#ko-001">KO-001</a></td></tr>
+<tr><td>tʰ</td><td>đầu</td><td><code>th</code></td><td><code>th</code></td><td><a href="#ko-003">KO-003</a></td></tr>
+<tr><td>k</td><td>cuối</td><td><code>c</code></td><td><code>c</code></td><td><a href="#ko-003">KO-003</a></td></tr>
+<tr><td>t</td><td>cuối</td><td><code>t</code></td><td><code>t</code></td><td><a href="#ko-003">KO-003</a></td></tr>
+<tr><td>p</td><td>cuối</td><td><code>p</code></td><td><code>p</code></td><td><a href="#ko-003">KO-003</a></td></tr>
+<tr><td>m</td><td>cuối</td><td><code>m</code></td><td><code>m</code></td><td><a href="#ko-003">KO-003</a></td></tr>
+<tr><td>n</td><td>cuối</td><td><code>n</code></td><td><code>n</code></td><td><a href="#ko-003">KO-003</a></td></tr>
+<tr><td>a</td><td>vần</td><td><code>a</code></td><td><code>a</code></td><td><a href="#ko-004">KO-004</a></td></tr>
+<tr><td>ɐ</td><td>vần</td><td><code>a</code></td><td><code>a</code></td><td><a href="#ko-004">KO-004</a></td></tr>
+<tr><td>o</td><td>vần</td><td><code>ô</code></td><td><code>ô</code></td><td><a href="#ko-004">KO-004</a></td></tr>
+<tr><td>u</td><td>vần</td><td><code>u</code></td><td><code>u</code></td><td><a href="#ko-004">KO-004</a></td></tr>
+<tr><td>ɯ</td><td>vần</td><td><code>ư</code></td><td><code>ư</code></td><td><a href="#ko-004">KO-004</a></td></tr>
+<tr><td>i</td><td>vần</td><td><code>i</code></td><td><code>i</code></td><td><a href="#ko-004">KO-004</a></td></tr>
+<tr><td>e</td><td>vần</td><td><code>ê</code></td><td><code>ê</code></td><td><a href="#ko-004">KO-004</a></td></tr>
+<tr><td>ɛ</td><td>vần</td><td><code>e</code></td><td><code>e</code></td><td><a href="#ko-004">KO-004</a></td></tr>
+<tr><td>ɡ</td><td>đầu</td><td><code>g</code></td><td><code>g</code></td><td><a href="#ko-101">KO-101</a></td></tr>
+<tr><td>d</td><td>đầu</td><td><code>đ</code></td><td><code>đ</code></td><td><a href="#ko-101">KO-101</a></td></tr>
+<tr><td>b</td><td>đầu</td><td><code>b</code></td><td><code>b</code></td><td><a href="#ko-101">KO-101</a></td></tr>
+<tr><td>dʑ</td><td>đầu</td><td><code>j</code></td><td><code>gi</code></td><td><a href="#ko-101">KO-101</a></td></tr>
+<tr><td>k</td><td>đầu</td><td><code>k</code></td><td><code>k</code></td><td><a href="#ko-101">KO-101</a></td></tr>
+<tr><td>t</td><td>đầu</td><td><code>t</code></td><td><code>t</code></td><td><a href="#ko-101">KO-101</a></td></tr>
+<tr><td>p</td><td>đầu</td><td><code>p</code></td><td><code>p</code></td><td><a href="#ko-101">KO-101</a></td></tr>
+<tr><td>tɕ</td><td>đầu</td><td><code>ch</code></td><td><code>ch</code></td><td><a href="#ko-101">KO-101</a></td></tr>
+<tr><td>s</td><td>đầu</td><td><code>x</code></td><td><code>x</code></td><td><a href="#ko-101">KO-101</a></td></tr>
+<tr><td>kʰ</td><td>đầu</td><td><code>k'</code></td><td><code>k</code></td><td><a href="#ko-102">KO-102</a></td></tr>
+<tr><td>pʰ</td><td>đầu</td><td><code>p'</code></td><td><code>p</code></td><td><a href="#ko-102">KO-102</a></td></tr>
+<tr><td>tɕʰ</td><td>đầu</td><td><code>ch'</code></td><td><code>ch</code></td><td><a href="#ko-102">KO-102</a></td></tr>
+<tr><td>k͈</td><td>đầu</td><td><code>kk</code></td><td><code>k</code></td><td><a href="#ko-111">KO-111</a></td></tr>
+<tr><td>t͈</td><td>đầu</td><td><code>tt</code></td><td><code>t</code></td><td><a href="#ko-111">KO-111</a></td></tr>
+<tr><td>p͈</td><td>đầu</td><td><code>pp</code></td><td><code>p</code></td><td><a href="#ko-111">KO-111</a></td></tr>
+<tr><td>t͈ɕ</td><td>đầu</td><td><code>chch</code></td><td><code>ch</code></td><td><a href="#ko-111">KO-111</a></td></tr>
+<tr><td>s͈</td><td>đầu</td><td><code>xx</code></td><td><code>x</code></td><td><a href="#ko-111">KO-111</a></td></tr>
+<tr><td>ɕ͈</td><td>đầu</td><td><code>shsh</code></td><td><code>s</code></td><td><a href="#ko-111">KO-111</a></td></tr>
+<tr><td>l</td><td>cuối</td><td><code>l</code></td><td>—</td><td><a href="#ko-103">KO-103</a></td></tr>
+<tr><td>ʌ</td><td>vần</td><td><code>â</code></td><td><code>â</code></td><td><a href="#ko-104">KO-104</a></td></tr>
+<tr><td>j</td><td>giữa</td><td><code>i</code></td><td><code>i</code></td><td><a href="#ko-105">KO-105</a></td></tr>
+<tr><td>w</td><td>giữa</td><td><code>u</code></td><td><code>u</code></td><td><a href="#ko-105">KO-105</a></td></tr>
+<tr><td>ja</td><td>vần</td><td>—</td><td>—</td><td><a href="#ko-105">KO-105</a></td></tr>
+<tr><td>jɛ</td><td>vần</td><td><code>iê</code></td><td><code>iê</code></td><td><a href="#ko-105">KO-105</a></td></tr>
+<tr><td>jʌ</td><td>vần</td><td><code>iơ</code></td><td><code>iơ</code></td><td><a href="#ko-105">KO-105</a></td></tr>
+<tr><td>je</td><td>vần</td><td>—</td><td>—</td><td><a href="#ko-105">KO-105</a></td></tr>
+<tr><td>jo</td><td>vần</td><td>—</td><td>—</td><td><a href="#ko-105">KO-105</a></td></tr>
+<tr><td>ju</td><td>vần</td><td><code>iu</code></td><td><code>iu</code></td><td><a href="#ko-105">KO-105</a></td></tr>
+<tr><td>wa</td><td>vần</td><td><code>oa</code></td><td><code>oa</code></td><td><a href="#ko-105">KO-105</a></td></tr>
+<tr><td>wɛ</td><td>vần</td><td><code>uê</code></td><td><code>uê</code></td><td><a href="#ko-105">KO-105</a></td></tr>
+<tr><td>wʌ</td><td>vần</td><td><code>uơ</code></td><td><code>uơ</code></td><td><a href="#ko-105">KO-105</a></td></tr>
+<tr><td>we</td><td>vần</td><td>—</td><td>—</td><td><a href="#ko-105">KO-105</a></td></tr>
+<tr><td>wi</td><td>vần</td><td><code>uy</code></td><td><code>uy</code></td><td><a href="#ko-105">KO-105</a></td></tr>
+<tr><td>ɯj</td><td>vần</td><td><code>ưi</code></td><td><code>ưi</code></td><td><a href="#ko-105">KO-105</a></td></tr>
+<tr><td>ɕ</td><td>đầu</td><td><code>sh</code></td><td><code>s</code></td><td><a href="#ko-107">KO-107</a></td></tr>
+</tbody></table>
+<h2 id="ko-001">KO-001 · Âm mũi và h <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> ㅁ ㄴ ㅎ → <code>m n h</code>; ㅇ đầu âm tiết im lặng, cuối âm tiết là <code>ng</code> (<code>nh</code> sau <code>i ê</code>); ㄹ giữa hai nguyên âm là âm vỗ, viết <code>r</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>바람</em> → Sát âm <code>pa-ram</code> · Thuần Việt <code>pa-ram</code></li><li><em>하나</em> → Sát âm <code>ha-na</code> · Thuần Việt <code>ha-na</code></li><li><em>방</em> → Sát âm <code>pang</code> · Thuần Việt <code>pang</code></li><li><em>엄마</em> → Sát âm <code>âm-ma</code> · Thuần Việt <code>âm-ma</code></li><li><em>사랑</em> → Sát âm <code>xa-rang</code> · Thuần Việt <code>xa-rang</code></li></ul></div>
+<h2 id="ko-003">KO-003 · ㅌ và phụ âm cuối <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> ㅌ [tʰ] viết <code>th</code>. Phụ âm cuối ㅂ ㄷ ㄱ là âm tắc không bật <code>p t c</code>, đúng như phụ âm cuối tiếng Việt; ㅁ ㄴ ㅇ → <code>m n ng</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>티</em> → Sát âm <code>thi</code> · Thuần Việt <code>thi</code></li><li><em>밥</em> → Sát âm <code>pap</code> · Thuần Việt <code>pap</code></li><li><em>맛</em> → Sát âm <code>mat</code> · Thuần Việt <code>mat</code></li><li><em>국</em> → Sát âm <code>cuc</code> · Thuần Việt <code>cuc</code></li><li><em>김</em> → Sát âm <code>kim</code> · Thuần Việt <code>kim</code></li></ul></div>
+<h2 id="ko-004">KO-004 · Nguyên âm có sẵn <span class="badge matched">Khớp</span></h2>
+<p><strong>Tóm tắt:</strong> ㅏ → <code>a</code>, ㅗ → <code>ô</code>, ㅜ → <code>u</code>, ㅡ → <code>ư</code>, ㅣ → <code>i</code>, ㅔ → <code>ê</code>, ㅐ → <code>e</code>. ㅡ [ɯ] là đúng âm <code>ư</code> tiếng Việt.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>아기</em> → Sát âm <code>a-ghi</code> · Thuần Việt <code>a-ghi</code></li><li><em>오</em> → Sát âm <code>ô</code> · Thuần Việt <code>ô</code></li><li><em>우유</em> → Sát âm <code>u-yu</code> · Thuần Việt <code>u-yu</code></li><li><em>그</em> → Sát âm <code>cư</code> · Thuần Việt <code>cư</code></li><li><em>세</em> → Sát âm <code>xê</code> · Thuần Việt <code>xê</code></li><li><em>개</em> → Sát âm <code>ke</code> · Thuần Việt <code>ke</code></li></ul></div>
+<h2 id="ko-101">KO-101 · ㄱ ㄷ ㅂ ㅈ (và ㅅ) theo vị trí <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> phụ âm "lỏng" đọc hữu thanh giữa hai âm vang (<code>g đ b</code>) và vô thanh ở đầu từ (<code>c/k t p</code>). ㅈ: giữa hai âm vang Sát âm <code>j</code>, Thuần Việt <code>gi</code>; nơi khác <code>ch</code>. ㅅ viết <code>x</code>.</p>
+<p>Cách đọc thật: ㄱ ㄷ ㅂ không bật hơi, đầu từ nghe gần <code>g d b</code> hoặc <code>c t p</code> tùy người nghe.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>가다</em> → Sát âm <code>ca-đa</code> · Thuần Việt <code>ca-đa</code></li><li><em>부산</em> → Sát âm <code>pu-xan</code> · Thuần Việt <code>pu-xan</code></li><li><em>대구</em> → Sát âm <code>te-gu</code> · Thuần Việt <code>te-gu</code></li><li><em>자다</em> → Sát âm <code>cha-đa</code> · Thuần Việt <code>cha-đa</code></li><li><em>아버지</em> → Sát âm <code>a-bâ-ji</code> · Thuần Việt <code>a-bâ-gi</code></li><li><em>아기</em> → Sát âm <code>a-ghi</code> · Thuần Việt <code>a-ghi</code></li><li><em>사람</em> → Sát âm <code>xa-ram</code> · Thuần Việt <code>xa-ram</code></li></ul></div>
+<h2 id="ko-102">KO-102 · ㅋ ㅍ ㅊ (bật hơi) <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> Sát âm đánh dấu bật hơi bằng dấu nháy sau chữ: <code>k'</code>, <code>p'</code>, <code>ch'</code>. Thuần Việt không đánh dấu: <code>c/k</code>, <code>p</code>, <code>ch</code>.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>커피</em> → Sát âm <code>k&#x27;â-p&#x27;i</code> · Thuần Việt <code>câ-pi</code></li><li><em>차다</em> → Sát âm <code>ch&#x27;a-đa</code> · Thuần Việt <code>cha-đa</code></li><li><em>풀</em> → Sát âm <code>p&#x27;ul</code> · Thuần Việt <code>pu-lơ</code></li><li><em>김치</em> → Sát âm <code>kim-ch&#x27;i</code> · Thuần Việt <code>kim-chi</code></li></ul></div>
+<h2 id="ko-103">KO-103 · ㄹ ở cuối <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> tiếng Việt không có <code>l</code> cuối. Sát âm giữ <code>l</code> cuối âm tiết, Thuần Việt thêm âm tiết <code>lơ</code>. ㄹ trước nguyên âm là <code>r</code> (KO-001).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>서울</em> → Sát âm <code>xâ-ul</code> · Thuần Việt <code>xâ-u-lơ</code></li><li><em>물</em> → Sát âm <code>mul</code> · Thuần Việt <code>mu-lơ</code></li><li><em>신라</em> → Sát âm <code>shil-la</code> · Thuần Việt <code>si-lơ-la</code></li><li><em>살다</em> → Sát âm <code>xal-đa</code> · Thuần Việt <code>xa-lơ-đa</code></li></ul></div>
+<h2 id="ko-104">KO-104 · ㅓ: <code>â</code> hoặc <code>ơ</code> <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> ㅓ [ʌ] viết <code>â</code> khi âm tiết có phụ âm, và <code>ơ</code> khi chỉ có nguyên âm này. Cùng quy tắc với ʌ trong tiếng Anh.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>어머니</em> → Sát âm <code>ơ-mâ-ni</code> · Thuần Việt <code>ơ-mâ-ni</code></li><li><em>서울</em> → Sát âm <code>xâ-ul</code> · Thuần Việt <code>xâ-u-lơ</code></li><li><em>먹다</em> → Sát âm <code>mâc-tta</code> · Thuần Việt <code>mâc-ta</code></li><li><em>어디</em> → Sát âm <code>ơ-đi</code> · Thuần Việt <code>ơ-đi</code></li></ul></div>
+<h2 id="ko-105">KO-105 · Nguyên âm có bán nguyên âm <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> ㅑ <code>ia</code>, ㅕ <code>iơ</code>, ㅛ <code>iô</code>, ㅠ <code>iu</code>, ㅖ ㅒ <code>iê</code>, ㅘ <code>oa</code>, ㅝ <code>uơ</code>, ㅙ ㅞ ㅚ <code>uê</code>, ㅟ <code>uy</code>; đầu âm tiết <code>i</code> thành <code>y</code> (<code>야</code> → <code>ya</code>).</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>여기</em> → Sát âm <code>yơ-ghi</code> · Thuần Việt <code>yơ-ghi</code></li><li><em>학교</em> → Sát âm <code>hac-kkiô</code> · Thuần Việt <code>hac-kiô</code></li><li><em>왜</em> → Sát âm <code>uê</code> · Thuần Việt <code>uê</code></li><li><em>뭐</em> → Sát âm <code>muơ</code> · Thuần Việt <code>muơ</code></li><li><em>의사</em> → Sát âm <code>ưi-xa</code> · Thuần Việt <code>ưi-xa</code></li><li><em>회사</em> → Sát âm <code>huê-xa</code> · Thuần Việt <code>huê-xa</code></li><li><em>안녕</em> → Sát âm <code>an-niơng</code> · Thuần Việt <code>an-niơng</code></li><li><em>향</em> → Sát âm <code>hiang</code> · Thuần Việt <code>hiang</code></li></ul></div>
+<h2 id="ko-107">KO-107 · ㅅ trước i và j: [ɕ] <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> ㅅ ㅆ đọc [ɕ] trước <code>i</code> và <code>j</code> (<code>샤</code> đọc [ɕa]): Sát âm <code>sh</code>, Thuần Việt <code>s</code>. Trước nguyên âm khác ㅅ là <code>x</code>.</p>
+<p>Cách đọc thật: [ɕ] là <code>x</code> nhẹ ở vòm cứng, gần <code>s</code> miền Nam.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>시간</em> → Sát âm <code>shi-gan</code> · Thuần Việt <code>si-gan</code></li><li><em>샤</em> → Sát âm <code>sha</code> · Thuần Việt <code>sa</code></li><li><em>사과</em> → Sát âm <code>xa-goa</code> · Thuần Việt <code>xa-goa</code></li><li><em>신라</em> → Sát âm <code>shil-la</code> · Thuần Việt <code>si-lơ-la</code></li><li><em>맛있다</em> → Sát âm <code>ma-shit-tta</code> · Thuần Việt <code>ma-sit-ta</code></li><li><em>후</em> → Sát âm <code>hu</code> · Thuần Việt <code>hu</code></li></ul></div>
+<h2 id="ko-111">KO-111 · ㄲ ㄸ ㅃ ㅉ ㅆ (căng) <span class="badge adapted">Thích nghi</span></h2>
+<p class="note">Tiếng Việt không có âm hay cách ghép tương đương.</p>
+<p><strong>Tóm tắt:</strong> Sát âm viết âm căng bằng chữ gấp đôi: <code>cc/kk</code>, <code>tt</code>, <code>pp</code>, <code>chch</code>, <code>xx</code>. Thuần Việt không đánh dấu và viết chữ đơn <code>c t p ch x</code>.</p>
+<p>Cách đọc thật: âm căng nén hơi trong họng rồi bật ra, không có hơi thoát ra như âm bật hơi. Gần nhất: phụ âm Việt thường <code>c t p ch</code> vì tiếng Việt đã không bật hơi.</p>
+<div class="examples"><strong>Ví dụ</strong><ul><li><em>불</em> → Sát âm <code>pul</code> · Thuần Việt <code>pu-lơ</code></li><li><em>풀</em> → Sát âm <code>p&#x27;ul</code> · Thuần Việt <code>pu-lơ</code></li><li><em>뿔</em> → Sát âm <code>ppul</code> · Thuần Việt <code>pu-lơ</code></li><li><em>사다</em> → Sát âm <code>xa-đa</code> · Thuần Việt <code>xa-đa</code></li><li><em>싸다</em> → Sát âm <code>xxa-đa</code> · Thuần Việt <code>xa-đa</code></li><li><em>끼</em> → Sát âm <code>kki</code> · Thuần Việt <code>ki</code></li><li><em>까다</em> → Sát âm <code>cca-đa</code> · Thuần Việt <code>ca-đa</code></li><li><em>짜다</em> → Sát âm <code>chcha-đa</code> · Thuần Việt <code>cha-đa</code></li><li><em>씨</em> → Sát âm <code>shshi</code> · Thuần Việt <code>si</code></li><li><em>학교</em> → Sát âm <code>hac-kkiô</code> · Thuần Việt <code>hac-kiô</code></li></ul></div>
+</main>
+</body>
+</html>

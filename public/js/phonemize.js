@@ -101,12 +101,15 @@ function restore(chunks, marks) {
 const STRESS_RE = /[ˈˌ'-]+/g;
 
 /** eSpeak raw output for one chunk -> IPA words separated by single spaces. */
-function postprocessLine(raw) {
+function postprocessLine(raw, withStress) {
   let line = raw.trim().replaceAll("\n", " ").replaceAll("  ", " ");
   line = line.replace(/_+/g, "_").replace(/_ /g, " ");
   if (!line) return { text: "", languageSwitch: false };
   const languageSwitch = /\(.+?\)/.test(line);
-  const words = line.split(" ").map((word) => word.trim().replace(STRESS_RE, "").replaceAll("_", ""));
+  const words = line.split(" ").map((word) => {
+    word = word.trim();
+    return (withStress ? word : word.replace(STRESS_RE, "")).replaceAll("_", "");
+  });
   return { text: words.join(" "), languageSwitch };
 }
 
@@ -114,7 +117,7 @@ function postprocessLine(raw) {
  * Text -> IPA. Lines are phonemized independently and joined with "\n".
  * Returns { ipa, languageSwitchLines }.
  */
-export function phonemize(engine, text) {
+export function phonemize(engine, text, { withStress = false } = {}) {
   const lines = text
     .replace(/^\n+|\n+$/g, "")
     .split("\n")
@@ -125,7 +128,7 @@ export function phonemize(engine, text) {
   const [chunks, marks] = preserve(lines);
   const languageSwitchLines = [];
   const phonemized = chunks.map((chunk, i) => {
-    const { text: out, languageSwitch } = postprocessLine(engine.textToPhonemes(chunk));
+    const { text: out, languageSwitch } = postprocessLine(engine.textToPhonemes(chunk), withStress);
     if (languageSwitch) languageSwitchLines.push(i + 1);
     return out;
   });

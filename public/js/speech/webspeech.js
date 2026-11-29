@@ -62,23 +62,29 @@ export function pickVoice(voices, language, allowLocal = false) {
   return best;
 }
 
-/** Cut text into pieces of at most `max` characters, at sentence ends, then at commas, then spaces. */
-export function chunkText(text, language, max = MAX_CHUNK) {
+/**
+ * Cut text into pieces of at most `max` characters, at sentence ends, then at commas, then spaces:
+ * [{ text, sentence }], `sentence` the position of the sentence the piece belongs to.
+ */
+export function chunkSentences(text, language, max = MAX_CHUNK) {
   const pieces = [];
-  for (const sentence of splitSentences(text, language)) {
+  splitSentences(text, language).forEach((sentence, index) => {
     let rest = sentence.trim();
     while (rest.length > max) {
       const head = rest.slice(0, max);
       let cut = Math.max(head.lastIndexOf(", "), head.lastIndexOf("; "), head.lastIndexOf(": ")) + 1;
       if (cut < max / 2) cut = head.lastIndexOf(" ") + 1;
       if (cut < max / 4) cut = max; // no good place: cut hard
-      pieces.push(rest.slice(0, cut).trim());
+      pieces.push({ text: rest.slice(0, cut).trim(), sentence: index });
       rest = rest.slice(cut).trim();
     }
-    if (rest) pieces.push(rest);
-  }
+    if (rest) pieces.push({ text: rest, sentence: index });
+  });
   return pieces;
 }
+
+/** The texts of `chunkSentences`. */
+export const chunkText = (text, language, max = MAX_CHUNK) => chunkSentences(text, language, max).map((piece) => piece.text);
 
 /** The voice list. Chrome fills it late, so wait for `voiceschanged` (at most `timeout` ms). */
 export function loadVoices(synth, timeout = 1500) {
@@ -117,20 +123,23 @@ export function createWebSpeech(synth = globalThis.speechSynthesis, Utterance = 
 
     voiceFor(language) { return pickVoice(voices.length ? voices : synth.getVoices(), language, allowLocal); },
 
-    async speak(text, language) {
+    /** `onChunk(sentence)` is called before each piece is spoken, and with null at the end. */
+    async speak(text, language, onChunk = null) {
       const voice = this.voiceFor(language);
       if (!voice) throw new Error(`no network voice for ${language}`);
       const mine = ++session;
       synth.cancel();
-      const chunks = chunkText(text, language);
+      const chunks = chunkSentences(text, language);
       held = chunks.map((chunk) => {
-        const utterance = new Utterance(chunk);
+        const utterance = new Utterance(chunk.text);
+        utterance.sentence = chunk.sentence;
         utterance.voice = voice;
         utterance.lang = voice.lang;
         return utterance;
       });
       for (const utterance of held) {
         if (mine !== session) return; // stopped or replaced
+        onChunk?.(utterance.sentence);
         await new Promise((resolve, reject) => {
           utterance.onend = resolve;
           utterance.onerror = (event) => {
@@ -141,7 +150,7 @@ export function createWebSpeech(synth = globalThis.speechSynthesis, Utterance = 
           synth.speak(utterance);
         });
       }
-      if (mine === session) held = [];
+      if (mine === session) { held = []; onChunk?.(null); }
     },
 
     stop() {

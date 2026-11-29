@@ -36,14 +36,18 @@
       </div>
 
       <div id="drop" class="drop">
-        <textarea id="text" rows="6" spellcheck="false" autocomplete="off" aria-labelledby="text-heading"></textarea>
+        <div class="text-wrap">
+          <textarea id="text" rows="6" spellcheck="false" autocomplete="off" aria-labelledby="text-heading"></textarea>
+          <button id="text-clear" type="button" class="icon-x" hidden>×</button>
+        </div>
         <div class="file-row">
           <span id="file-label" class="muted" data-i18n="drop_hint"></span>
           <span class="grow"></span>
           <input id="file" type="file" accept=".txt,text/plain" hidden>
           <button id="browse" type="button" class="btn" data-i18n="browse"></button>
-          <button id="clear" type="button" class="btn" data-i18n="clear"></button>
         </div>
+        <p id="hint" class="hint muted" hidden></p>
+        <div id="examples" class="examples" hidden></div>
       </div>
 
       <div class="options">
@@ -53,21 +57,29 @@
         </div>
         <fieldset class="field">
           <legend data-i18n="output_mode"></legend>
-          <div id="modes" class="modes"></div>
+          <div id="modes" class="il-order"></div>
         </fieldset>
       </div>
 
-      <div id="lang-options" class="options" hidden></div>
+      <details id="lang-options-box" class="more" hidden>
+        <summary id="lang-options-summary"></summary>
+        <div id="lang-options" class="options"></div>
+      </details>
 
       <div class="actions">
-        <button id="convert" type="button" class="btn primary"><span data-i18n="convert"></span> <kbd data-i18n="convert_hint"></kbd></button>
-        <button id="interleave-open" type="button" class="btn" hidden data-i18n="interleave"></button>
-        <label class="check"><input id="explain" type="checkbox" checked> <span data-i18n="explain"></span></label>
+        <button id="convert" type="button" class="btn primary"><span data-i18n="convert"></span> <kbd id="convert-hint"></kbd></button>
+        <div id="view-switch" class="seg" role="group" hidden>
+          <button type="button" data-view="all" data-i18n="view_all"></button>
+          <button type="button" data-view="sentences" data-i18n="view_sentences"></button>
+        </div>
+        <button id="copy-link" type="button" class="btn" hidden data-i18n="copy_link"></button>
+        <span id="link-note" class="muted note" hidden data-i18n="link_note"></span>
         <p id="status" class="status" role="status" aria-live="polite"></p>
       </div>
     </section>
 
-    <section id="results" class="results" aria-live="polite"></section>
+    <section id="results" class="results"></section>
+    <p id="hover-hint" class="hint muted" hidden data-i18n="hover_hint"></p>
     <section id="notes" class="notes" hidden></section>
   </main>
 
@@ -75,14 +87,6 @@
     <p data-i18n="about"></p>
     <p><span data-i18n="credits"></span> <a href="NOTICE.txt" data-i18n="source"></a></p>
   </footer>
-
-  <div id="interleave" class="overlay" role="dialog" aria-modal="true" aria-labelledby="interleave-title" hidden>
-    <div class="overlay-bar">
-      <h2 id="interleave-title" data-i18n="interleave"></h2>
-      <button id="interleave-quit" type="button" class="btn primary" data-i18n="quit"></button>
-    </div>
-    <div id="interleave-body" class="overlay-body" tabindex="-1"></div>
-  </div>
 
   <aside id="guide-drawer" class="drawer" aria-labelledby="guide-title" hidden>
     <div class="drawer-bar">

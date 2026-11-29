@@ -1,7 +1,7 @@
 // Browser voice choice, chunking and the speaker (public/js/speech/webspeech.js), with a fake synth.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { SPEECH_LANGS, MAX_CHUNK, chunkText, createWebSpeech, isLinuxDesktop, pickVoice, scoreVoice, stripMarkers } from "../public/js/speech/webspeech.js";
+import { SPEECH_LANGS, MAX_CHUNK, chunkSentences, chunkText, createWebSpeech, isLinuxDesktop, pickVoice, scoreVoice, stripMarkers } from "../public/js/speech/webspeech.js";
 import { LANGUAGES } from "../public/js/core/languages.js";
 
 const v = (name, lang, localService) => ({ name, lang, localService });
@@ -100,4 +100,22 @@ test("local voices: refused on desktop Linux, allowed elsewhere, network still p
 test("stripMarkers removes <fr> tags only", () => {
   assert.equal(stripMarkers("a <fr>bonjour</fr> b"), "a bonjour b");
   assert.equal(stripMarkers("1 < 2"), "1 < 2");
+});
+
+test("chunkSentences: each piece knows its sentence, a long sentence stays one sentence", () => {
+  const long = Array.from({ length: 60 }, (_, i) => `mot${i}`).join(" ") + ".";
+  const pieces = chunkSentences(`Un. ${long[0].toUpperCase()}${long.slice(1)} Trois.`, "fr");
+  assert.equal(pieces[0].sentence, 0);
+  assert.ok(pieces.filter((p) => p.sentence === 1).length > 1);
+  assert.equal(pieces.at(-1).sentence, 2);
+  assert.deepEqual(chunkText("Un. Deux.", "fr"), ["Un.", "Deux."]);
+});
+
+test("speak: onChunk gets the sentence before each piece and null at the end", async () => {
+  const synth = fakeSynth([v("Google français", "fr-FR", false)]);
+  const speech = createWebSpeech(synth, FakeUtterance);
+  await speech.refresh();
+  const seen = [];
+  await speech.speak("Un. Deux. Trois.", "fr", (sentence) => seen.push(sentence));
+  assert.deepEqual(seen, [0, 1, 2, null]);
 });

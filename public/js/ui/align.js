@@ -3,7 +3,8 @@
 // correspond to each other. group is null when no reliable alignment exists.
 
 import { phonemize } from "../espeak/phonemize.js";
-import { PHONEMIZED_LANGUAGES, textToVietifyWords } from "../api.js";
+import { PHONEMIZED_LANGUAGES, textToVietifyTrace, textToVietifyWords, withWords } from "../api.js";
+import { wordSpans } from "./explain.js";
 
 const words = (text) => text.split(/\s+/).filter(Boolean);
 
@@ -88,9 +89,24 @@ function coarseBlocks(origWords, ipaWords, language, engine) {
   return { origOwner, ipaOwner };
 }
 
-/** -> { src, ipa, close, native, aligned, warnings } */
-export function alignSentence(original, language, engine, options = {}) {
-  const r = textToVietifyWords(original, language, engine, options);
+/**
+ * -> { src, ipa, close, native, aligned, warnings }. With `{ trace: true }` the lines come from the
+ * trace of the spelling (the hover explanations): the result also has `trace`, and each token of
+ * the three lines has the offsets `a`, `b` of its word in the line text.
+ */
+export function alignSentence(original, language, engine, options = {}, { trace = false } = {}) {
+  if (!trace) return alignWords(original, language, engine, textToVietifyWords(original, language, engine, options));
+  const traced = textToVietifyTrace(original, language, engine, options);
+  const all = { ipa: traced.ipa.text, native: traced.native.text, close: traced.close.text, warnings: traced.warnings };
+  const result = alignWords(original, language, engine, withWords(all));
+  for (const mode of ["ipa", "close", "native"]) {
+    const spans = wordSpans(all[mode]);
+    result[mode].forEach((token, i) => { [token.a, token.b] = spans[i]; });
+  }
+  return { ...result, trace: traced };
+}
+
+function alignWords(original, language, engine, r) {
   const origWords = words(original);
   const counts = r.aligned ? ipaCounts(origWords, language, engine, r.ipaWords.length) : null;
 

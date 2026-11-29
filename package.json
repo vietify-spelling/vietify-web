@@ -12,6 +12,10 @@
     "export:rules": "python3 tools/export_rules.py",
     "export:golden": "python3 tools/make_golden.py",
     "build:guide": "python3 tools/build_guide.py",
-    "lint:guide": "node tools/guide_coverage.mjs"
+    "lint:guide": "node tools/guide_coverage.mjs",
+    "test:browser": "node tools/smoke.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.19.0"
   }
 }

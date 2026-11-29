@@ -71,3 +71,36 @@ export function specialRecord(index, name) {
   const record = id && index.chung.records[id];
   return record ? { id, ...record, file: index.chung.file } : null;
 }
+
+/** The parts of a column that fall in [a, b) of its text, each cut to that range. */
+export function sliceParts(parts, a, b) {
+  const out = [];
+  let at = 0;
+  for (const part of parts) {
+    const from = at;
+    at += part.t.length;
+    const lo = Math.max(a, from);
+    const hi = Math.min(b, at);
+    if (lo < hi) out.push({ ...part, t: part.t.slice(lo - from, hi - from) });
+  }
+  return out;
+}
+
+/** The IPA line in [a, b) as pieces { t, keys }: a unit has its key, the rest (stress marks, ...) none. */
+export function sliceIpa(ipa, a, b) {
+  const out = [];
+  let at = a;
+  for (const unit of ipa.units) {
+    if (unit.b <= a || unit.a >= b || unit.a < at) continue; // outside the range, or overlaps the last unit
+    const from = Math.max(unit.a, a);
+    const to = Math.min(unit.b, b);
+    if (from > at) out.push({ t: ipa.text.slice(at, from), keys: [] });
+    out.push({ t: ipa.text.slice(from, to), keys: [unit.key] });
+    at = to;
+  }
+  if (at < b) out.push({ t: ipa.text.slice(at, b), keys: [] });
+  return out;
+}
+
+/** The [start, end) offsets of the whitespace-separated words of a line (the words `splitWords` gives). */
+export const wordSpans = (text) => [...text.matchAll(/\S+/gu)].map((m) => [m.index, m.index + m[0].length]);

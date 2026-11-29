@@ -306,7 +306,11 @@ function joinTraces(pieces, traces) {
  * words (not so with a French arrow or a liaison that moves a consonant).
  */
 export function textToVietifyWords(text, language, engine, options = {}) {
-  const all = textToVietifyAll(text, language, engine, options);
+  return withWords(textToVietifyAll(text, language, engine, options));
+}
+
+/** `all` ({ipa, native, close} strings) plus the word arrays and `aligned` (see textToVietifyWords). */
+export function withWords(all) {
   const ipaWords = splitWords(all.ipa);
   const closeWords = splitWords(all.close);
   const nativeWords = splitWords(all.native);

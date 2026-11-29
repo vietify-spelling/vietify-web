@@ -1,10 +1,11 @@
-import { loadEspeak, VOICES } from "../espeak/engine.js";
+import { groupsFor, loadEspeak, VOICES } from "../espeak/engine.js";
 import { createWebSpeech, stripMarkers } from "../speech/webspeech.js";
 import { LANGUAGES, PHONEMIZED_LANGUAGES, formatBatch, processLines, textToVietifyTrace } from "../api.js";
 import { columnContent, columnSlice, createExplainer, ipaContent, ipaSlice } from "./explain-ui.js";
 import { wordSpans } from "./explain.js";
 import { EXAMPLES, HINTED } from "./examples.js";
 import { scriptProblem } from "./scripts.js";
+import { dictionarySize, hasOriginalScript, stripMarks, isLoaded as scriptLoaded, needsDictionary, needsRomanization, romanize } from "../script/index.js";
 import { decodeHash, encodeHash } from "./url.js";
 import { DEFAULT_COMPARE_ORDER, DEFAULT_MAIN_ORDER, moveMode, normalizeOrder, normalizeShown, toggleShown } from "./order.js";
 import { interleaveRows } from "./interleave.js";
@@ -82,12 +83,33 @@ function setStatus(key, values = {}, isError = false) {
 }
 
 // ---- engine --------------------------------------------------------------
-function ensureEngine() {
+/** The eSpeak engine with the data a conversion of `text` in `language` needs (loaded once, then kept). */
+async function ensureEngine(language, text = "") {
   state.enginePromise ??= loadEspeak().then(
     (engine) => { state.engine = engine; return engine; },
-    (error) => { state.engineError = error; throw error; },
+    (error) => { state.engineError = error; state.enginePromise = null; throw error; },
   );
-  return state.enginePromise;
+  const engine = await state.enginePromise;
+  await engine.prepare(language, text);
+  return engine;
+}
+
+/** True when that conversion can run now: the engine and the data of the language are loaded. */
+const engineReady = (language, text = "") => Boolean(state.engine) && groupsFor(language, text).every((name) => state.engine.loadedGroups.includes(name));
+
+const idle = (callback) => (window.requestIdleCallback ? requestIdleCallback(callback, { timeout: 3000 }) : setTimeout(callback, 1500));
+
+/** A visitor who saves data or is on a 2G connection gets the engine when a conversion needs it, not in advance. */
+function slowConnection() {
+  const connection = navigator.connection;
+  return Boolean(connection && (connection.saveData || /(^|-)2g$/.test(connection.effectiveType ?? "")));
+}
+
+/** When the browser is idle, load the engine and the data of the selected language (nothing for a written language). */
+function preloadEngine() {
+  const language = currentLanguage();
+  if (!PHONEMIZED_LANGUAGES.has(language) || slowConnection() || engineReady(language)) return;
+  idle(() => ensureEngine(language).catch(() => {}));
 }
 
 // ---- rendering of static controls ----------------------------------------
@@ -494,9 +516,9 @@ async function convert({ silent = false } = {}) {
   const problem = state.file ? null : scriptProblem(language, source);
   if (problem) { setStatus(problem, {}, true); return; }
 
-  if (PHONEMIZED_LANGUAGES.has(language) && !state.engine) {
+  if (PHONEMIZED_LANGUAGES.has(language) && !engineReady(language, source)) {
     setStatus("loading_engine");
-    try { await ensureEngine(); } catch (error) { showError(new PhonemizerError(error.message)); return; }
+    try { await ensureEngine(language, source); } catch (error) { showError(new PhonemizerError(error.message)); return; }
     if (run !== state.convertRun) return;
   }
   if (!silent) {
@@ -779,9 +801,9 @@ async function speakWithBrowser(text, language, track = false) {
 }
 
 async function speakWithEspeak(text, language) {
-  if (!state.engine) {
+  if (!engineReady(language, text)) {
     setStatus("loading_engine");
-    try { await ensureEngine(); } catch (error) { setStatus("engine_failed", { error: error.message }, true); return; }
+    try { await ensureEngine(language, text); } catch (error) { setStatus("engine_failed", { error: error.message }, true); return; }
   }
   try {
     state.engine.setLanguage(language);
@@ -817,7 +839,8 @@ async function toggleSpeech() {
 async function speakText(text, language, { track = false } = {}) {
   if (!text) { setStatus("paste_to_hear"); return; }
   if (webSpeech.canSpeak(language)) await speakWithBrowser(text, language, track);
-  else await speakWithEspeak(text, language);
+  else if (language in VOICES) await speakWithEspeak(text, language);
+  else setStatus("speech_failed", { error: t("no_voice") }, true);
 }
 
 // ---- the guide drawer -----------------------------------------------------
@@ -848,7 +871,7 @@ els.uiLanguage.addEventListener("change", () => {
 });
 els.convert.addEventListener("click", convert);
 els.text.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); convert(); } });
-els.language.addEventListener("change", () => { stopSpeech(); updateSpeakButton(); renderOptions(); renderInputHelp(); store.set("vietify.lang", currentLanguage()); refreshResults(); });
+els.language.addEventListener("change", () => { stopSpeech(); updateSpeakButton(); renderOptions(); renderInputHelp(); store.set("vietify.lang", currentLanguage()); preloadEngine(); refreshResults(); });
 els.speak.addEventListener("click", toggleSpeech);
 for (const type of ["select", "keyup", "mouseup", "focus"]) {
   els.text.addEventListener(type, () => { state.pickFrom = "input"; updateSpeakButton(); });
@@ -918,9 +941,9 @@ renderOptions();
 renderInputHelp();
 updateSpeakButton();
 setStatus("ready");
-// the 5 MB eSpeak engine loads when the browser is idle, or when a conversion needs it
-const idle = (callback) => (window.requestIdleCallback ? requestIdleCallback(callback, { timeout: 3000 }) : setTimeout(callback, 1500));
-idle(() => ensureEngine().catch(() => {}));
+// the eSpeak engine and the data of the selected language load when the browser is idle (not on a slow
+// connection, not for a language eSpeak does not read), or when a conversion needs them
+preloadEngine();
 if (shared) convert();
 
 // keep the engine and the page for the next visit, and offline

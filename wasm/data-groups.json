@@ -1,0 +1,8 @@
+{
+  "base": ["phondata", "phonindex", "phontab", "intonations"],
+  "en": ["en_dict", "lang/gmw/en", "lang/gmw/en-US", "lang/gmw/en-GB-x-rp"],
+  "fr": ["fr_dict", "lang/roa/fr"],
+  "de": ["de_dict", "lang/gmw/de"],
+  "es": ["es_dict", "lang/roa/es", "lang/roa/es-419"],
+  "ru": ["ru_dict", "lang/zle/ru"]
+}

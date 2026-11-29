@@ -5,7 +5,11 @@
 
 import { splitSentences } from "../ui/sentences.js";
 
-/** Vietify language code -> BCP-47 tags to try, best first. Not listed (ch, ja, ipa): no browser voice. */
+/**
+ * Vietify language code -> BCP-47 tags to try, best first. Not listed (ipa): no browser voice.
+ * `ch` and `ja` read the original script (Chinese characters, kanji and kana); there is no voice for
+ * pinyin or romaji (the app asks for the original text).
+ */
 export const SPEECH_LANGS = {
   "en-gb": ["en-GB"],
   "en-us": ["en-US"],
@@ -15,10 +19,17 @@ export const SPEECH_LANGS = {
   "es-419": ["es-MX", "es-US", "es-419", "es-AR", "es-CO"],
   ru: ["ru-RU", "ru"],
   ko: ["ko-KR", "ko"],
+  ch: ["zh-CN", "zh"],
+  ja: ["ja-JP", "ja"],
 };
 
 /** Longest piece given to one utterance. Chrome's Google voices stop after ~15 s of speech. */
 export const MAX_CHUNK = 180;
+/** The same in Chinese and Japanese: a character is a whole syllable or more, so 180 of them are far more than 15 s. */
+export const MAX_CHUNK_CHINESE = 50;
+
+const CJK = new Set(["ch", "ja"]);
+const maxChunk = (language) => (CJK.has(language) ? MAX_CHUNK_CHINESE : MAX_CHUNK);
 
 const norm = (tag) => String(tag).replace("_", "-").toLowerCase(); // Android reports en_US
 const primary = (tag) => norm(tag).split("-")[0];
@@ -66,15 +77,15 @@ export function pickVoice(voices, language, allowLocal = false) {
  * Cut text into pieces of at most `max` characters, at sentence ends, then at commas, then spaces:
  * [{ text, sentence }], `sentence` the position of the sentence the piece belongs to.
  */
-export function chunkSentences(text, language, max = MAX_CHUNK) {
+export function chunkSentences(text, language, max = maxChunk(language)) {
   const pieces = [];
   splitSentences(text, language).forEach((sentence, index) => {
     let rest = sentence.trim();
     while (rest.length > max) {
       const head = rest.slice(0, max);
-      let cut = Math.max(head.lastIndexOf(", "), head.lastIndexOf("; "), head.lastIndexOf(": ")) + 1;
-      if (cut < max / 2) cut = head.lastIndexOf(" ") + 1;
-      if (cut < max / 4) cut = max; // no good place: cut hard
+      let cut = Math.max(head.lastIndexOf(", "), head.lastIndexOf("; "), head.lastIndexOf(": "), head.lastIndexOf("，"), head.lastIndexOf("、"), head.lastIndexOf("；"), head.lastIndexOf("：")) + 1; // CJK commas have no space after them
+      if (cut < max / 2) cut = Math.max(cut, head.lastIndexOf(" ") + 1);
+      if (cut < (CJK.has(language) ? 2 : max / 4)) cut = max; // no good place: cut hard (Chinese, Japanese: any comma will do, there are no spaces)
       pieces.push({ text: rest.slice(0, cut).trim(), sentence: index });
       rest = rest.slice(cut).trim();
     }
@@ -84,7 +95,7 @@ export function chunkSentences(text, language, max = MAX_CHUNK) {
 }
 
 /** The texts of `chunkSentences`. */
-export const chunkText = (text, language, max = MAX_CHUNK) => chunkSentences(text, language, max).map((piece) => piece.text);
+export const chunkText = (text, language, max = maxChunk(language)) => chunkSentences(text, language, max).map((piece) => piece.text);
 
 /** The voice list. Chrome fills it late, so wait for `voiceschanged` (at most `timeout` ms). */
 export function loadVoices(synth, timeout = 1500) {

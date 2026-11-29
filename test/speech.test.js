@@ -1,7 +1,7 @@
 // Browser voice choice, chunking and the speaker (public/js/speech/webspeech.js), with a fake synth.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { SPEECH_LANGS, MAX_CHUNK, chunkSentences, chunkText, createWebSpeech, isLinuxDesktop, pickVoice, scoreVoice, stripMarkers } from "../public/js/speech/webspeech.js";
+import { SPEECH_LANGS, MAX_CHUNK, MAX_CHUNK_CHINESE, chunkSentences, chunkText, createWebSpeech, isLinuxDesktop, pickVoice, scoreVoice, stripMarkers } from "../public/js/speech/webspeech.js";
 import { LANGUAGES } from "../public/js/core/languages.js";
 
 const v = (name, lang, localService) => ({ name, lang, localService });
@@ -26,9 +26,12 @@ test("pickVoice: es-419 takes a Latin American voice before Spain's", () => {
   assert.equal(pickVoice(voices, "es-es").lang, "es-ES");
 });
 
-test("no browser voice for ch, ja, ipa (skipped for now)", () => {
-  for (const code of ["ch", "ja", "ipa"]) assert.equal(SPEECH_LANGS[code], undefined);
-  assert.equal(pickVoice([v("Google 日本語", "ja-JP", false)], "ja"), null);
+test("no browser voice for ipa; ch and ja have one, for the original script", () => {
+  assert.equal(SPEECH_LANGS.ipa, undefined);
+  assert.equal(pickVoice([v("Google 日本語", "ja-JP", false)], "ja").lang, "ja-JP");
+  assert.equal(pickVoice([v("Google 日本語", "ja-JP", false)], "ch"), null);
+  const voices = [v("Google 國語（臺灣）", "zh-TW", false), v("Google 普通话（中国大陆）", "zh-CN", false)];
+  assert.equal(pickVoice(voices, "ch").lang, "zh-CN");
   for (const code of Object.keys(SPEECH_LANGS)) assert.ok(LANGUAGES.has(code), code);
 });
 
@@ -44,6 +47,16 @@ test("chunkText: sentences stay whole, long ones are cut under the limit", () =>
   for (const piece of pieces) assert.ok(piece.length <= MAX_CHUNK, piece.length);
   assert.equal(pieces.join(" "), long);
   assert.equal(chunkText("x".repeat(400), "en-us").every((p) => p.length <= MAX_CHUNK), true);
+});
+
+test("chunkText: Chinese is cut at its own commas, in short pieces", () => {
+  const clause = "我今天早上去了很远的地方看望我的老朋友";
+  const text = `${[clause, clause, clause, clause].join("，")}。`;
+  const pieces = chunkText(text, "ch");
+  assert.ok(pieces.length > 1);
+  for (const piece of pieces) assert.ok(piece.length <= MAX_CHUNK_CHINESE, piece.length);
+  assert.ok(pieces.slice(0, -1).every((piece) => piece.endsWith("，")), pieces.join(" | "));
+  assert.deepEqual(chunkText("你好。我很好！", "ch"), ["你好。", "我很好！"]);
 });
 
 function fakeSynth(voices) {

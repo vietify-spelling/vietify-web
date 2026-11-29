@@ -361,6 +361,31 @@ function lineContent(trace, mode, grouped) {
   return fragment;
 }
 
+/** The i18n key for the romanization of the language of the result: `tag_rom` (pinyin), `tag_rom_ja` (rōmaji). */
+const romKey = (name) => (state.lastSource?.language === "ja" ? `${name}_ja` : name);
+
+/** The pinyin or rōmaji made from the original script: [tag] text [copy] [edit]. Edit puts it in the text box, to correct a reading. */
+function romanizationRow(romanized) {
+  const row = document.createElement("div");
+  row.className = "line rom";
+  const out = Object.assign(document.createElement("output"), { textContent: romanized.display, tabIndex: 0 });
+  const edit = Object.assign(document.createElement("button"), { type: "button", className: "btn", textContent: t(romKey("edit_rom")), title: t("edit_rom_hint") });
+  edit.hidden = Boolean(state.file);
+  edit.addEventListener("click", () => {
+    els.text.value = romanized.display;
+    state.pickFrom = "input";
+    renderInputHelp();
+    updateSpeakButton();
+    convert();
+    els.text.focus();
+  });
+  const buttons = document.createElement("span");
+  buttons.className = "row-buttons";
+  buttons.append(copyButton(romanized.display, out), edit);
+  row.append(Object.assign(document.createElement("span"), { className: "tag rom", textContent: t(romKey("tag_rom")) }), out, buttons);
+  return row;
+}
+
 /** One card, one row per shown line: [tag] text [copy]. */
 function renderSingle(single) {
   const { values, trace } = single;
@@ -370,8 +395,10 @@ function renderSingle(single) {
   const grouped = groupedWords(trace);
   const printed = document.createElement("div"); // the original text, only on paper
   printed.className = "line src print-only";
-  printed.append(Object.assign(document.createElement("span"), { className: "tag src", textContent: t("tag_src") }), Object.assign(document.createElement("output"), { textContent: state.lastSource.text }));
+  const { original, romanized } = state.lastSource;
+  printed.append(Object.assign(document.createElement("span"), { className: "tag src", textContent: t("tag_src") }), Object.assign(document.createElement("output"), { textContent: original ?? state.lastSource.text }));
   card.append(printed);
+  if (romanized) card.append(romanizationRow(romanized));
   for (const mode of visible(state.orderMain)) {
     const row = document.createElement("div");
     row.className = `line ${mode}`;
@@ -381,7 +408,7 @@ function renderSingle(single) {
     row.append(Object.assign(document.createElement("span"), { className: `tag ${mode}`, textContent: modeLabel(mode) }), out, copyButton(values[mode], out));
     card.append(row);
   }
-  const all = [state.lastSource.text, values.ipa, values.native, values.close].join("\n");
+  const all = [original ?? state.lastSource.text, romanized?.display, values.ipa, values.native, values.close].filter((line) => line != null).join("\n");
   card.append(Object.assign(document.createElement("div"), { className: "card-foot" }));
   card.lastChild.append(copyButton(all, null, "copy_all"));
   els.results.replaceChildren(card);
@@ -449,7 +476,8 @@ function singleFor() {
   if (state.lastSingle?.source === state.lastSource) return state.lastSingle;
   const { text, language, options } = state.lastSource;
   const all = textToVietifyTrace(text, language, state.engine, options);
-  state.lastSingle = { source: state.lastSource, values: { ipa: all.ipa.text, native: all.native.text, close: all.close.text }, warnings: all.warnings, trace: all };
+  const warnings = [...(state.lastSource.romanized?.warnings ?? []), ...all.warnings];
+  state.lastSingle = { source: state.lastSource, values: { ipa: all.ipa.text, native: all.native.text, close: all.close.text }, warnings, trace: all };
   return state.lastSingle;
 }
 
@@ -457,6 +485,12 @@ function batchFor() {
   if (state.lastBatch?.source === state.lastSource) return state.lastBatch;
   const { text, language, options, name } = state.lastSource;
   const entries = processLines(text, language, state.engine, options);
+  const { original } = state.lastSource;
+  if (original) { // a text of Chinese characters: the line is shown as "你好 (nǐhǎo)", with the characters the user wrote
+    const written = original.replace(/\r\n?/g, "\n").split("\n");
+    const shown = state.lastSource.romanized.display.split("\n");
+    for (const entry of entries) entry.text = `${written[entry.line - 1]} (${shown[entry.line - 1]})`;
+  }
   state.lastBatch = { source: state.lastSource, name, entries, output: formatBatch(entries) };
   return state.lastBatch;
 }
@@ -465,7 +499,7 @@ function batchFor() {
 function ilRows() {
   if (state.ilCache?.source === state.lastSource) return state.ilCache.rows;
   const { text, language, options } = state.lastSource;
-  const rows = interleaveRows(text, language, state.engine, options, { trace: true });
+  const rows = interleaveRows(text, language, state.engine, options, { trace: true, sentences: state.lastSource.romanized?.sentences ?? null });
   state.ilCache = { source: state.lastSource, rows };
   return rows;
 }
@@ -503,6 +537,32 @@ function showError(error) {
   else setStatus("err_internal", detail, true);
 }
 
+// ---- the Japanese dictionary: asked for before the download ----------------------
+const DICT_CONSENT = "vietify.jaDict";
+
+/** In place of a result: what the dictionary is, how big, and the button that downloads it (remembered). */
+async function askForDictionary() {
+  state.lastSource = state.lastSingle = state.lastBatch = state.ilCache = null;
+  updateViewSwitch();
+  const bytes = await dictionarySize();
+  const box = document.createElement("article");
+  box.className = "result dict-ask";
+  const download = Object.assign(document.createElement("button"), { type: "button", className: "btn primary", textContent: t("dict_download") });
+  const later = Object.assign(document.createElement("button"), { type: "button", className: "btn", textContent: t("dict_later") });
+  download.addEventListener("click", () => { store.set(DICT_CONSENT, "1"); convert(); });
+  later.addEventListener("click", () => { clearResults(); els.text.focus(); });
+  box.append(
+    Object.assign(document.createElement("h3"), { textContent: t("dict_title") }),
+    Object.assign(document.createElement("p"), { textContent: t("dict_text", { mb: bytes ? Math.round(bytes / 1e6) : 18 }) }),
+    Object.assign(document.createElement("div"), { className: "row-buttons" }),
+  );
+  box.lastChild.append(download, later);
+  els.results.classList.remove("stale");
+  els.results.replaceChildren(box);
+  renderNotes({});
+  setStatus("dict_title");
+}
+
 // ---- convert -------------------------------------------------------------
 const LIVE_LIMIT = 500; // up to this many characters convert while typing
 let liveTimer = 0;
@@ -521,6 +581,17 @@ async function convert({ silent = false } = {}) {
     try { await ensureEngine(language, source); } catch (error) { showError(new PhonemizerError(error.message)); return; }
     if (run !== state.convertRun) return;
   }
+  // Chinese characters and Japanese become pinyin / rōmaji first (the library loads the first time;
+  // the Japanese dictionary only after the user agrees), the converter reads the romanization
+  let romanized = null;
+  if (needsRomanization(language, source)) {
+    if (needsDictionary(language, source) && !scriptLoaded(language) && store.get(DICT_CONSENT) !== "1") { await askForDictionary(); return; }
+    if (!scriptLoaded(language) && language === "ch") setStatus("loading_pinyin");
+    const onStatus = ({ stage, percent }) => { if (run === state.convertRun) setStatus(stage === "download" ? "downloading_dict" : "building_dict", { percent }); };
+    // once the dictionary is agreed, kana use it too (particles, spaces)
+    try { romanized = await romanize(source, language, { onStatus, useDictionary: store.get(DICT_CONSENT) === "1" }); } catch (error) { showError(error); return; }
+    if (run !== state.convertRun) return;
+  }
   if (!silent) {
     setStatus("working");
     els.convert.disabled = true;
@@ -528,7 +599,7 @@ async function convert({ silent = false } = {}) {
   }
   try {
     if (run !== state.convertRun) return;
-    state.lastSource = { text: source, language, options: currentOptions(), file: Boolean(state.file), name: state.file?.name };
+    state.lastSource = { text: romanized ? romanized.text : source, original: romanized ? source : null, romanized, language, options: currentOptions(), file: Boolean(state.file), name: state.file?.name };
     state.lastSingle = state.lastBatch = state.ilCache = null;
     state.batchLimit = BATCH_PAGE;
     els.results.classList.remove("stale");
@@ -567,7 +638,7 @@ function refreshResults() {
 // ---- the link ----------------------------------------------------------------
 function syncHash() {
   const source = state.lastSource;
-  const hash = source && !source.file ? encodeHash({ language: source.language, text: source.text, options: source.options }) : "";
+  const hash = source && !source.file ? encodeHash({ language: source.language, text: source.original ?? source.text, options: source.options }) : "";
   try { history.replaceState(null, "", hash || `${location.pathname}${location.search}`); } catch { /* not allowed here */ }
 }
 
@@ -593,7 +664,7 @@ function playButton(n) {
   button.className = "btn play";
   button.innerHTML = SPEAKER;
   button.title = button.ariaLabel = t("speak_sentence");
-  button.disabled = !canSpeakIn(state.lastSource.language);
+  button.disabled = !canSpeakIn(state.lastSource.language, state.ilCache.rows[n].original);
   button.addEventListener("click", () => {
     if (state.ilPlaying === n && (state.audio || state.speaking)) { stopSpeech(); return; }
     stopSpeech();
@@ -615,18 +686,19 @@ function renderSentences() {
     const text = document.createElement("span");
     text.className = "text";
     tokens.forEach((token, i) => {
-      if (i) text.append(" ");
+      if (i && !token.tight) text.append(" ");
       const w = document.createElement("span");
       w.className = "w";
       if (token.group !== null) w.dataset.g = token.group;
       if (trace && token.a !== undefined && cls !== "src") {
         w.append(cls === "ipa" ? ipaSlice(trace, token.a, token.b) : columnSlice(trace[cls], token.a, token.b));
       } else {
-        w.textContent = token.text;
+        w.textContent = cls === "rom" ? stripMarks(token.text) : token.text; // no invisible mark in what can be copied
       }
       text.append(w);
     });
-    row.append(Object.assign(document.createElement("span"), { className: `tag ${cls}`, textContent: cls === "src" ? t("tag_src") : modeLabel(cls) }), text);
+    const label = cls === "src" ? t("tag_src") : cls === "rom" ? t(romKey("tag_rom")) : modeLabel(cls);
+    row.append(Object.assign(document.createElement("span"), { className: `tag ${cls}`, textContent: label }), text);
     if (cls === "src" && playFor !== null) text.append(playButton(playFor));
     return row;
   };
@@ -643,9 +715,12 @@ function renderSentences() {
       event.preventDefault();
       pair.querySelector(".play")?.click();
     });
+    const romanized = r.romanized !== undefined; // Chinese characters, then their pinyin (the aligned row), then the converted lines
     if (r.error) {
       pair.append(lineEl("src", [{ text: r.original, group: null }], null, n));
       pair.append(Object.assign(document.createElement("div"), { className: "err", textContent: r.error }));
+    } else if (romanized) {
+      pair.append(lineEl("src", r.origin ?? [{ text: r.original, group: null }], null, n), lineEl("rom", r.src, null), ...visible(state.orderCompare).map((mode) => lineEl(mode, r[mode], r.trace)));
     } else {
       pair.append(lineEl("src", r.src, null, n), ...visible(state.orderCompare).map((mode) => lineEl(mode, r[mode], r.trace)));
     }
@@ -744,7 +819,9 @@ function inputSelection() {
   return a === b ? "" : value.slice(a, b).trim();
 }
 
-const canSpeakIn = (language) => language in VOICES || webSpeech.canSpeak(language);
+/** Chinese and Japanese are read from the original script: a browser voice reads it well, pinyin and romaji badly, and eSpeak has no voice for them here. */
+const READ_FROM_ORIGINAL = new Set(["ch", "ja"]);
+const canSpeakIn = (language, text = "") => language in VOICES || (webSpeech.canSpeak(language) && (!READ_FROM_ORIGINAL.has(language) || hasOriginalScript(language, text)));
 
 /** The text to read instead of everything: the highlighted source text of the sentence view, else the highlight in the input. */
 function speechSelection() {
@@ -755,8 +832,9 @@ function updateSpeakButton() {
   const playing = Boolean(state.audio) || state.speaking;
   els.speak.setAttribute("aria-pressed", String(playing));
   els.speakLabel.textContent = playing ? t("stop") : speechSelection() ? t("speak_selection") : t("speak");
-  els.speak.disabled = !canSpeakIn(currentLanguage());
-  els.speak.title = els.speak.disabled ? t("no_voice") : "";
+  const language = currentLanguage();
+  els.speak.disabled = !canSpeakIn(language, speechSelection() || els.text.value);
+  els.speak.title = !els.speak.disabled ? "" : READ_FROM_ORIGINAL.has(language) && webSpeech.canSpeak(language) ? t(`no_voice_${language}`) : t("no_voice");
 }
 
 /** Mark the sentence being read in the sentence view (null: none). */

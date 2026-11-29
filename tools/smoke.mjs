@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
 const ROOT = fileURLToPath(new URL("../public/", import.meta.url));
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".wasm": "application/wasm", ".txt": "text/plain" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".wasm": "application/wasm", ".txt": "text/plain" };
 const CHROME = [process.env.CHROME_PATH, "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser",
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"].find((path) => path && existsSync(path));
 if (!CHROME) { console.error("Chrome not found: set CHROME_PATH"); process.exit(2); }
@@ -30,10 +30,13 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: true,
 let failed = 0;
 const results = [];
 
-async function scenario(name, run, url = base) {
+async function scenario(name, run, url = base, { before = null } = {}) {
   const context = await browser.createBrowserContext(); // fresh storage: a scenario does not see the settings of another
   const page = await context.newPage();
   const errors = [];
+  page.requests = []; // what the page downloads, to see what is loaded lazily
+  page.on("request", (request) => page.requests.push(new URL(request.url()).pathname));
+  if (before) await before(page);
   page.setDefaultTimeout(10000);
   page.on("pageerror", (error) => errors.push(error.message));
   try {
@@ -193,8 +196,8 @@ await scenario("changing the language converts again", async (page) => {
 
 await scenario("wrong script and invalid input: a short message, the detail folded", async (page) => {
   await setLanguage(page, "ch");
-  await typeText(page, "你好");
-  await page.waitForFunction(() => document.getElementById("status").textContent.includes("pinyin"));
+  await typeText(page, "こんにちは");
+  await page.waitForFunction(() => document.getElementById("status").textContent.includes("kana"));
   await page.click("#convert");
   assert.ok((await text(page, "#hint")).includes("pinyin"));
   await setLanguage(page, "ja");
@@ -227,6 +230,111 @@ await scenario("a file: line list, show more, file over 1000 lines goes stale on
   await setLanguage(page, "de");
   await page.waitForFunction(() => document.getElementById("results").classList.contains("stale"));
 });
+
+const pinyinTags = (page) => tags(page, "#results .result > .line:not(.print-only) > .tag");
+
+await scenario("Chinese characters: pinyin row, three converted rows, edit puts the pinyin in the box", async (page) => {
+  await setLanguage(page, "ch");
+  assert.ok(!page.requests.some((path) => path.includes("pinyin-pro")), "pinyin-pro is not loaded before it is needed");
+  await typeText(page, "我喜欢北京的花儿。2026年");
+  await page.waitForFunction(() => document.querySelectorAll("#results .result > .line:not(.print-only)").length === 4);
+  assert.deepEqual(await pinyinTags(page), ["Pinyin", "💯 IPA", "🤪 Thuần Việt", "🤓 Sát âm"]);
+  assert.equal(await text(page, "#results .line.rom output"), "wǒ xǐhuan běijīng de huār. nián");
+  assert.ok(page.requests.some((path) => path.includes("pinyin-pro@")), "pinyin-pro is loaded by the first conversion");
+  assert.ok((await text(page, "#notes")).includes("2026"), "the numbers that are not read are in the notes");
+  assert.ok((await page.evaluate(() => location.hash)).includes("t=%E6%88%91"), "the link holds the characters");
+  await page.click("#results .line.rom .btn:last-child");
+  await page.waitForFunction(() => document.getElementById("text").value.startsWith("wǒ xǐhuan"));
+  await page.waitForFunction(() => document.querySelectorAll("#results .result > .line:not(.print-only)").length === 3);
+  assert.equal(await page.$eval("#speak", (el) => el.disabled), true, "there is no voice for pinyin");
+});
+
+await scenario("Chinese sentence view: characters, pinyin, then the converted lines", async (page) => {
+  await setLanguage(page, "ch");
+  await typeText(page, "你好。我很好！");
+  await page.waitForFunction(() => document.querySelectorAll("#results .result > .line:not(.print-only)").length === 4);
+  await page.click('#view-switch [data-view="sentences"]');
+  await page.waitForFunction(() => document.querySelectorAll("#results .pair").length === 2);
+  assert.deepEqual(await tags(page, "#results .pair:first-child .tag"), ["Gốc", "Pinyin", "💯 IPA", "🤓 Sát âm", "🤪 Thuần Việt"]);
+  assert.equal(await text(page, "#results .pair:first-child .line.src .text"), "你好。");
+  assert.equal(await text(page, "#results .pair:first-child .line.rom .text"), "nǐhǎo.");
+  await page.evaluate(() => { // select the characters: the pinyin and the converted words light up
+    const word = document.querySelector("#results .pair .line.src .w");
+    const range = document.createRange();
+    range.selectNodeContents(word);
+    getSelection().removeAllRanges();
+    getSelection().addRange(range);
+  });
+  await page.waitForFunction(() => document.querySelectorAll("#results .pair:first-child .line:not(.src) .w.hl").length >= 3);
+});
+
+await scenario("a file of Chinese characters: each line shows the characters and their pinyin", async (page) => {
+  await setLanguage(page, "ch");
+  await page.$eval("#file", (input) => {
+    const transfer = new DataTransfer();
+    transfer.items.add(new File(["你好\n\n谢谢你"], "hanzi.txt", { type: "text/plain" }));
+    input.files = transfer.files;
+    input.dispatchEvent(new Event("change"));
+  });
+  await page.waitForFunction(() => document.getElementById("file-label").textContent.includes("hanzi.txt"));
+  await page.click("#convert");
+  await page.waitForFunction(() => document.querySelectorAll("#results .batch-line").length === 2);
+  assert.deepEqual(await tags(page, "#results .batch-line .src"), ["Dòng 1: 你好 (nǐhǎo)", "Dòng 3: 谢谢你 (xièxie nǐ)"]);
+});
+
+await scenario("Japanese kanji: the page asks before it downloads the dictionary, then converts; kana need no dictionary", async (page) => {
+  await setLanguage(page, "ja");
+  await typeText(page, "ありがとうございます");
+  await page.waitForFunction(() => document.querySelectorAll("#results .result > .line:not(.print-only)").length === 4); // kana only: no dictionary, no question
+  assert.ok(!page.requests.some((path) => path.includes("kuromoji")), "nothing of kuromoji for kana");
+  assert.ok((await text(page, "#notes")).includes("without the dictionary"));
+  await typeText(page, "私は学生です。");
+  await page.waitForSelector("#results .dict-ask");
+  assert.ok(!page.requests.some((path) => path.endsWith(".dat.gz") || path.endsWith("kuromoji.js")), "asked first: nothing downloaded but the size list");
+  await page.click("#results .dict-ask .btn.primary");
+  await page.waitForFunction(() => document.querySelectorAll("#results .result > .line:not(.print-only)").length === 4, { timeout: 60000 });
+  assert.equal(await text(page, "#results .line.rom output"), "watashi wa gakusei desu.");
+  assert.deepEqual(await pinyinTags(page), ["Rōmaji", "💯 IPA", "🤪 Thuần Việt", "🤓 Sát âm"]);
+  assert.equal(await page.evaluate(() => localStorage.getItem("vietify.jaDict")), "1");
+  assert.ok(page.requests.filter((path) => path.includes("/dict/") && path.endsWith(".dat.gz")).length >= 12);
+  await page.click('#view-switch [data-view="sentences"]');
+  await page.waitForFunction(() => document.querySelectorAll("#results .pair").length === 1);
+  assert.deepEqual(await tags(page, "#results .pair .tag"), ["Gốc", "Rōmaji", "💯 IPA", "🤓 Sát âm", "🤪 Thuần Việt"]);
+  assert.equal(await text(page, "#results .pair .line.src .text"), "私は学生です。");
+});
+
+await scenario("Japanese: once agreed, kanji convert at once (no question)", async (page) => {
+  await page.waitForFunction(() => document.querySelectorAll("#results .result > .line:not(.print-only)").length === 4, { timeout: 60000 });
+  assert.equal(await text(page, "#results .line.rom output"), "nippon e iku");
+  assert.equal(await page.$$eval("#results .dict-ask", (nodes) => nodes.length), 0);
+}, `${base}#l=ja&t=${encodeURIComponent("日本へ行く")}`, { before: (page) => page.evaluateOnNewDocument(() => localStorage.setItem("vietify.jaDict", "1")) });
+
+await scenario("a shared link with Chinese characters opens converted", async (page) => {
+  assert.equal(await page.$eval("#text", (el) => el.value), "你好");
+  await page.waitForFunction(() => document.querySelectorAll("#results .result > .line:not(.print-only)").length === 4);
+}, `${base}#l=ch&t=${encodeURIComponent("你好")}`);
+
+await scenario("eSpeak: nothing downloaded for a written language, only the data of the language otherwise", async (page) => {
+  await page.waitForFunction(() => document.getElementById("language").value === "ch");
+  await new Promise((resolve) => setTimeout(resolve, 3500)); // past the idle preload
+  assert.deepEqual(page.requests.filter((path) => path.startsWith("/espeak/")), [], "ch, ja, ko are not read by eSpeak");
+  await setLanguage(page, "fr");
+  await page.waitForFunction(() => document.querySelector("#examples .link"));
+  await page.waitForFunction(() => performance.getEntriesByType("resource").some((entry) => entry.name.includes("fr_dict")), { timeout: 8000 });
+  const loaded = page.requests.filter((path) => path.includes("/espeak/data/"));
+  assert.ok(loaded.some((path) => path.endsWith("fr_dict")) && loaded.some((path) => path.endsWith("en_dict")), loaded.join(" "));
+  assert.ok(!loaded.some((path) => path.endsWith("ru_dict") || path.endsWith("cmn_dict")), loaded.join(" "));
+}, base, { before: (page) => page.evaluateOnNewDocument(() => localStorage.setItem("vietify.lang", "ch")) });
+
+await scenario("eSpeak: a visitor who saves data gets the engine when a conversion needs it", async (page) => {
+  await new Promise((resolve) => setTimeout(resolve, 3500));
+  assert.deepEqual(page.requests.filter((path) => path.startsWith("/espeak/")), [], "no preload with Save-Data");
+  await typeText(page, "Bonjour");
+  await rows(page);
+  assert.ok(page.requests.some((path) => path.endsWith("fr_dict")));
+}, base, { before: async (page) => {
+  await page.evaluateOnNewDocument(() => { localStorage.setItem("vietify.lang", "fr"); Object.defineProperty(navigator, "connection", { value: { saveData: true, effectiveType: "4g" } }); });
+} });
 
 await scenario("the service worker registers", async (page) => {
   await page.waitForFunction(async () => Boolean(await navigator.serviceWorker.getRegistration()));

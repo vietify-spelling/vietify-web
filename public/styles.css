@@ -138,7 +138,7 @@ kbd { font: inherit; font-size: 0.75rem; opacity: 0.8; margin-left: 4px; }
 .line span.text { overflow-wrap: anywhere; white-space: pre-wrap; }
 .tag { justify-self: start; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; background: var(--tag); border-radius: 6px; padding: 2px 8px; }
 @media (prefers-color-scheme: dark) { .tag { color: #111; } }
-.tag.src { --tag: var(--c-src); } .tag.ipa { --tag: var(--c-ipa); } .tag.close { --tag: var(--c-close); } .tag.native { --tag: var(--c-native); }
+.tag.src, .tag.rom { --tag: var(--c-src); } .tag.ipa { --tag: var(--c-ipa); } .tag.close { --tag: var(--c-close); } .tag.native { --tag: var(--c-native); }
 .pair .err { color: var(--err-ink); font-size: 0.9rem; padding-left: calc(4.5rem + 12px); }
 @media (max-width: 640px) { .line { grid-template-columns: 1fr; gap: 2px; } .pair .err { padding-left: 0; } }
 .w.hl { background: var(--hl); color: var(--hl-ink); border-radius: 4px; box-shadow: 0 0 0 2px var(--hl); }
@@ -176,6 +176,11 @@ output.explained { cursor: default; }
 .moves { display: inline-flex; gap: 4px; margin-left: auto; margin-right: 8px; }
 .row-head h3 { margin-right: 0; }
 .btn.move { padding: 2px 8px; line-height: 1.2; }
+.row-buttons { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.dict-ask { padding: 16px 20px; }
+.dict-ask h3 { margin: 0 0 6px; }
+.dict-ask p { margin: 0 0 12px; max-width: 60ch; }
+.dict-ask .row-buttons { justify-content: flex-start; }
 .il-order { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .il-chip { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); padding: 1px 2px; }
 .il-chip .tag { margin: 0 4px; }

@@ -8,12 +8,17 @@ import { LANGUAGE_CODES } from "../public/js/core/languages.js";
 import { CHOICES } from "../public/js/core/options.js";
 import { textToVietifyTrace } from "../public/js/api.js";
 import { STRINGS } from "../public/js/ui/i18n.js";
-import { getEngine } from "./helpers.js";
+import { romanize } from "../public/js/script/index.js";
+import { getEngine, getTokenize } from "./helpers.js";
 
 test("script check: Chinese, Japanese, Korean and Latin languages", () => {
-  assert.equal(scriptProblem("ch", "你好"), "script_ch");
+  assert.equal(scriptProblem("ch", "你好"), null); // Chinese characters are romanized first (script/)
   assert.equal(scriptProblem("ch", "nǐ hǎo"), null);
-  assert.equal(scriptProblem("ja", "こんにちは"), "script_ja");
+  assert.equal(scriptProblem("ch", "こんにちは"), "script_ch");
+  assert.equal(scriptProblem("ch", "안녕"), "script_ch");
+  assert.equal(scriptProblem("ja", "こんにちは"), null); // kanji and kana are romanized first (script/)
+  assert.equal(scriptProblem("ja", "日本語"), null);
+  assert.equal(scriptProblem("ja", "한국"), "script_ja");
   assert.equal(scriptProblem("ja", "konnichiwa"), null);
   assert.equal(scriptProblem("ko", "hello"), "script_ko");
   assert.equal(scriptProblem("ko", "안녕하세요, 123"), null);
@@ -30,7 +35,8 @@ test("examples: every language has some, and every one converts", async () => {
     assert.ok(samples.length >= 2, language);
     for (const text of samples) {
       assert.equal(scriptProblem(language, text), null, `${language} ${text}`);
-      const r = textToVietifyTrace(text, language, engine, {});
+      const written = (await romanize(text, language, { tokenize: await getTokenize() }))?.text ?? text; // characters become pinyin / romaji first
+      const r = textToVietifyTrace(written, language, engine, {});
       assert.ok(r.native.text && r.close.text, `${language} ${text}`);
     }
   }

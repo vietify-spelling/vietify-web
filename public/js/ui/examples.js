@@ -8,8 +8,8 @@ export const EXAMPLES = {
   "es-es": ["Buenos días, ¿cómo estás?", "Me gustaría un café, por favor.", "Mucho gusto."],
   "es-419": ["Buenos días, ¿cómo andas?", "Quisiera un jugo, por favor.", "Muchas gracias."],
   ru: ["Здравствуйте, как дела?", "Спасибо большое.", "Я люблю чай."],
-  ch: ["nǐ hǎo", "xièxie nǐ", "wǒ ài nǐ"],
-  ja: ["konnichiwa", "arigatou gozaimasu", "ohayou gozaimasu"],
+  ch: ["你好", "谢谢你，我爱你。", "nǐ hǎo", "xièxie nǐ"],
+  ja: ["日本語を勉強しています。", "ありがとうございます", "konnichiwa", "ohayou gozaimasu"],
   ko: ["안녕하세요", "감사합니다", "맛있어요"],
   ipa: ["bɔ̃ʒuʁ", "ɛlo wɜːld"],
 };

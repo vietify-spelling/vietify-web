@@ -22,6 +22,12 @@ Chữ pinyin khác âm: `b` là [p] không bật hơi (viết `b`), `p` là [pʰ
 
 **Tóm tắt:** `g` [k] viết `c/k/qu`; `k` [kʰ] bật hơi viết `k'` ở Sát âm, còn Thuần Việt viết như `g` (không đánh dấu bật hơi).
 
+## ZH-111 · p và k bật hơi {#zh-111}
+
+**Tóm tắt:** `p` [pʰ] và `k` [kʰ] bật hơi: Sát âm viết dấu nháy `p'`, `k'`; Thuần Việt không đánh dấu (`p`, `c/k`).
+
+`ph` tiếng Việt là [f] và `kh` là [x] nên không dùng cho âm bật hơi (giống tiếng Hàn ㅍ ㅋ). Thuần Việt bỏ dấu bật hơi, nên `ba`/`pa` và `ga`/`ka` thành cặp âm tiết `bā`/`pā`, `cā`/`cā`.
+
 ## ZH-003 · Vận mẫu có sẵn {#zh-003}
 
 **Tóm tắt:** a ai ao an ang → `a ai ao an ang`; e → `ơ`; ei ou → `ây âu`; en eng → `ân âng`; i in ing → `i in inh`; u → `u`; ong → `ung`. Hai chế độ giống nhau.
@@ -52,9 +58,15 @@ Cách đọc thật: đặt lưỡi như nói `i` rồi tròn môi như nói `u`
 
 **Tóm tắt:** `wu`→`u`; `wo`/`uo`→`ua`; `wa wai wan wang`→`oa oai oan oang`; `wei wen weng`→`uây uân uâng`; `bo po mo fo`→`bua pua mua phua`.
 
+## ZH-113 · Âm tiết chỉ có phụ âm mũi: ng, m, hm, hng {#zh-113}
+
+**Tóm tắt:** thán từ 嗯 *ng*, 呣 *m*, 哼 *hng*, *hm* không có nguyên âm: Vietify mượn nguyên âm "vo ve" `ư` rồi thêm âm mũi cuối (`ứng`, `ứm`, `khưng`). Hai chế độ giống nhau.
+
+Pinyin chuẩn không viết những âm tiết này, nhưng chúng có trong lời nói, nên bộ đọc pinyin vẫn nhận.
+
 ## ZH-106 · er và vần r {#zh-106}
 
-**Tóm tắt:** `er` và đuôi `r` (*huar*) làm âm tiết có màu r: Sát âm giữ `r` ở cuối âm tiết, Thuần Việt không viết.
+**Tóm tắt:** `er` và đuôi `r` (*huar*) làm âm tiết có màu r, viết thành ký hiệu riêng sau âm tiết: `#` ở Sát âm, `'r` ở Thuần Việt (`huar` → `khoà#` / `khoà'r`).
 
 ## ZH-107 · Thanh điệu {#zh-107}
 

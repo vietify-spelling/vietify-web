@@ -191,9 +191,6 @@
    "nucleus ə": [
     "FR-003"
    ],
-   "nucleus ɜ": [
-    "FR-003"
-   ],
    "coda p": [
     "FR-004"
    ],
@@ -526,9 +523,6 @@
    "nucleus ʊ": [
     "EN-003"
    ],
-   "nucleus ɜ": [
-    "EN-003"
-   ],
    "nucleus aɪ": [
     "EN-004"
    ],
@@ -653,6 +647,12 @@
     "EN-113"
    ],
    "onset tʰ": [
+    "EN-114"
+   ],
+   "onset pʰ": [
+    "EN-114"
+   ],
+   "onset kʰ": [
     "EN-114"
    ],
    "coda l": [
@@ -846,9 +846,6 @@
    "nucleus ə": [
     "DE-002"
    ],
-   "nucleus ɜ": [
-    "DE-002"
-   ],
    "nucleus aɪ": [
     "DE-003"
    ],
@@ -918,6 +915,9 @@
    "coda ʦ": [
     "DE-103"
    ],
+   "coda ƥ": [
+    "DE-103"
+   ],
    "onset ʃ": [
     "DE-104"
    ],
@@ -955,6 +955,12 @@
     "DE-108"
    ],
    "onset tʰ": [
+    "DE-110"
+   ],
+   "onset pʰ": [
+    "DE-110"
+   ],
+   "onset kʰ": [
     "DE-110"
    ]
   }
@@ -1509,6 +1515,12 @@
     "summary": "<code>g</code> [k] viết <code>c/k/qu</code>; <code>k</code> [kʰ] bật hơi viết <code>k'</code> ở Sát âm, còn Thuần Việt viết như <code>g</code> (không đánh dấu bật hơi).",
     "anchor": "zh-002"
    },
+   "ZH-111": {
+    "title": "ZH-111 · p và k bật hơi",
+    "cls": "adapted",
+    "summary": "<code>p</code> [pʰ] và <code>k</code> [kʰ] bật hơi: Sát âm viết dấu nháy <code>p'</code>, <code>k'</code>; Thuần Việt không đánh dấu (<code>p</code>, <code>c/k</code>).",
+    "anchor": "zh-111"
+   },
    "ZH-003": {
     "title": "ZH-003 · Vận mẫu có sẵn",
     "cls": "matched",
@@ -1545,10 +1557,16 @@
     "summary": "<code>wu</code>→<code>u</code>; <code>wo</code>/<code>uo</code>→<code>ua</code>; <code>wa wai wan wang</code>→<code>oa oai oan oang</code>; <code>wei wen weng</code>→<code>uây uân uâng</code>; <code>bo po mo fo</code>→<code>bua pua mua phua</code>.",
     "anchor": "zh-105"
    },
+   "ZH-113": {
+    "title": "ZH-113 · Âm tiết chỉ có phụ âm mũi: ng, m, hm, hng",
+    "cls": "adapted",
+    "summary": "thán từ 嗯 <em>ng</em>, 呣 <em>m</em>, 哼 <em>hng</em>, <em>hm</em> không có nguyên âm: Vietify mượn nguyên âm \"vo ve\" <code>ư</code> rồi thêm âm mũi cuối (<code>ứng</code>, <code>ứm</code>, <code>khưng</code>). Hai chế độ giống nhau.",
+    "anchor": "zh-113"
+   },
    "ZH-106": {
     "title": "ZH-106 · er và vần r",
     "cls": "adapted",
-    "summary": "<code>er</code> và đuôi <code>r</code> (<em>huar</em>) làm âm tiết có màu r: Sát âm giữ <code>r</code> ở cuối âm tiết, Thuần Việt không viết.",
+    "summary": "<code>er</code> và đuôi <code>r</code> (<em>huar</em>) làm âm tiết có màu r, viết thành ký hiệu riêng sau âm tiết: <code>#</code> ở Sát âm, <code>'r</code> ở Thuần Việt (<code>huar</code> → <code>khoà#</code> / <code>khoà'r</code>).",
     "anchor": "zh-106"
    },
    "ZH-107": {
@@ -1572,9 +1590,6 @@
   },
   "covers": {
    "onset p": [
-    "ZH-001"
-   ],
-   "onset pʰ": [
     "ZH-001"
    ],
    "onset t": [
@@ -1605,9 +1620,6 @@
     "ZH-001"
    ],
    "onset k": [
-    "ZH-002"
-   ],
-   "onset kʰ": [
     "ZH-002"
    ],
    "nucleus a": [
@@ -1723,6 +1735,15 @@
    ],
    "nucleus wə": [
     "ZH-105"
+   ],
+   "coda m": [
+    "ZH-113"
+   ],
+   "onset pʰ": [
+    "ZH-111"
+   ],
+   "onset kʰ": [
+    "ZH-111"
    ]
   }
  },
@@ -2303,6 +2324,12 @@
     "VI-009"
    ],
    "onset tʰ": [
+    "VI-013"
+   ],
+   "onset pʰ": [
+    "VI-013"
+   ],
+   "onset kʰ": [
     "VI-013"
    ],
    "onset ts": [

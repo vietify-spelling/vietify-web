@@ -7,6 +7,10 @@ jobs:
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # the Japanese dictionary (18 MB) is a release asset, not in git: put it in public/vendor/
+      - run: node tools/dict-asset.mjs fetch
       - uses: actions/upload-pages-artifact@v3
         with: { path: public }
       - id: d

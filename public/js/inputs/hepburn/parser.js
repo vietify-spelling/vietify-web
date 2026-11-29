@@ -1,6 +1,7 @@
-// Port of vietify/hepburnParser.py and hepburn_slots.py (JA-xxx).
+// Port of vietify/inputs/hepburn/parser.py: one romanized Japanese word -> syllables
+// {initial, nucleus, ending, nasal_realization} (JA-xxx).
 
-import { HEPBURN, KEY } from "./rules.generated.js";
+import { InputError } from "../../core/errors.js";
 
 const VOWELS = new Set([..."aāeēiīoōuū"]);
 const DIPHTHONGS = new Set(["ai", "au", "ei", "oi", "ou", "ui"]);
@@ -17,7 +18,7 @@ const NOT_HEPBURN = new Set(["w\tu", "y\ti"]);
 const DOUBLE_VOWEL = /([aiueo])\1/gu;
 const LONG_OF = { a: "ā", i: "ī", u: "ū", e: "ē", o: "ō" };
 
-export class HepburnParseError extends Error {}
+export class HepburnParseError extends InputError {}
 
 function appendMoraicNasal(syllables) {
   const last = syllables[syllables.length - 1];
@@ -40,7 +41,7 @@ export function normalize(text, longStyle = "macron") {
 /** One Hepburn word -> {initial, nucleus, ending, nasal_realization} syllables. */
 export function parseHepburn(text, longStyle = "macron") {
   const word = normalize(text, longStyle);
-  if (!word) throw new HepburnParseError("Hepburn input cannot be empty");
+  if (!word) throw new HepburnParseError("Hepburn input cannot be empty", { language: "ja" });
   const syllables = [];
   let index = 0;
   while (index < word.length) {
@@ -60,7 +61,7 @@ export function parseHepburn(text, longStyle = "macron") {
     if (double) {
       const last = syllables[syllables.length - 1];
       if (!last || !last.nucleus || last.ending) {
-        throw new HepburnParseError(`doubled consonant needs a vowel before it in ${JSON.stringify(word)}`);
+        throw new HepburnParseError(`doubled consonant needs a vowel before it in ${JSON.stringify(word)}`, { language: "ja" });
       }
       last.ending = word[index];
       index += 1;
@@ -70,13 +71,13 @@ export function parseHepburn(text, longStyle = "macron") {
     let onset = ONSETS.find((candidate) => word.startsWith(candidate, index)) ?? "";
     if (onset) index += onset.length;
     else if (VOWELS.has(word[index])) onset = "";
-    else throw new HepburnParseError(`invalid Hepburn sequence at position ${index}: ${JSON.stringify(word.slice(index))}`);
+    else throw new HepburnParseError(`invalid Hepburn sequence at position ${index}: ${JSON.stringify(word.slice(index))}`, { language: "ja" });
 
     if (index >= word.length || !VOWELS.has(word[index])) {
-      throw new HepburnParseError(`expected a vowel after ${onset || "word start"} in ${JSON.stringify(word)}`);
+      throw new HepburnParseError(`expected a vowel after ${onset || "word start"} in ${JSON.stringify(word)}`, { language: "ja" });
     }
     if (NOT_HEPBURN.has(`${onset}\t${word[index]}`)) {
-      throw new HepburnParseError(`${onset}${word[index]} is not a Hepburn syllable in ${JSON.stringify(word)}`);
+      throw new HepburnParseError(`${onset}${word[index]} is not a Hepburn syllable in ${JSON.stringify(word)}`, { language: "ja" });
     }
 
     let nucleus = word[index];
@@ -88,48 +89,4 @@ export function parseHepburn(text, longStyle = "macron") {
     syllables.push({ initial: onset || null, nucleus, ending: null, nasal_realization: null });
   }
   return syllables;
-}
-
-// ---- slots (hepburn_slots.py) ------------------------------------------------
-
-const firstVowel = (nucleus) => HEPBURN.LONG[nucleus[0]] ?? nucleus[0];
-
-export function hepburnToSlots(syllable, { kunrei = false } = {}) {
-  const initial = syllable.initial || "";
-  const nucleus = syllable.nucleus || "";
-  const ending = syllable.ending || "";
-
-  let coda = null;
-  if (ending === "n") coda = HEPBURN.NASAL[syllable.nasal_realization || "nasalized"];
-  else if (ending) coda = HEPBURN.SOKUON[ending];
-
-  if (!nucleus) { // a moraic nasal on its own: the nasal is the syllable
-    return { stress: null, onset: coda, medial: null, vowel: null, offglide: null, coda: null, long: false };
-  }
-
-  const vowelKey = firstVowel(nucleus);
-  let [onset, medial] = initial ? HEPBURN.INITIALS[initial] : [null, null];
-  const pair = initial + KEY + vowelKey;
-  if (kunrei && Object.hasOwn(HEPBURN.KUNREI, pair)) {
-    onset = HEPBURN.KUNREI[pair];
-    medial = null;
-  } else if (Object.hasOwn(HEPBURN.CONTEXTUAL, pair)) {
-    onset = HEPBURN.CONTEXTUAL[pair];
-    medial = null;
-  }
-
-  let vowel, offglide = null, long = false;
-  if (Object.hasOwn(HEPBURN.DIPHTHONGS, nucleus)) {
-    [vowel, offglide, long] = HEPBURN.DIPHTHONGS[nucleus];
-  } else if (Object.hasOwn(HEPBURN.LONG, nucleus)) {
-    vowel = HEPBURN.VOWELS[HEPBURN.LONG[nucleus]];
-    long = true;
-  } else {
-    vowel = HEPBURN.VOWELS[nucleus];
-  }
-
-  // wo is the particle を, written o (JA-Q2)
-  if (initial === "w" && vowel === "o" && offglide === null) medial = null;
-
-  return { stress: null, onset, medial, vowel, offglide, coda, long };
 }

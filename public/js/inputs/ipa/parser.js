@@ -1,11 +1,11 @@
-// Port of vietify/parser.py: IPA word -> syllables
+// Port of vietify/inputs/ipa/parser.py: IPA word -> syllables
 // {stress, onset, medial, vowel, offglide, coda, long}.
 //
 // The PEG rule structure is transcribed by hand (ordered choice commits to the
 // first alternative that matches, like parsimonious); every symbol list comes
 // from the Python inventory through rules.generated.js (INVENTORY).
 
-import { INVENTORY as INV } from "./rules.generated.js";
+import { INVENTORY as INV } from "../../rules/generated.js";
 
 const byLength = (symbols) => [...symbols].sort((a, b) => b.length - a.length);
 

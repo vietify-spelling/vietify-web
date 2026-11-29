@@ -1,8 +1,8 @@
 // Which sounds of the examples (decision records + the golden corpus) have no guide section?
 //   node tools/guide_coverage.mjs [language ...]      (needs ../vietify for the decision examples)
 import { readFileSync, readdirSync } from "node:fs";
-import { textToVietifyTrace } from "../public/js/pipeline.js";
-import { guideOf, unitKeys } from "../public/js/explain.js";
+import { textToVietifyTrace } from "../public/js/api.js";
+import { guideOf, unitKeys } from "../public/js/ui/explain.js";
 import { getEngine } from "../test/helpers.js";
 
 const decisions = new URL("../../vietify/devDoc/decision/", import.meta.url);

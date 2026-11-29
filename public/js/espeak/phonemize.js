@@ -1,3 +1,5 @@
+import { PhonemizerError } from "../core/errors.js";
+
 // Port of what `phonemizer.phonemize(text, backend="espeak", strip=True,
 // preserve_punctuation=True, with_stress=False)` does around the raw eSpeak
 // call: split lines, hide punctuation from eSpeak, tidy its output, restore
@@ -114,7 +116,7 @@ function postprocessLine(raw, withStress) {
 }
 
 /**
- * Text -> IPA. Lines are phonemized independently and joined with "\n".
+ * Text -> IPA. Lines are phonemized independently and joined with a space (phonemizer 3.6).
  * Returns { ipa, languageSwitchLines }.
  */
 export function phonemize(engine, text, { withStress = false } = {}) {
@@ -132,5 +134,25 @@ export function phonemize(engine, text, { withStress = false } = {}) {
     if (languageSwitch) languageSwitchLines.push(i + 1);
     return out;
   });
-  return { ipa: restore(phonemized, marks).join("\n"), languageSwitchLines };
+  return { ipa: restore(phonemized, marks).join(" "), languageSwitchLines };
+}
+
+/**
+ * A phonemizer (the Python `Phonemizer` protocol): a function (texts, language) -> IPA strings,
+ * one per text, here made from an eSpeak engine. `language` is a record of core/languages.js.
+ * `onSwitch(message)` hears about eSpeak language switches `(xx)` in its output.
+ */
+export function espeakPhonemizer(engine, onSwitch = () => {}) {
+  return (texts, language) => {
+    if (!engine) throw new PhonemizerError("the eSpeak engine is not loaded");
+    if (language.espeakVoice === null) throw new PhonemizerError(`language "${language.code}" is not phonemized by eSpeak`);
+    engine.setLanguage(language.code);
+    return texts.map((text) => {
+      const { ipa, languageSwitchLines } = phonemize(engine, text, { withStress: language.withStress });
+      if (languageSwitchLines.length) {
+        onSwitch(`${languageSwitchLines.length} chunk(s) contain eSpeak language switches "(xx)"`);
+      }
+      return ipa;
+    });
+  };
 }

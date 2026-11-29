@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { splitSentences } from "../public/js/sentences.js";
-import { interleaveRows } from "../public/js/interleave.js";
+import { splitSentences } from "../public/js/ui/sentences.js";
+import { interleaveRows } from "../public/js/ui/interleave.js";
 import { getEngine } from "./helpers.js";
 
 test("splits sentences, keeps abbreviations, decimals and quotes together", () => {
@@ -22,7 +22,7 @@ test("each sentence gets ipa, close and native; failures stay per sentence", asy
 
 test("word alignment: same count, split (numbers), and punctuation", async () => {
   const engine = await getEngine();
-  const { alignSentence } = await import("../public/js/align.js");
+  const { alignSentence } = await import("../public/js/ui/align.js");
   const a = alignSentence("Hello, world! I'm fine.", "en-us", engine);
   assert.ok(a.aligned);
   assert.deepEqual(a.src.map((t) => t.group), a.src.map((_, i) => i));
@@ -43,7 +43,7 @@ test("word alignment: same count, split (numbers), and punctuation", async () =>
 
 test("alignment: long French sentence with liaison and elisions stays word-for-word", async () => {
   const engine = await getEngine();
-  const { alignSentence } = await import("../public/js/align.js");
+  const { alignSentence } = await import("../public/js/ui/align.js");
   const a = alignSentence(
     "Vous avez un excellent ami, et nous allons aux anciens hôtels où ils ont onze enfants heureux.",
     "fr",

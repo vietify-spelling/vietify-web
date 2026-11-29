@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { loadEspeak } from "../public/js/espeak.js";
+import { loadEspeak } from "../public/js/espeak/engine.js";
 
 const espeakDir = new URL("../public/espeak/", import.meta.url);
 

@@ -1,6 +1,6 @@
 // Port of vietify/options.py: per-language options (name -> one of a fixed set).
 
-import { OPTIONS } from "./rules.generated.js";
+import { OPTIONS } from "../rules/generated.js";
 
 export const CHOICES = OPTIONS;
 export const DEFAULTS = Object.fromEntries(Object.entries(CHOICES).map(([name, values]) => [name, values[0]]));

@@ -1,9 +1,13 @@
-import { loadEspeak, VOICES } from "../espeak.js";
-import { LANGUAGES, PHONEMIZED_LANGUAGES, formatBatch, processLines, textToVietify, textToVietifyAll, textToVietifyTrace } from "../pipeline.js";
+import { loadEspeak, VOICES } from "../espeak/engine.js";
+import { LANGUAGES, PHONEMIZED_LANGUAGES, formatBatch, processLines, textToVietify, textToVietifyAll, textToVietifyTrace } from "../api.js";
 import { columnContent, createExplainer, ipaContent } from "./explain-ui.js";
-import { interleaveRows } from "../interleave.js";
-import { DEFAULT_UI_LANGUAGE, LANGUAGE_NAMES, MODES, OPTION_LABELS, OPTION_LANGUAGE, UI_LANGUAGES, translate } from "../i18n.js";
+import { interleaveRows } from "./interleave.js";
+import { DEFAULT_UI_LANGUAGE, LANGUAGE_NAMES, MODES, OPTION_LABELS, UI_LANGUAGES, translate } from "./i18n.js";
+import { getLanguage } from "../core/languages.js";
 import { CHOICES, DEFAULTS } from "../core/options.js";
+
+// an option belongs to the languages of the family its name starts with (`fr.liaison` -> French)
+const optionApplies = (name, language) => getLanguage(language).family === name.split(".")[0];
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -66,7 +70,7 @@ function currentOptions() {
   const saved = savedOptions();
   const chosen = {};
   for (const name of Object.keys(CHOICES)) {
-    if (OPTION_LANGUAGE[name.split(".")[0]] !== language) continue;
+    if (!optionApplies(name, language)) continue;
     chosen[name] = CHOICES[name].includes(saved[name]) ? saved[name] : DEFAULTS[name];
   }
   return chosen;
@@ -76,7 +80,7 @@ function renderOptions() {
   const language = currentLanguage();
   const idx = state.ui === "vi" ? 1 : 0;
   const fields = Object.keys(CHOICES)
-    .filter((name) => OPTION_LANGUAGE[name.split(".")[0]] === language)
+    .filter((name) => optionApplies(name, language))
     .map((name) => {
       const [en, vi, values] = OPTION_LABELS[name].length === 3 ? OPTION_LABELS[name] : [name, name, {}];
       const field = document.createElement("div");
@@ -173,7 +177,7 @@ function selectText(node) {
 }
 
 function renderNotes({ warnings = [], errors = [] }) {
-  const uniqueWarnings = [...new Set(warnings)];
+  const uniqueWarnings = [...new Set(warnings.map((w) => w.message ?? w))];
   els.notes.hidden = !uniqueWarnings.length && !errors.length;
   els.notes.classList.toggle("has-errors", errors.length > 0);
   els.notes.replaceChildren();

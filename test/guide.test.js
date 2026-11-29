@@ -3,8 +3,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { textToVietifyTrace } from "../public/js/pipeline.js";
-import { guideOf, recordsFor, specialRecord, unitKeys } from "../public/js/explain.js";
+import { textToVietifyTrace } from "../public/js/api.js";
+import { guideOf, recordsFor, specialRecord, unitKeys } from "../public/js/ui/explain.js";
 import { getEngine } from "./helpers.js";
 
 const index = JSON.parse(readFileSync(new URL("../public/guide/index.json", import.meta.url), "utf8"));

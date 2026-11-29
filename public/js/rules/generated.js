@@ -38,6 +38,8 @@ export const RULESETS = {
    "ɹ": "r",
    "ɾ": "đ",
    "tʰ": "th",
+   "pʰ": "p'",
+   "kʰ": "k'",
    "θ": "θ",
    "ð": "ð",
    "æ": "ae"
@@ -65,6 +67,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -88,7 +91,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -173,6 +176,7 @@ export const RULESETS = {
   },
   "SPLIT_CODAS": [],
   "SILENT_CODAS": [],
+  "MARK_LONG": false,
   "NULL_MAPPING": "_"
  },
  "native:en-us": {
@@ -203,12 +207,14 @@ export const RULESETS = {
    "x": "kh",
    "ts": "ts",
    "ʐ": "gi",
-   "ɕ": "sh",
-   "ʂ": "sh",
+   "ɕ": "s",
+   "ʂ": "s",
    "tɹ": "tr",
    "ɹ": "r",
    "ɾ": "đ",
    "tʰ": "th",
+   "pʰ": "p",
+   "kʰ": "k",
    "θ": "th",
    "ð": "đ",
    "æ": "a"
@@ -238,6 +244,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -261,7 +268,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -300,8 +307,8 @@ export const RULESETS = {
    "z": "t",
    "ʃ": "sh",
    "ʒ": "gi",
-   "ɕ": "sh",
-   "ʂ": "sh",
+   "ɕ": "s",
+   "ʂ": "s",
    "l": "",
    "ɫ": "",
    "tʃ": "ch",
@@ -358,6 +365,7 @@ export const RULESETS = {
   "SILENT_CODAS": [
    "ɹ"
   ],
+  "MARK_LONG": false,
   "NULL_MAPPING": "_"
  },
  "close:fr": {
@@ -420,6 +428,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -443,7 +452,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -544,6 +553,7 @@ export const RULESETS = {
   },
   "SPLIT_CODAS": [],
   "SILENT_CODAS": [],
+  "MARK_LONG": false,
   "NULL_MAPPING": "_"
  },
  "native:fr": {
@@ -574,8 +584,8 @@ export const RULESETS = {
    "x": "kh",
    "ts": "ts",
    "ʐ": "gi",
-   "ɕ": "sh",
-   "ʂ": "sh",
+   "ɕ": "s",
+   "ʂ": "s",
    "ɲ": "nh",
    "y": "uy",
    "ɥ": "uy",
@@ -608,6 +618,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -631,7 +642,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -688,8 +699,8 @@ export const RULESETS = {
    "z": "t",
    "ʃ": "sh",
    "ʒ": "gi",
-   "ɕ": "sh",
-   "ʂ": "sh",
+   "ɕ": "s",
+   "ʂ": "s",
    "l": "",
    "ɫ": "",
    "tʃ": "ch",
@@ -758,6 +769,7 @@ export const RULESETS = {
    "ʒ"
   ],
   "SILENT_CODAS": [],
+  "MARK_LONG": false,
   "NULL_MAPPING": "_"
  },
  "close:de": {
@@ -793,8 +805,11 @@ export const RULESETS = {
    "ç": "kh",
    "pf": "pf",
    "ʦ": "ts",
+   "ƥ": "pf",
    "ʏ": "ü",
    "tʰ": "th",
+   "pʰ": "p'",
+   "kʰ": "k'",
    "y": "ü",
    "ø": "ö",
    "œ": "ö"
@@ -822,6 +837,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -845,7 +861,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -897,7 +913,8 @@ export const RULESETS = {
    "r": "r",
    "ç": "kh",
    "pf": "pf",
-   "ʦ": "ts"
+   "ʦ": "ts",
+   "ƥ": "pf"
   },
   "MEDIAL_MAPPING": {
    "j": "i",
@@ -953,6 +970,7 @@ export const RULESETS = {
   },
   "SPLIT_CODAS": [],
   "SILENT_CODAS": [],
+  "MARK_LONG": true,
   "NULL_MAPPING": "_"
  },
  "native:de": {
@@ -983,13 +1001,16 @@ export const RULESETS = {
    "x": "kh",
    "ts": "ts",
    "ʐ": "gi",
-   "ɕ": "sh",
-   "ʂ": "sh",
+   "ɕ": "s",
+   "ʂ": "s",
    "ç": "kh",
    "pf": "ph",
    "ʦ": "ts",
+   "ƥ": "ph",
    "ʏ": "uy",
    "tʰ": "th",
+   "pʰ": "p",
+   "kʰ": "k",
    "y": "uy",
    "ø": "ơ",
    "œ": "ơ"
@@ -1019,6 +1040,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -1042,7 +1064,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -1083,8 +1105,8 @@ export const RULESETS = {
    "z": "t",
    "ʃ": "sh",
    "ʒ": "gi",
-   "ɕ": "sh",
-   "ʂ": "sh",
+   "ɕ": "s",
+   "ʂ": "s",
    "l": "",
    "ɫ": "",
    "tʃ": "ch",
@@ -1094,7 +1116,8 @@ export const RULESETS = {
    "r": "r",
    "ç": "c",
    "pf": "p",
-   "ʦ": "t"
+   "ʦ": "t",
+   "ƥ": "p"
   },
   "MEDIAL_MAPPING": {
    "j": "i",
@@ -1160,6 +1183,7 @@ export const RULESETS = {
    "ʒ"
   ],
   "SILENT_CODAS": [],
+  "MARK_LONG": false,
   "NULL_MAPPING": "_"
  },
  "close:es-es": {
@@ -1195,6 +1219,7 @@ export const RULESETS = {
    "ɾ": "r",
    "θ": "θ",
    "ð": "ð",
+   "θ̟": "θ",
    "β": "v",
    "ɣ": "g",
    "ʝ": "y",
@@ -1223,6 +1248,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -1246,7 +1272,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -1326,6 +1352,7 @@ export const RULESETS = {
   },
   "SPLIT_CODAS": [],
   "SILENT_CODAS": [],
+  "MARK_LONG": false,
   "NULL_MAPPING": "_"
  },
  "native:es-es": {
@@ -1356,11 +1383,12 @@ export const RULESETS = {
    "x": "kh",
    "ts": "ts",
    "ʐ": "gi",
-   "ɕ": "sh",
-   "ʂ": "sh",
+   "ɕ": "s",
+   "ʂ": "s",
    "ɾ": "r",
    "θ": "th",
    "ð": "đ",
+   "θ̟": "th",
    "β": "v",
    "ɣ": "g",
    "ʝ": "y",
@@ -1391,6 +1419,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -1414,7 +1443,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -1450,8 +1479,8 @@ export const RULESETS = {
    "z": "t",
    "ʃ": "sh",
    "ʒ": "gi",
-   "ɕ": "sh",
-   "ʂ": "sh",
+   "ɕ": "s",
+   "ʂ": "s",
    "l": "",
    "ɫ": "",
    "tʃ": "ch",
@@ -1504,6 +1533,7 @@ export const RULESETS = {
    "ʒ"
   ],
   "SILENT_CODAS": [],
+  "MARK_LONG": false,
   "NULL_MAPPING": "_"
  },
  "close:ru": {
@@ -1536,6 +1566,7 @@ export const RULESETS = {
    "ʐ": "ʐ",
    "ɕ": "ɕ",
    "ʂ": "ʂ",
+   "tɕ": "ch",
    "ʑ": "ʑ",
    "ɭ": "l",
    "ɲ": "nh"
@@ -1563,6 +1594,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -1586,7 +1618,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -1665,6 +1697,7 @@ export const RULESETS = {
   },
   "SPLIT_CODAS": [],
   "SILENT_CODAS": [],
+  "MARK_LONG": false,
   "NULL_MAPPING": "_"
  },
  "native:ru": {
@@ -1697,6 +1730,7 @@ export const RULESETS = {
    "ʐ": "gi",
    "ɕ": "s",
    "ʂ": "s",
+   "tɕ": "ch",
    "ʑ": "gi",
    "ɭ": "l",
    "ɲ": "nh"
@@ -1726,6 +1760,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -1749,7 +1784,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -1785,8 +1820,8 @@ export const RULESETS = {
    "z": "t",
    "ʃ": "sh",
    "ʒ": "gi",
-   "ɕ": "sh",
-   "ʂ": "sh",
+   "ɕ": "s",
+   "ʂ": "s",
    "l": "",
    "ɫ": "",
    "tʃ": "ch",
@@ -1838,6 +1873,7 @@ export const RULESETS = {
    "ʒ"
   ],
   "SILENT_CODAS": [],
+  "MARK_LONG": false,
   "NULL_MAPPING": "_"
  },
  "close:ch": {
@@ -1868,7 +1904,7 @@ export const RULESETS = {
    "x": "kh",
    "ts": "ts",
    "ʐ": "r",
-   "ɕ": "s",
+   "ɕ": "sh",
    "ʂ": "sh",
    "pʰ": "p'",
    "tʰ": "th",
@@ -1903,6 +1939,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -1926,7 +1963,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -1998,7 +2035,6 @@ export const RULESETS = {
    "jaʊ\t": "iao",
    "joʊ\t": "iêu",
    "wo\t": "ua",
-   "waɪ\t": "oai",
    "ɥɛ\t": "üê",
    "ɥɛ\tn": "üen"
   },
@@ -2011,6 +2047,7 @@ export const RULESETS = {
   },
   "SPLIT_CODAS": [],
   "SILENT_CODAS": [],
+  "MARK_LONG": false,
   "NULL_MAPPING": "_"
  },
  "native:ch": {
@@ -2042,7 +2079,7 @@ export const RULESETS = {
    "ts": "ts",
    "ʐ": "r",
    "ɕ": "s",
-   "ʂ": "sh",
+   "ʂ": "s",
    "pʰ": "p",
    "tʰ": "th",
    "kʰ": "k",
@@ -2078,6 +2115,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -2101,7 +2139,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -2137,8 +2175,8 @@ export const RULESETS = {
    "z": "t",
    "ʃ": "sh",
    "ʒ": "gi",
-   "ɕ": "sh",
-   "ʂ": "sh",
+   "ɕ": "s",
+   "ʂ": "s",
    "l": "",
    "ɫ": "",
    "tʃ": "ch",
@@ -2176,7 +2214,6 @@ export const RULESETS = {
    "jaʊ\t": "iêu",
    "joʊ\t": "iêu",
    "wo\t": "ua",
-   "waɪ\t": "oai",
    "ɥɛ\t": "uya",
    "ɥɛ\tn": "uyên"
   },
@@ -2196,6 +2233,7 @@ export const RULESETS = {
    "ʒ"
   ],
   "SILENT_CODAS": [],
+  "MARK_LONG": false,
   "NULL_MAPPING": "_"
  },
  "close:ja": {
@@ -2258,6 +2296,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -2281,7 +2320,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -2327,7 +2366,7 @@ export const RULESETS = {
    "x": "kh",
    "ts": "ts",
    "r": "r",
-   "ɲ": "nh"
+   "ɲ": "n"
   },
   "MEDIAL_MAPPING": {
    "j": "i",
@@ -2362,6 +2401,7 @@ export const RULESETS = {
   },
   "SPLIT_CODAS": [],
   "SILENT_CODAS": [],
+  "MARK_LONG": true,
   "NULL_MAPPING": "_"
  },
  "native:ja": {
@@ -2393,7 +2433,7 @@ export const RULESETS = {
    "ts": "ts",
    "ʐ": "gi",
    "ɕ": "s",
-   "ʂ": "sh",
+   "ʂ": "s",
    "dʑ": "gi",
    "ɸ": "ph",
    "ç": "h",
@@ -2426,6 +2466,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -2449,7 +2490,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -2486,8 +2527,8 @@ export const RULESETS = {
    "z": "t",
    "ʃ": "sh",
    "ʒ": "gi",
-   "ɕ": "sh",
-   "ʂ": "sh",
+   "ɕ": "s",
+   "ʂ": "s",
    "l": "",
    "ɫ": "",
    "tʃ": "ch",
@@ -2495,7 +2536,7 @@ export const RULESETS = {
    "x": "c",
    "ts": "t",
    "r": "r",
-   "ɲ": "nh"
+   "ɲ": "n"
   },
   "MEDIAL_MAPPING": {
    "j": "i",
@@ -2540,6 +2581,7 @@ export const RULESETS = {
    "ʒ"
   ],
   "SILENT_CODAS": [],
+  "MARK_LONG": false,
   "NULL_MAPPING": "_"
  },
  "close:ko": {
@@ -2609,6 +2651,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -2632,7 +2675,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -2717,6 +2760,7 @@ export const RULESETS = {
   },
   "SPLIT_CODAS": [],
   "SILENT_CODAS": [],
+  "MARK_LONG": false,
   "NULL_MAPPING": "_"
  },
  "native:ko": {
@@ -2748,7 +2792,7 @@ export const RULESETS = {
    "ts": "ts",
    "ʐ": "gi",
    "ɕ": "s",
-   "ʂ": "sh",
+   "ʂ": "s",
    "dʑ": "gi",
    "tɕ": "ch",
    "tɕʰ": "ch",
@@ -2788,6 +2832,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -2811,7 +2856,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -2851,8 +2896,8 @@ export const RULESETS = {
    "z": "t",
    "ʃ": "sh",
    "ʒ": "gi",
-   "ɕ": "sh",
-   "ʂ": "sh",
+   "ɕ": "s",
+   "ʂ": "s",
    "l": "",
    "ɫ": "",
    "tʃ": "ch",
@@ -2906,6 +2951,7 @@ export const RULESETS = {
    "ʒ"
   ],
   "SILENT_CODAS": [],
+  "MARK_LONG": false,
   "NULL_MAPPING": "_"
  },
  "close:ipa": {
@@ -2942,6 +2988,8 @@ export const RULESETS = {
    "ɹ": "r",
    "ɾ": "đ",
    "tʰ": "th",
+   "pʰ": "p'",
+   "kʰ": "k'",
    "θ": "θ",
    "ð": "ð",
    "æ": "ae",
@@ -2954,27 +3002,27 @@ export const RULESETS = {
    "ç": "kh",
    "pf": "pf",
    "ʦ": "ts",
+   "ƥ": "pf",
    "ʏ": "ü",
+   "θ̟": "θ",
    "β": "v",
    "ɣ": "g",
    "ʝ": "y",
-   "dʑ": "j",
    "tɕ": "ch",
+   "ʑ": "ʑ",
+   "ɭ": "l",
    "tɕʰ": "ch'",
-   "kʰ": "k'",
-   "pʰ": "p'",
+   "ʈʂ": "tr",
+   "ʈʂʰ": "tr'",
+   "tsʰ": "ts'",
+   "dʑ": "j",
+   "ɸ": "ph",
    "k͈": "kk",
    "t͈": "tt",
    "p͈": "pp",
    "t͈ɕ": "chch",
    "s͈": "xx",
-   "ɕ͈": "shsh",
-   "ʑ": "ʑ",
-   "ɭ": "l",
-   "ʈʂ": "tr",
-   "ʈʂʰ": "tr'",
-   "tsʰ": "ts'",
-   "ɸ": "ph"
+   "ɕ͈": "shsh"
   },
   "NUCLEUS_MAPPING": {
    "a": "a",
@@ -2999,6 +3047,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -3022,7 +3071,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -3068,11 +3117,11 @@ export const RULESETS = {
    "ɔʏ": "oi",
    "ʏ": "ü",
    "ew": "êu",
+   "ɵ": "ô",
    "ɯ": "ư",
    "ɯj": "ưi",
    "jʌ": "iơ",
-   "wʌ": "uơ",
-   "ɵ": "ô"
+   "wʌ": "uơ"
   },
   "LONG_NUCLEUS_MAPPING": {},
   "ENDING_CONSONANT_MAPPING": {
@@ -3105,8 +3154,9 @@ export const RULESETS = {
    "ç": "kh",
    "pf": "pf",
    "ʦ": "ts",
+   "ƥ": "pf",
    "θ̟": "θ",
-   "ɲ": "nh"
+   "ɲ": "n"
   },
   "MEDIAL_MAPPING": {
    "j": "i",
@@ -3141,6 +3191,7 @@ export const RULESETS = {
   },
   "SPLIT_CODAS": [],
   "SILENT_CODAS": [],
+  "MARK_LONG": false,
   "NULL_MAPPING": "_"
  },
  "native:ipa": {
@@ -3171,12 +3222,14 @@ export const RULESETS = {
    "x": "kh",
    "ts": "ts",
    "ʐ": "gi",
-   "ɕ": "sh",
-   "ʂ": "sh",
+   "ɕ": "s",
+   "ʂ": "s",
    "tɹ": "tr",
    "ɹ": "r",
    "ɾ": "đ",
    "tʰ": "th",
+   "pʰ": "p",
+   "kʰ": "k",
    "θ": "th",
    "ð": "đ",
    "æ": "a",
@@ -3189,27 +3242,27 @@ export const RULESETS = {
    "ç": "kh",
    "pf": "ph",
    "ʦ": "ts",
+   "ƥ": "ph",
    "ʏ": "uy",
+   "θ̟": "th",
    "β": "v",
    "ɣ": "g",
    "ʝ": "y",
-   "dʑ": "gi",
    "tɕ": "ch",
+   "ʑ": "gi",
+   "ɭ": "l",
    "tɕʰ": "ch",
-   "kʰ": "k",
-   "pʰ": "p",
+   "ʈʂ": "tr",
+   "ʈʂʰ": "tr",
+   "tsʰ": "ts",
+   "dʑ": "gi",
+   "ɸ": "ph",
    "k͈": "k",
    "t͈": "t",
    "p͈": "p",
    "t͈ɕ": "ch",
    "s͈": "x",
-   "ɕ͈": "s",
-   "ʑ": "gi",
-   "ɭ": "l",
-   "ʈʂ": "tr",
-   "ʈʂʰ": "tr",
-   "tsʰ": "ts",
-   "ɸ": "ph"
+   "ɕ͈": "s"
   },
   "NUCLEUS_MAPPING": {
    "a": "a",
@@ -3236,6 +3289,7 @@ export const RULESETS = {
    "ij": "i",
    "oj": "ôi",
    "ɑj": "ai",
+   "ɐj": "ai",
    "ɨj": "ưi",
    "ej": "ây",
    "ɛ": "e",
@@ -3259,7 +3313,7 @@ export const RULESETS = {
    "jʊ": "iu",
    "waʊ": "uau",
    "weɪ": "uây",
-   "waɪ": "uai",
+   "waɪ": "oai",
    "wiə": "uiê",
    "wi": "uy",
    "woʊ": "uâu",
@@ -3305,11 +3359,11 @@ export const RULESETS = {
    "ɔʏ": "oi",
    "ʏ": "uy",
    "ew": "êu",
+   "ɵ": "ô",
    "ɯ": "ư",
    "ɯj": "ưi",
    "jʌ": "iơ",
-   "wʌ": "uơ",
-   "ɵ": "ô"
+   "wʌ": "uơ"
   },
   "LONG_NUCLEUS_MAPPING": {},
   "ENDING_CONSONANT_MAPPING": {
@@ -3328,8 +3382,8 @@ export const RULESETS = {
    "z": "t",
    "ʃ": "sh",
    "ʒ": "gi",
-   "ɕ": "sh",
-   "ʂ": "sh",
+   "ɕ": "s",
+   "ʂ": "s",
    "l": "",
    "ɫ": "",
    "tʃ": "ch",
@@ -3342,8 +3396,9 @@ export const RULESETS = {
    "ç": "c",
    "pf": "p",
    "ʦ": "t",
+   "ƥ": "p",
    "θ̟": "t",
-   "ɲ": "nh"
+   "ɲ": "n"
   },
   "MEDIAL_MAPPING": {
    "j": "i",
@@ -3404,6 +3459,7 @@ export const RULESETS = {
    "ʒ"
   ],
   "SILENT_CODAS": [],
+  "MARK_LONG": false,
   "NULL_MAPPING": "_"
  }
 };
@@ -3527,6 +3583,7 @@ export const INVENTORY = {
   "ts",
   "pf",
   "ʦ",
+  "ƥ",
   "r",
   "x",
   "ç",
@@ -3645,6 +3702,10 @@ export const INVENTORY = {
    "ɑ",
    "j"
   ],
+  "ɐj": [
+   "ɐ",
+   "j"
+  ],
   "ɨj": [
    "ɨ",
    "j"
@@ -3693,6 +3754,7 @@ export const INVENTORY = {
   "œ",
   "œj",
   "œ̃",
+  "ƥ",
   "ɑ̃",
   "ɔʏ",
   "ɔ̃",
@@ -3869,11 +3931,11 @@ export const LANG = {
  "ko": {
   "IPA_REPLACEMENTS": []
  },
- "ch": {
+ "zh": {
   "IPA_REPLACEMENTS": [],
   "RHOTIC_SUFFIX": {
-   "close": "r",
-   "native": ""
+   "close": "#",
+   "native": "'r"
   }
  },
  "ja": {
@@ -3961,7 +4023,7 @@ export const PINYIN = {
    "y",
    ""
   ],
-  "v": [
+  "ɨ": [
    "",
    "ɨ",
    ""
@@ -4141,8 +4203,20 @@ export const PINYIN = {
  },
  "CODAS": {
   "n": "n",
-  "ng": "ŋ"
- }
+  "ng": "ŋ",
+  "m": "m"
+ },
+ "ERHUA_STANDARD": [
+  "haowanr",
+  "nahuir",
+  "nar",
+  "wanr",
+  "yidianr",
+  "yihuir",
+  "youdianr",
+  "zhehuir",
+  "zher"
+ ]
 };
 
 export const HEPBURN = {
@@ -4567,6 +4641,10 @@ export const OPTIONS = {
   "devoiced",
   "plain"
  ],
+ "fr.enchainement": [
+  "move",
+  "off"
+ ],
  "fr.english": [
   "convert",
   "keep"
@@ -4574,6 +4652,11 @@ export const OPTIONS = {
  "zh.sandhi": [
   "apply",
   "off"
+ ],
+ "zh.erhua": [
+  "written",
+  "beijing",
+  "south"
  ],
  "ja.long": [
   "macron",
@@ -4583,8 +4666,138 @@ export const OPTIONS = {
   "hepburn",
   "kunrei"
  ],
+ "ja.particles": [
+  "typed",
+  "spoken"
+ ],
  "ko.phrase": [
   "word",
   "phrase"
  ]
 };
+
+export const REGISTRY = [
+ {
+  "code": "en-gb",
+  "family": "en",
+  "inputKind": "text",
+  "espeakVoice": "en-gb",
+  "withStress": true,
+  "ipaLineDropsStress": true,
+  "uppercaseStress": false,
+  "ttsVoice": "en-gb",
+  "aliases": []
+ },
+ {
+  "code": "en-us",
+  "family": "en",
+  "inputKind": "text",
+  "espeakVoice": "en-us",
+  "withStress": true,
+  "ipaLineDropsStress": true,
+  "uppercaseStress": false,
+  "ttsVoice": "en-us",
+  "aliases": []
+ },
+ {
+  "code": "fr",
+  "family": "fr",
+  "inputKind": "text",
+  "espeakVoice": "fr-fr",
+  "withStress": false,
+  "ipaLineDropsStress": false,
+  "uppercaseStress": false,
+  "ttsVoice": "fr-fr",
+  "aliases": []
+ },
+ {
+  "code": "de",
+  "family": "de",
+  "inputKind": "text",
+  "espeakVoice": "de",
+  "withStress": true,
+  "ipaLineDropsStress": true,
+  "uppercaseStress": false,
+  "ttsVoice": "de",
+  "aliases": []
+ },
+ {
+  "code": "es-es",
+  "family": "es",
+  "inputKind": "text",
+  "espeakVoice": "es",
+  "withStress": true,
+  "ipaLineDropsStress": true,
+  "uppercaseStress": false,
+  "ttsVoice": "es",
+  "aliases": []
+ },
+ {
+  "code": "es-419",
+  "family": "es",
+  "inputKind": "text",
+  "espeakVoice": "es-419",
+  "withStress": true,
+  "ipaLineDropsStress": true,
+  "uppercaseStress": false,
+  "ttsVoice": "es-419",
+  "aliases": []
+ },
+ {
+  "code": "ru",
+  "family": "ru",
+  "inputKind": "text",
+  "espeakVoice": "ru",
+  "withStress": true,
+  "ipaLineDropsStress": false,
+  "uppercaseStress": true,
+  "ttsVoice": "ru",
+  "aliases": []
+ },
+ {
+  "code": "ch",
+  "family": "zh",
+  "inputKind": "pinyin",
+  "espeakVoice": null,
+  "withStress": false,
+  "ipaLineDropsStress": false,
+  "uppercaseStress": false,
+  "ttsVoice": "cmn",
+  "aliases": [
+   "zh"
+  ]
+ },
+ {
+  "code": "ja",
+  "family": "ja",
+  "inputKind": "hepburn",
+  "espeakVoice": null,
+  "withStress": false,
+  "ipaLineDropsStress": false,
+  "uppercaseStress": false,
+  "ttsVoice": "ja",
+  "aliases": []
+ },
+ {
+  "code": "ko",
+  "family": "ko",
+  "inputKind": "hangul",
+  "espeakVoice": null,
+  "withStress": false,
+  "ipaLineDropsStress": false,
+  "uppercaseStress": false,
+  "ttsVoice": "ko",
+  "aliases": []
+ },
+ {
+  "code": "ipa",
+  "family": "ipa",
+  "inputKind": "ipa",
+  "espeakVoice": null,
+  "withStress": false,
+  "ipaLineDropsStress": false,
+  "uppercaseStress": false,
+  "ttsVoice": null,
+  "aliases": []
+ }
+];

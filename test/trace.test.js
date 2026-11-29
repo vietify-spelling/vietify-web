@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { textToVietifyTrace } from "../public/js/pipeline.js";
+import { textToVietifyTrace } from "../public/js/api.js";
 import { getEngine } from "./helpers.js";
 
 const golden = JSON.parse(readFileSync(new URL("./golden.json", import.meta.url), "utf8"));

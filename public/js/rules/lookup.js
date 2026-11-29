@@ -1,8 +1,8 @@
 // Port of vietify/rules/lookup.py: spell one IPA syllable
 // (onset, medial, vowel, offglide, coda) as Vietnamese.
 
-import { INVENTORY } from "./rules.generated.js";
-import { comboKey } from "./rules.js";
+import { INVENTORY } from "./generated.js";
+import { comboKey } from "./index.js";
 
 const NASAL_VOWELS = new Set(INVENTORY.NASAL_VOWELS);
 
@@ -111,7 +111,7 @@ function spellTail(rules, medial, rest, coda, { final = false, long = false } = 
 
 // a syllable-initial glide `i` before another vowel is written `y` (ya, yô, yê)
 function initialGlideI(text) {
-  if (text.length > 1 && text[0] === "i" && "aăâeêoôơuưy".includes(text[1])) return "y" + text.slice(1);
+  if (text.length > 1 && text[0] === "i" && "aăâeêoôơuưyöü".includes(text[1])) return "y" + text.slice(1);
   return text;
 }
 

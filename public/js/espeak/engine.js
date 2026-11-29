@@ -1,4 +1,5 @@
-// Loader and thin wrapper for the eSpeak NG WebAssembly build (see wasm/).
+// Loader and thin wrapper for the eSpeak NG WebAssembly build (see wasm/). The files it loads are
+// in public/espeak/.
 
 // Language code (CLI/UI) -> eSpeak voice identifier. These are the identifiers
 // phonemizer resolves for fr-fr, en-us, ... on eSpeak NG 1.51.
@@ -62,7 +63,7 @@ export class Espeak {
  * (tests) pass `locateFile` returning filesystem paths.
  */
 export async function loadEspeak({ locateFile } = {}) {
-  const base = new URL("../espeak/", import.meta.url);
+  const base = new URL("../../espeak/", import.meta.url);
   const { default: createEspeak } = await import(new URL("espeak.js", base).href);
   const module = await createEspeak({ locateFile: locateFile ?? ((file) => new URL(file, base).href) });
   return new Espeak(module);

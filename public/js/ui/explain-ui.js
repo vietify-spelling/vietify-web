@@ -1,7 +1,7 @@
 // The "explain on hover" view: the IPA line and the spelling lines are built from the trace
 // (pipeline.textToVietifyTrace), so hovering a sound shows what it became and why.
 
-import { loadGuide, recordsFor, specialRecord } from "../explain.js";
+import { loadGuide, recordsFor, specialRecord } from "./explain.js";
 
 const MODE_NAMES = { close: "Sát âm", native: "Thuần Việt" };
 const CLASS_NAMES = { matched: "Khớp", adapted: "Thích nghi" };

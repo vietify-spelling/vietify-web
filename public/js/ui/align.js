@@ -2,8 +2,8 @@
 // Every output line is a list of {text, group}; tokens sharing a group number
 // correspond to each other. group is null when no reliable alignment exists.
 
-import { phonemize } from "./phonemize.js";
-import { PHONEMIZED_LANGUAGES, textToVietifyWords } from "./pipeline.js";
+import { phonemize } from "../espeak/phonemize.js";
+import { PHONEMIZED_LANGUAGES, textToVietifyWords } from "../api.js";
 
 const words = (text) => text.split(/\s+/).filter(Boolean);
 

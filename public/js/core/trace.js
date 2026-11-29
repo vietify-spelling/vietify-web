@@ -33,6 +33,17 @@ export function withTrace(fn, seed = {}) {
   }
 }
 
+/** Run `fn` with no trace active (text converted from another source than the shown IPA). */
+export function untraced(fn) {
+  const previous = active;
+  active = null;
+  try {
+    return fn();
+  } finally {
+    active = previous;
+  }
+}
+
 /** Register a piece of the IPA; returns its id. */
 export function addPiece(piece) {
   active.pieces.push({ word: active.word, lang: active.lang, ...piece });
@@ -198,7 +209,7 @@ export function writeSlots(slots, { rhotic = [], base = 0, key = "" } = {}) {
       if (trace) pc[kind] = addPiece({ kind, a, b: base + out.length, abs: true, norm: text, slot });
     };
     if (s.onset) put("onset", s.onset, { onset: s.onset });
-    const nucleus = (s.medial || "") + (s.vowel || "") + (s.offglide || "");
+    const nucleus = (s.medial || "") + (s.vowel || "") + (s.offglide || "") + (s.long ? "ː" : "");
     if (nucleus) put("nucleus", nucleus, { medial: s.medial, vowel: s.vowel, offglide: s.offglide, long: s.long });
     if (s.coda) put("coda", s.coda, { coda: s.coda });
     if (rhotic[i]) out += "˞";

@@ -1,6 +1,6 @@
 // Port of vietify/repair.py: Vietnamese phonotactic repair (GEN-006).
 
-import { INVENTORY } from "./rules.generated.js";
+import { INVENTORY } from "../rules/generated.js";
 
 export const VIETNAMESE_CODAS = new Set(INVENTORY.NATIVE_CODAS.map(([symbol]) => symbol));
 

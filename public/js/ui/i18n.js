@@ -26,7 +26,6 @@ export const LANGUAGE_NAMES = {
 
 // Per-language options (the CLI's -o name=value): name -> [English, Vietnamese, {value: [English, Vietnamese]}].
 // Which input language an option belongs to: the part of the name before the dot.
-export const OPTION_LANGUAGE = { fr: "fr", zh: "ch", ja: "ja", ko: "ko" };
 export const OPTION_LABELS = {
   "fr.liaison": ["French liaison", "Nối âm tiếng Pháp (liaison)", {
     move: ["Move to the next word", "Chuyển sang từ sau"], arrow: ["Arrow after the word", "Mũi tên sau từ"] }],
@@ -34,12 +33,19 @@ export const OPTION_LABELS = {
     devoiced: ["Written kh", "Viết kh"], plain: ["Like every other r", "Như mọi âm r khác"] }],
   "fr.english": ["English words in French text", "Từ tiếng Anh trong văn bản Pháp", {
     convert: ["Spell with the English rules", "Viết theo quy tắc tiếng Anh"], keep: ["Keep the IPA", "Giữ nguyên IPA"] }],
+  "fr.enchainement": ["French word-final consonant before a vowel", "Phụ âm cuối từ tiếng Pháp trước nguyên âm", {
+    move: ["Move to the next word (il est → i le)", "Chuyển sang từ sau (il est → i le)"], off: ["Words written apart", "Các từ viết rời nhau"] }],
   "zh.sandhi": ["Mandarin tone sandhi", "Biến điệu thanh Quan thoại", {
     apply: ["Apply", "Áp dụng"], off: ["Write the tones as typed", "Giữ thanh như đã gõ"] }],
+  "zh.erhua": ["Mandarin erhua (r suffix)", "Vần r (erhua) tiếng Trung", {
+    written: ["Every r that is typed", "Mọi r đã gõ"], beijing: ["Beijing speech (loses n and i)", "Giọng Bắc Kinh (mất n và i)"],
+    south: ["Southern: standard words only", "Giọng phương Nam: chỉ từ chuẩn"] }],
   "ja.long": ["Japanese long vowels", "Nguyên âm dài tiếng Nhật", {
     macron: ["Only ā ī ū ē ō (ou, ei)", "Chỉ ā ī ū ē ō (ou, ei)"], wapuro: ["Doubled vowels too (tookyoo)", "Cả nguyên âm đôi (tookyoo)"] }],
   "ja.input": ["Japanese spelling", "Cách viết tiếng Nhật", {
     hepburn: ["Hepburn (ti, tu are loan sounds)", "Hepburn (ti, tu là âm vay mượn)"], kunrei: ["Kunrei (ti = chi, tu = tsu)", "Kunrei (ti = chi, tu = tsu)"] }],
+  "ja.particles": ["Japanese particles は へ を", "Trợ từ は へ を tiếng Nhật", {
+    typed: ["As typed (ha, he, wo)", "Như đã gõ (ha, he, wo)"], spoken: ["Said wa, e, o", "Đọc là wa, e, o"] }],
   "ko.phrase": ["Korean sound rules", "Quy tắc âm tiếng Hàn", {
     word: ["Inside a word only", "Chỉ trong một từ"], phrase: ["Across a single space", "Qua một dấu cách"] }],
 };

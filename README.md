@@ -82,7 +82,7 @@ A loaded **file** is converted line by line (IPA, native and close for every lin
           └────────────┘   └──────────────┘   └────────────────┘
 ```
 
-Everything is plain static files: no server, no build step, no framework. The Python pipeline was ported function by function, and a test suite replays **480+ results from the Python version** (every language, both modes, the options) and requires identical output.
+Everything is plain static files: no server, no build step, no framework. The Python pipeline was ported function by function, and a test suite replays **640+ results from the Python version** (every language, both modes, the options) and requires identical output.
 
 ---
 
@@ -91,16 +91,19 @@ Everything is plain static files: no server, no build step, no framework. The Py
 | Path | Purpose |
 | --- | --- |
 | `public/` | The deployable site (HTML, CSS, JS, WASM). |
-| `public/js/core/` | Parsers, rule lookup and converters ported from Python; `rules.generated.js` holds the Python tables (generated). |
-| `public/js/phonemize.js`, `pipeline.js` | The `phonemizer` replacement and the text → Vietnamese pipeline. |
-| `public/js/align.js`, `interleave.js` | Sentence splitting and word alignment for the comparison view. |
-| `public/js/core/trace.js`, `explain.js`, `ui/explain-ui.js` | The trace (which IPA piece wrote which letters), the guide lookup, and the hover view. |
+| `public/js/api.js` | The public API (`convert`, `convertAll`, the trace, the batch), like `vietify/api.py`. |
+| `public/js/core/` | What every input kind shares, like `vietify/core/`: language registry (generated from Python), options, context, the spelling pipeline, repair, spelling rules, errors, the trace. |
+| `public/js/engines/` | One engine per way of getting from text to spelling: `base` (IPA, eSpeak text), `french`, `russian`, `written` (pinyin, Hepburn, Hangul). |
+| `public/js/inputs/` | `ipa/`, `pinyin/`, `hepburn/`, `hangul/`: parser, slots and front end of each input. |
+| `public/js/rules/` | Rule tables per mode and language, the IPA clean-up and its hooks; `generated.js` holds the Python tables (generated). |
+| `public/js/espeak/` | The eSpeak WASM wrapper and the `phonemizer` replacement. |
+| `public/js/ui/` | The page: `app.js`, the hover card (`explain.js`, `explain-ui.js`), the comparison view (`align`, `interleave`, `sentences`), `i18n.js`. |
 | `userGuide/phoneme_mapping/` | The guide sources (Vietnamese Markdown, one page per language). |
 | `public/guide/` | The guide built from them (`*.html`, `index.json`; generated, see below). |
 | `public/espeak/` | eSpeak NG 1.51 as WebAssembly, with English/French/German/Spanish/Russian/Mandarin/Japanese/Korean data (≈ 2.4 MB gzipped). |
 | `wasm/` | Build script and C glue for the WebAssembly engine. |
 | `tools/` | Generate rule tables and the Python reference corpus. |
-| `test/` | Parity and alignment tests. |
+| `test/` | Parity with the Python results, the language registry, conversions and errors, alignment, the guide and the trace. |
 
 ### Run locally
 

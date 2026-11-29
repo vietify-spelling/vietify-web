@@ -1,4 +1,5 @@
 import { loadEspeak, VOICES } from "../espeak/engine.js";
+import { createWebSpeech, stripMarkers } from "../speech/webspeech.js";
 import { LANGUAGES, PHONEMIZED_LANGUAGES, formatBatch, processLines, textToVietify, textToVietifyAll, textToVietifyTrace } from "../api.js";
 import { columnContent, createExplainer, ipaContent } from "./explain-ui.js";
 import { interleaveRows } from "./interleave.js";
@@ -34,7 +35,12 @@ const state = {
   lastBatch: null,
   lastSource: null, // { text, language } of the last successful conversion
   audio: null, // { ctx, source }
+  speaking: false, // the browser voice is reading
 };
+
+// Browser voices (Chrome Google, Edge Natural) are used where there is one; eSpeak is the fallback.
+const webSpeech = createWebSpeech();
+let speechRun = 0;
 
 const t = (key, values) => translate(state.ui, key, values);
 
@@ -411,14 +417,15 @@ function clearFile() {
 
 // ---- speech --------------------------------------------------------------
 function updateSpeakButton() {
-  const playing = Boolean(state.audio);
+  const playing = Boolean(state.audio) || state.speaking;
   els.speak.setAttribute("aria-pressed", String(playing));
   els.speakLabel.textContent = playing ? t("stop") : t("speak");
-  els.speak.disabled = !(currentLanguage() in VOICES);
+  els.speak.disabled = !(currentLanguage() in VOICES || webSpeech.canSpeak(currentLanguage()));
   els.speak.title = els.speak.disabled ? t("no_voice") : "";
 }
 
 function stopSpeech() {
+  if (state.speaking) { state.speaking = false; webSpeech.stop(); updateSpeakButton(); }
   if (!state.audio) return;
   const { ctx, source } = state.audio;
   state.audio = null;
@@ -427,11 +434,27 @@ function stopSpeech() {
   updateSpeakButton();
 }
 
-async function toggleSpeech() {
-  if (state.audio) { stopSpeech(); return; }
-  const text = els.text.value.trim();
-  if (!text) { setStatus("paste_to_hear"); return; }
-  const language = currentLanguage();
+async function speakWithBrowser(text, language) {
+  const mine = ++speechRun;
+  state.speaking = true;
+  updateSpeakButton();
+  setStatus("speaking_voice", { language: LANGUAGE_NAMES[state.ui][language], voice: webSpeech.voiceFor(language).name });
+  try {
+    await webSpeech.speak(text, language);
+    if (state.statusKey === "speaking_voice") setStatus("ready");
+  } catch (error) {
+    console.error(error);
+    if (mine !== speechRun) return;
+    state.speaking = false;
+    // offline or blocked voice: read it with eSpeak instead (decision 3), when it has this language
+    if (language in VOICES) { await speakWithEspeak(text, language); setStatus("speech_fallback", { error: error.message }, true); }
+    else setStatus("speech_failed", { error: error.message }, true);
+  } finally {
+    if (mine === speechRun) { state.speaking = false; updateSpeakButton(); } // not a newer run's state
+  }
+}
+
+async function speakWithEspeak(text, language) {
   if (!state.engine) {
     setStatus("loading_engine");
     try { await ensureEngine(); } catch (error) { setStatus("engine_failed", { error: error.message }, true); return; }
@@ -456,6 +479,15 @@ async function toggleSpeech() {
     console.error(error);
     setStatus("speech_failed", { error: error.message }, true);
   }
+}
+
+async function toggleSpeech() {
+  if (state.audio || state.speaking) { stopSpeech(); return; }
+  const text = stripMarkers(els.text.value).trim();
+  if (!text) { setStatus("paste_to_hear"); return; }
+  const language = currentLanguage();
+  if (webSpeech.canSpeak(language)) await speakWithBrowser(text, language);
+  else await speakWithEspeak(text, language);
 }
 
 // ---- the guide drawer and the explain toggle -----------------------------------------------------
@@ -500,6 +532,9 @@ for (const type of ["dragleave", "drop"]) {
   els.drop.addEventListener(type, (e) => { e.preventDefault(); els.drop.classList.remove("over"); });
 }
 els.drop.addEventListener("drop", (e) => loadFile(e.dataTransfer?.files?.[0]));
+
+webSpeech.refresh().then(updateSpeakButton);
+if (webSpeech.available) speechSynthesis.addEventListener("voiceschanged", () => webSpeech.refresh().then(updateSpeakButton));
 
 const savedLanguage = store.get("vietify.lang");
 renderStaticText();
